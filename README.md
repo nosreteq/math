@@ -112,6 +112,7 @@ de anterior/próxima. As rotas ficam no `#` do endereço, então dá para favori
 |---|---|
 | `index.html#/` | início do curso |
 | `index.html#/nivel/2` | painel do Nível 2, com o progresso de cada aula |
+| `index.html#/desempenho` | **Meu desempenho**: acerto de primeira, tempo e evolução por nível e por aula (com conta) |
 | `index.html#/aula/08-equacoes-e-inequacoes` | a Aula 8 aberta dentro do curso |
 
 Endereços da numeração antiga (18 aulas) continuam funcionando: a SPA redireciona para a aula nova, e
@@ -125,6 +126,28 @@ git clone https://github.com/nosreteq/math.git
 cd math
 # abra index.html no navegador
 ```
+
+### Conta do aluno e "Meu desempenho"
+
+Pelo site (por exemplo, `https://nosreteq.github.io/math/`), o aluno pode **criar uma conta** com
+nome, e-mail e senha, entrar e sair. Tudo fica num **banco SQLite dentro do próprio navegador**
+(SQLite oficial em WebAssembly, guardado no armazenamento privado OPFS): **nada sai do computador do
+aluno** e o curso continua funcionando offline.
+
+- Cada resposta vira uma linha no banco; a área **Meu desempenho** mostra exercícios feitos, aulas
+  concluídas, acerto de primeira, tempo de estudo, dias seguidos, a evolução semanal, os exercícios
+  para revisar e o resumo por nível e por aula.
+- A senha nunca é guardada: só o hash PBKDF2-SHA-256 (sal aleatório, 200 mil iterações).
+- A primeira conta criada no navegador herda o progresso feito antes de existir conta.
+- **Exportar** baixa um arquivo com todos os dados do aluno; **Importar** leva a conta para outro
+  computador ou navegador (mesma senha); **Apagar minha conta** remove tudo.
+- **Limite:** a conta é local. Ela separa os dados de quem divide o computador, mas não protege
+  contra quem tem acesso ao navegador, e não existe "esqueci a senha" — por isso o arquivo de
+  exportação.
+- Aberto como arquivo (`file://`), o navegador não deixa usar o banco: o curso funciona como antes,
+  com o progresso só no `localStorage`, e a opção de conta não aparece.
+
+Detalhes do desenho em [`PLANO.md`](PLANO.md), seção 9.
 
 **Publicando no GitHub Pages:** em *Settings → Pages*, escolha a branch `main` e a pasta `/ (root)`.
 O curso fica no ar em `https://nosreteq.github.io/math/`.
@@ -193,7 +216,11 @@ math/
 │   ├── spa.js                          rotas e painéis da página inicial
 │   ├── menu.js                         liga cada aula ao curso (barra avulsa, anterior/próxima)
 │   ├── pecas.css                       estilo das peças Head First (cérebro, lareira, por que é verdade?, quem faz o quê?)
-│   └── progresso.js, auth*.js          progresso salvo e login opcional
+│   ├── progresso.js                    progresso salvo (localStorage e, com conta, o banco)
+│   ├── banco.js, banco-worker.mjs      banco SQLite do aluno no navegador
+│   ├── auth.js, auth-ui.js             conta local: criar, entrar, sair
+│   ├── desempenho.js                   a área "Meu desempenho"
+│   └── vendor/sqlite-wasm/             SQLite oficial em WebAssembly (cópia sem modificações)
 │
 └── scripts/
     ├── README.md
@@ -264,7 +291,14 @@ aulas (`.github/workflows/verifica-aulas.yml`). Para rodar localmente:
 npm install --no-save playwright && npx playwright install chromium
 node tests/verifica.js
 AULAS=13,14 node tests/verifica.js   # só algumas aulas
+node tests/conta.js                  # conta, banco no navegador e desempenho
+node tests/playtest.js               # registra o que cada laboratório responde
 ```
+
+`tests/conta.js` sobe um servidor local (o banco não funciona em `file://`) e confere criar conta,
+senha curta e e-mail repetido recusados, senha errada recusada, tentativas gravadas pela aula
+aberta sozinha e dentro do quadro, duas abas no mesmo banco, a área de desempenho, recarregar,
+exportar, apagar e importar sem duplicar.
 
 ---
 

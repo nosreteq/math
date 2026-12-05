@@ -456,6 +456,7 @@ PrevejaConfira({caixa:"pc20-caixa", novo:"pc20-novo", gerar:function(){
 }});
 })();
 </script>
+<script src="../../assets/banco.js"></script>
 <script src="../../assets/progresso.js"></script>
 <script src="../../assets/auth.js"></script>
 <script src="../../assets/auth-ui.js"></script>
@@ -696,6 +697,7 @@ function confete(){
   }
 }
 function marca(id,ok){
+  if(window.Progresso&&Progresso.tentativa) Progresso.tentativa(AULA_ID,id,ok);
   if(ok&&!feitos[id]){
     feitos[id]=true;
     if(window.Progresso) Progresso.marcar(AULA_ID,id);

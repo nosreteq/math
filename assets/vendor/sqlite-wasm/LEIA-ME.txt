@@ -1,0 +1,9 @@
+SQLite compilado para WebAssembly — cópia sem modificações do pacote npm
+@sqlite.org/sqlite-wasm, versão 3.54.1-build1 (arquivos dist/index.mjs e dist/sqlite3.wasm).
+
+- SQLite: domínio público (https://sqlite.org/copyright.html).
+- Empacotamento @sqlite.org/sqlite-wasm: licença Apache-2.0
+  (https://github.com/sqlite/sqlite-wasm).
+
+Fica dentro do site para o curso funcionar sem internet e sem depender de CDN.
+Usado por assets/banco-worker.mjs.

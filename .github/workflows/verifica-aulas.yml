@@ -25,3 +25,5 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Roda a verificação
         run: node tests/verifica.js
+      - name: Conta do aluno, banco no navegador e desempenho
+        run: node tests/conta.js
