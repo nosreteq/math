@@ -3,7 +3,7 @@
 > **Estado:** plano novo, de dezembro de 2026, ainda **a executar**. Substitui o
 > [plano da versão 1](PLANO-v1.md), que organizou as 40 aulas atuais na ordem da escola. Nada é
 > jogado fora: as 40 aulas são reaproveitadas dentro da estrutura nova (veja o
-> [mapa de reaproveitamento](#13-o-que-se-aproveita-das-40-aulas)).
+> [mapa de reaproveitamento](#14-o-que-se-aproveita-das-40-aulas)).
 
 ## 1. Objetivo
 
@@ -22,7 +22,7 @@ A matemática aplicada junta três coisas, e o curso ensina as três juntas desd
 E tudo isso **aprendendo brincando**: cada aula é uma mesa de jogo, não uma lista de exercícios.
 
 **A régua:** ser um dos melhores cursos de matemática já feitos. Isso não é um adjetivo: vira
-critérios que podem ser conferidos (seção 9) e uma medição com alunos de verdade (seção 10).
+critérios que podem ser conferidos (seção 10) e uma medição com alunos de verdade (seção 11).
 
 ### O que este plano não é
 
@@ -54,7 +54,7 @@ Três análises feitas em 2026 (registradas em [`QUALIDADE.md`](QUALIDADE.md)) m
   modelos de epidemia nem teoria dos jogos — e não há programação.
 
 **INFERÊNCIA:** as análises **melhoram o curso** — cada achado aponta uma mudança concreta e
-verificável. Todas as sugestões foram incluídas neste plano; a [seção 12](#12-rastreio-todas-as-sugestões-das-análises)
+verificável. Todas as sugestões foram incluídas neste plano; a [seção 13](#13-rastreio-todas-as-sugestões-das-análises)
 mostra onde cada uma entrou. Duas foram **ajustadas** a pedidos posteriores: "situação real"
 virou **situação simples do cotidiano**, e nenhum tema de fantasia é usado.
 
@@ -252,7 +252,70 @@ trilha, misturando problemas de todas as missões dela) + **5 projetos de nível
 - **Revisão do dia** (repetição espaçada).
 - **Sem comparação entre alunos** por padrão: o placar é contra o próprio recorde.
 
-## 9. Padrão de excelência (conferido por máquina antes de publicar)
+## 9. Conta do aluno, desempenho e banco de dados no navegador
+
+O aluno cria uma conta por formulário, entra, e vê o próprio desempenho em cada etapa. Todos os dados
+ficam num **banco SQLite dentro do navegador** — o curso continua funcionando offline e **nada sai do
+computador do aluno**.
+
+### 9.1 Banco SQLite no navegador
+
+- **Motor:** o SQLite oficial compilado para WebAssembly (`sqlite-wasm`, do projeto SQLite), guardado
+  dentro do próprio site em `assets/vendor/` — sem depender de CDN, para funcionar offline.
+- **Onde os dados ficam:** no armazenamento privado do navegador (**OPFS**), pelo modo
+  `opfs-sahpool`, rodando num *Web Worker*. Esse modo foi escolhido porque **o GitHub Pages não deixa
+  configurar os cabeçalhos COOP/COEP** que o outro modo de OPFS exige.
+- **Reserva:** em navegadores sem OPFS, o mesmo banco roda em memória e é salvo inteiro no IndexedDB
+  a cada gravação.
+- **Tabelas:**
+
+| Tabela | Guarda |
+|---|---|
+| `alunos` | id, nome, e-mail, hash da senha, sal, data de criação |
+| `sessoes` | aluno, início, fim |
+| `tentativas` | aluno, missão, exercício ou laboratório, acertou de primeira, número de tentativas, tempo, data |
+| `missoes` | aluno, missão, estado (bloqueada, liberada, feita), % de acerto de primeira, data de conclusão |
+| `cartas` | aluno, ferramenta, data da conquista |
+| `revisoes` | aluno, item, próxima data, intervalo (repetição espaçada) |
+| `medalhas` | aluno, medalha, data |
+| `diagnosticos` | aluno, nível, pré ou pós, nota, data |
+
+- **Migração:** no primeiro acesso, o progresso que já existe no `localStorage` é importado para o
+  banco, sem perder nada.
+- **Exportar e importar:** o aluno baixa um arquivo com todos os seus dados e pode levá-lo para outro
+  computador ou navegador. **Apagar conta** remove tudo do banco.
+
+### 9.2 Autenticação simples por formulário
+
+- **Formulários** de criar conta (nome, e-mail, senha) e de entrar (e-mail, senha), com mensagens de
+  erro claras; vários alunos podem usar o mesmo computador, cada um com sua conta.
+- **Senha nunca guardada em texto:** hash **PBKDF2-SHA-256** pela Web Crypto do navegador, com sal
+  aleatório por aluno e 200 mil iterações (os mesmos parâmetros do `server/app.py`).
+- **Sessão:** guardada só enquanto a aba está aberta (`sessionStorage`), com botão de sair.
+- **O limite, dito com clareza:** é uma conta **local**. Ela separa os dados de quem divide o
+  computador, mas não protege contra alguém que tenha acesso ao navegador e às ferramentas de
+  desenvolvedor, e não existe "esqueci a senha" sem servidor — por isso o arquivo de exportação.
+- **Sincronizar entre aparelhos** fica como etapa opcional posterior, religando a API que já existe
+  em `server/` (cadastro, login e progresso com SQLite no servidor).
+
+### 9.3 Área de desempenho do aluno
+
+Uma página nova do site (`#/desempenho`), visível depois de entrar:
+
+- **Visão geral:** nível atual, missões feitas por trilha e por nível, medalhas e sequência de dias.
+- **Por etapa:** para cada nível, trilha e missão — % de acerto de primeira, tentativas, tempo,
+  data de conclusão e resultado do diagnóstico pré e pós.
+- **Evolução:** gráfico do acerto de primeira ao longo das semanas.
+- **Pontos fracos:** as cartas e exercícios com mais erros, com o botão "revisar agora".
+- **Próximas revisões:** o que a repetição espaçada separou para hoje e para os próximos dias.
+
+### 9.4 Como é conferido
+
+Testes novos em `tests/`: criar conta, recusar senha errada, entrar, gravar uma tentativa, recarregar
+a página e encontrar a tentativa no banco, ver o número certo na área de desempenho, exportar e
+importar, apagar a conta — no navegador, sem rede.
+
+## 10. Padrão de excelência (conferido por máquina antes de publicar)
 
 Além do que `tests/verifica.js` já exige (6 laboratórios, 6 exercícios, 4 alternativas explicadas,
 gabarito aceito, erro recusado, sem erro de JavaScript, teclado nas alças, celular a 375 px), cada
@@ -272,7 +335,7 @@ missão só é publicada se:
 A nota lúdica da [análise de 2026](QUALIDADE.md) é refeita a cada fase; a meta é **nenhuma missão
 abaixo de 8 de 10**.
 
-## 10. Medir aprendizagem de verdade
+## 11. Medir aprendizagem de verdade
 
 A rubrica mede o desenho da aula, não o que o aluno aprende. Por isso:
 
@@ -280,17 +343,18 @@ A rubrica mede o desenho da aula, não o que o aluno aprende. Por isso:
 - **Domínio:** uma missão conta como feita com ≥ 80% de acerto de primeira nos exercícios.
 - **Pré e pós por nível:** 10 problemas do mesmo tipo antes e depois do nível.
 - **Telemetria opcional e anônima** (com consentimento e sem dados pessoais): tempo por laboratório,
-  acerto de primeira e onde o aluno desiste — guardada no progresso, que hoje calcula mas não guarda.
+  acerto de primeira e onde o aluno desiste — guardada na tabela `tentativas` do banco no navegador (seção 9).
 - **Piloto** com 20 pessoas que só sabem as quatro operações, antes de cada nível ser dado como pronto.
 
-## 11. Roteiro de execução
+## 12. Roteiro de execução
 
 | Fase | Entrega | Pronto quando |
 |---|---|---|
 | **F0 Fundação** | catálogo de trilhas × níveis com pré-requisitos; mapa de habilidades no site; componentes novos (lab-jogo, aposta, laboratório de código, carta, revisão do dia); padrão de excelência nos testes | testes novos verdes nas 40 aulas atuais (só com avisos onde ainda falta peça) |
+| **F0b Conta e desempenho** | banco SQLite no navegador, migração do `localStorage`, criar conta e entrar por formulário, área de desempenho, exportar, importar e apagar | testes da seção 9.4 verdes; progresso antigo importado sem perda |
 | **F1 Fechar os buracos** | seções novas em D2, M5, M6, E5 e as missões D5 e T2; ajustes pequenos (Você já sabe da Aula 16, referência 3D da Aula 34, Σ na T7) | teste de pré-requisitos sem nenhuma falha |
-| **F2 Remodelar as 40 aulas** | os sete movimentos e a melhoria da seção 6 em cada aula, trilha por trilha | cada aula com nota lúdica ≥ 8 e os critérios da seção 9 |
-| **F3 Missões novas** | as outras 12 missões (D7, A3, A5, A7, I2, I7, I8, M7, T4, T6, S2, R4) | critérios da seção 9 |
+| **F2 Remodelar as 40 aulas** | os sete movimentos e a melhoria da seção 6 em cada aula, trilha por trilha | cada aula com nota lúdica ≥ 8 e os critérios da seção 10 |
+| **F3 Missões novas** | as outras 12 missões (D7, A3, A5, A7, I2, I7, I8, M7, T4, T6, S2, R4) | critérios da seção 10 |
 | **F4 Escolher a ferramenta** | 8 aulas de "Qual ferramenta?" e 5 projetos de nível | piloto: aluno escolhe a ferramenta certa em ≥ 80% dos problemas mistos |
 | **F5 O jogo do curso** | medalhas, recorde, caixa de ferramentas, diagnóstico de entrada | progresso migrado sem perder o que os alunos já fizeram |
 | **F6 Piloto e ajuste** | piloto com 20 pessoas por nível e ajustes guiados pelos dados | ganho pré → pós medido em cada nível |
@@ -299,7 +363,7 @@ A rubrica mede o desenho da aula, não o que o aluno aprende. Por isso:
 links nem o progresso salvo; missões novas ganham endereços novos; o progresso de missões divididas
 (como a Aula 02) é copiado uma vez, como já foi feito na reestruturação de 2026.
 
-## 12. Rastreio: todas as sugestões das análises
+## 13. Rastreio: todas as sugestões das análises
 
 Cada sugestão feita nas análises anteriores e onde ela entrou neste plano. **Incluída** = entra como
 está; **ajustada** = entra com uma mudança pedida depois.
@@ -320,18 +384,21 @@ está; **ajustada** = entra com uma mudança pedida depois.
 | Lúdica | Modo desafio nos laboratórios de exploração (meta, alvo sorteado, 🏆) | incluída | seção 5 (lab-jogo), F2 |
 | Lúdica | Preveja e confira nas simulações que andam sozinhas (Euler, Dijkstra, Kruskal, bisseção) | incluída | S1, R2, T8 |
 | Lúdica | Aposta registrada antes da surpresa | incluída | seção 5 (apostar), D4, M6, A4, A6, R5, E8 |
-| Lúdica | Exercícios situados: ≥ 2 por aula | ajustada: situações **simples do cotidiano** | seção 5, seção 9 |
+| Lúdica | Exercícios situados: ≥ 2 por aula | ajustada: situações **simples do cotidiano** | seção 5, seção 10 |
 | Lúdica | Refazer os 9 desafios de um passo (04, 09, 17, 18, 20, 22, 24, 25, 39) | incluída | coluna Melhoria dessas missões, F2 |
 | Lúdica | Medalhas por nível e recorde de acerto de primeira | incluída | seção 8, F5 |
 | Lúdica | As 40 propostas por aula (tabela da 3ª rodada) | incluídas, uma por uma | coluna Melhoria da seção 6 |
 | Lúdica | Nenhum tema de fantasia | ajustada a pedido | seção 1 |
 | 2ª rodada | Medir com alunos reais (tempo, acerto de primeira, desistência) | incluída | seção 10, F6 |
-| 2ª rodada | Foco de teclado nos elementos clicáveis dentro de desenhos | incluída | seção 9, item 6 |
+| 2ª rodada | Foco de teclado nos elementos clicáveis dentro de desenhos | incluída | seção 10, item 6 |
+| Pedido de dezembro de 2026 | Autenticação simples por formulário | incluída | seção 9.2, F0b |
+| Pedido de dezembro de 2026 | Área de desempenho do aluno em cada etapa | incluída | seção 9.3, F0b |
+| Pedido de dezembro de 2026 | Banco SQLite no próprio navegador | incluída | seção 9.1, F0b |
 | Objetivo novo | Programação junto com a matemática | incluída | seção 5 (laboratório de código) |
 | Objetivo novo | Saber escolher a ferramenta | incluída | cartas, M7, aulas "Qual ferramenta?", F4 |
 | Objetivo novo | Matemática aplicada (programação linear, classificação, redes neurais, SIR, teoria dos jogos, Monte Carlo, juros) | incluída | T6, I7, I8, S2, R4, A7, D7 |
 
-## 13. O que se aproveita das 40 aulas
+## 14. O que se aproveita das 40 aulas
 
 | Aula atual | Vira a missão | Aula atual | Vira a missão |
 |---|---|---|---|
@@ -358,7 +425,7 @@ está; **ajustada** = entra com uma mudança pedida depois.
 
 As eletivas deixam de ser um apêndice: cada uma entra na trilha da área em que é usada.
 
-## 14. Referências de inspiração
+## 15. Referências de inspiração
 
 - **Head First** (O'Reilly): visual, conversado, surpreendente — a base da versão 1, mantida.
 - **Malone & Lepper (1987):** desafio, curiosidade, controle e fantasia como motores da motivação — a
