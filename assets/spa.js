@@ -5,6 +5,7 @@
  *   #/              início do curso
  *   #/nivel/N       painel com as aulas do nível N
  *   #/aula/<slug>   a aula aberta num quadro (iframe) abaixo do cabeçalho
+ *   #/desempenho    a área "Meu desempenho" do aluno com conta (desempenho.js)
  *
  * A aula continua sendo um arquivo HTML autocontido: o iframe mantém o CSS
  * e o JavaScript de cada uma isolados e tudo segue funcionando offline.
@@ -37,7 +38,8 @@
   }
   function feitos(slug) {
     try {
-      var itens = JSON.parse(localStorage.getItem("md0_progresso_" + slug) || "[]");
+      var chave = window.Progresso && Progresso.chave ? Progresso.chave(slug) : "md0_progresso_" + slug;
+      var itens = JSON.parse(localStorage.getItem(chave) || "[]");
       return Math.min(TOTAL_EX, itens.filter(function (id) { return /^ex\d+$/.test(id); }).length);
     } catch (e) { return 0; }
   }
@@ -75,7 +77,7 @@
 
   // ---------- visões ----------
   function mostrar(id) {
-    ["v-inicio", "v-nivel", "v-aula"].forEach(function (v) { $(v).hidden = v !== id; });
+    ["v-inicio", "v-nivel", "v-desempenho", "v-aula"].forEach(function (v) { $(v).hidden = v !== id; });
     document.body.classList.toggle("modo-aula", id === "v-aula");
     if (id !== "v-aula") {
       var q = $("quadro");
@@ -209,6 +211,15 @@
       window.scrollTo(0, 0);
       return;
     }
+    if (h === "desempenho") {
+      renderNiveis(null);
+      $("l2").hidden = true;
+      mostrar("v-desempenho");
+      if (window.Desempenho) Desempenho.render($("painel-desempenho"));
+      document.title = "Meu desempenho · Matemática do Zero";
+      window.scrollTo(0, 0);
+      return;
+    }
     if (h && location.hash !== "#/") {
       // rota desconhecida: volta ao início sem empilhar histórico
       history.replaceState(null, "", "#/");
@@ -238,8 +249,11 @@
     if (d.md0 === "ir" && typeof d.hash === "string" && /^#\/[\w\/-]*$/.test(d.hash)) location.hash = d.hash;
   });
   window.addEventListener("storage", function (e) {
-    if (e.key && e.key.indexOf("md0_progresso_") === 0) atualizarProgresso();
+    if (e.key && /^md0_(a\d+_)?progresso_/.test(e.key)) atualizarProgresso();
   });
+  // ao entrar no site com conta: o cache local é refeito a partir do banco do navegador
+  window.addEventListener("md0-progresso", function () { if (!/^#\/desempenho/.test(location.hash)) atualizarProgresso(); });
+  if (window.Auth && Auth.estaLogado() && window.Progresso) Progresso.sincronizarCache();
 
   window.addEventListener("hashchange", rota);
   window.addEventListener("resize", ajustarQuadro);

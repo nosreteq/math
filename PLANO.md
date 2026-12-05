@@ -1,6 +1,7 @@
 # Plano do curso — versão 2: matemática aplicada, aprendida brincando
 
-> **Estado:** plano novo, de dezembro de 2026, ainda **a executar**. Substitui o
+> **Estado:** plano novo, de dezembro de 2026. **Feito:** a fase F0b (conta do aluno, banco SQLite no
+> navegador e área "Meu desempenho"). **Próximo:** F0 (fundação das trilhas) e F1 (fechar os buracos). Substitui o
 > [plano da versão 1](PLANO-v1.md), que organizou as 40 aulas atuais na ordem da escola. Nada é
 > jogado fora: as 40 aulas são reaproveitadas dentro da estrutura nova (veja o
 > [mapa de reaproveitamento](#14-o-que-se-aproveita-das-40-aulas)).
@@ -291,7 +292,8 @@ computador do aluno**.
   erro claras; vários alunos podem usar o mesmo computador, cada um com sua conta.
 - **Senha nunca guardada em texto:** hash **PBKDF2-SHA-256** pela Web Crypto do navegador, com sal
   aleatório por aluno e 200 mil iterações (os mesmos parâmetros do `server/app.py`).
-- **Sessão:** guardada só enquanto a aba está aberta (`sessionStorage`), com botão de sair.
+- **Sessão:** fica neste navegador até o aluno clicar em **Sair** (vale para todas as abas e para a
+  aula aberta dentro do quadro); quem divide o computador sai ao terminar.
 - **O limite, dito com clareza:** é uma conta **local**. Ela separa os dados de quem divide o
   computador, mas não protege contra alguém que tenha acesso ao navegador e às ferramentas de
   desenvolvedor, e não existe "esqueci a senha" sem servidor — por isso o arquivo de exportação.
@@ -351,7 +353,7 @@ A rubrica mede o desenho da aula, não o que o aluno aprende. Por isso:
 | Fase | Entrega | Pronto quando |
 |---|---|---|
 | **F0 Fundação** | catálogo de trilhas × níveis com pré-requisitos; mapa de habilidades no site; componentes novos (lab-jogo, aposta, laboratório de código, carta, revisão do dia); padrão de excelência nos testes | testes novos verdes nas 40 aulas atuais (só com avisos onde ainda falta peça) |
-| **F0b Conta e desempenho** | banco SQLite no navegador, migração do `localStorage`, criar conta e entrar por formulário, área de desempenho, exportar, importar e apagar | testes da seção 9.4 verdes; progresso antigo importado sem perda |
+| **F0b Conta e desempenho** ✅ | banco SQLite no navegador, migração do `localStorage`, criar conta e entrar por formulário, área de desempenho, exportar, importar e apagar | testes da seção 9.4 verdes; progresso antigo importado sem perda |
 | **F1 Fechar os buracos** | seções novas em D2, M5, M6, E5 e as missões D5 e T2; ajustes pequenos (Você já sabe da Aula 16, referência 3D da Aula 34, Σ na T7) | teste de pré-requisitos sem nenhuma falha |
 | **F2 Remodelar as 40 aulas** | os sete movimentos e a melhoria da seção 6 em cada aula, trilha por trilha | cada aula com nota lúdica ≥ 8 e os critérios da seção 10 |
 | **F3 Missões novas** | as outras 12 missões (D7, A3, A5, A7, I2, I7, I8, M7, T4, T6, S2, R4) | critérios da seção 10 |
