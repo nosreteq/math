@@ -137,7 +137,8 @@ O curso fica no ar em `https://nosreteq.github.io/math/`.
 math/
 ├── index.html                          o curso: cabeçalho com os níveis, painel e quadro da aula
 ├── README.md                           este arquivo
-├── PLANO.md                            roteiro do curso, por níveis
+├── PLANO.md                            plano atual: matemática aplicada em trilhas × níveis
+├── PLANO-v1.md                         plano da versão 1 (histórico das 40 aulas)
 ├── trilha_de_aprendizado_em_matemativa.md   trilha de referência usada no plano
 │
 ├── aulas/
