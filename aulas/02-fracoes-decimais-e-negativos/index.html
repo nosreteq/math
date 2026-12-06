@@ -108,6 +108,7 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
 @media(max-width:620px){header h1{font-size:30px}h2{font-size:24px}.guru{flex-direction:column;align-items:center}.guru svg{flex:0 0 auto}}
 </style>
 <link rel="stylesheet" href="../../assets/pecas.css">
+<link rel="stylesheet" href="../../assets/missao.css">
 </head>
 <body>
 
@@ -242,6 +243,29 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
   <p class="rabisco centro" id="txt6"></p>
 </div>
 
+<!-- ============ 7 ============ -->
+<h2><span class="n">7</span> Multiplicar e dividir pedaços (e contas com vírgula)</h2>
+
+<p><strong>Metade de 3/4 da pizza</strong> é quanto? Corte cada um dos 3 pedaços ao meio: ficam 3 pedaços, agora de um oitavo cada. Ou seja, <span class="mono">1/2 × 3/4 = 3/8</span>. A regra: <strong>multiplique os de cima e multiplique os de baixo</strong> — e aqui, ao contrário da soma, não precisa igualar nada antes. "De" quer dizer "vezes": metade <em>de</em> é "× 1/2".</p>
+
+<p><strong>Quantos copos de 1/4 de litro cabem em 3 litros?</strong> Cada litro enche 4 copos, então 3 litros enchem 12: <span class="mono">3 ÷ 1/4 = 3 × 4 = 12</span>. Dividir por uma fração é <strong>multiplicar pela fração de cabeça para baixo</strong> (o inverso): <span class="mono">2/3 ÷ 1/6 = 2/3 × 6/1 = 12/3 = 4</span> — um sexto cabe 4 vezes em dois terços.</p>
+
+<div class="aposta" data-aposta="meio-vezes-meio" data-certa="1">
+  <p>Quanto é <span class="mono">0,5 × 0,5</span>?</p>
+  <div class="palpites"><button>2,5</button><button>0,25</button><button>0,025</button><button>1</button></div>
+  <div class="revela" hidden><p><strong>0,25.</strong> 0,5 é metade, e metade da metade é um quarto. Multiplicar por um número menor que 1 <em>diminui</em> — por isso o resultado é menor que os dois. Pela regra da vírgula: 5 × 5 = 25, e as duas casas depois da vírgula (uma de cada) dão 0,25.</p></div>
+</div>
+
+<p>Com vírgula, faça a conta <strong>sem a vírgula</strong> e devolva no fim: na multiplicação, o resultado tem tantas casas depois da vírgula quanto os dois números juntos (<span class="mono">0,3 × 0,2</span>: 3 × 2 = 6, duas casas → <span class="mono">0,06</span>). Na divisão, multiplique os dois números por 10 até sumir a vírgula de quem divide — a divisão não muda, como na fração equivalente da seção 2: <span class="mono">1,5 ÷ 0,5 = 15 ÷ 5 = 3</span>.</p>
+
+<div class="aposta" data-aposta="seis-por-meio" data-certa="1">
+  <p>Quanto é <span class="mono">6 ÷ 0,5</span>?</p>
+  <div class="palpites"><button>3</button><button>12</button><button>0,3</button><button>60</button></div>
+  <div class="revela" hidden><p><strong>12.</strong> A pergunta é "quantas metades cabem em 6?" — duas em cada inteiro, doze em seis. Dividir por um número menor que 1 <em>aumenta</em>. Pela regra: 6 ÷ 0,5 = 60 ÷ 5 = 12.</p></div>
+</div>
+
+<div class="sticky">× fração: de cima × de cima, de baixo × de baixo.<br>÷ fração: vire a de trás de cabeça para baixo e multiplique.<br>Com vírgula: conte sem ela e devolva as casas no fim.</div>
+
 <div class="idiota">
   <div class="tit">Não existe pergunta idiota</div>
   <p class="q">0,5 e 0,50 são o mesmo número?</p>
@@ -259,8 +283,11 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
     <li>Decimal é fração de 10, 100, 1000: <span class="mono">0,37 = 37/100</span>.</li>
     <li>Negativos ficam à esquerda do zero; somar anda para a direita, subtrair para a esquerda.</li>
     <li>Sinais iguais multiplicados dão <strong>+</strong>; diferentes dão <strong>−</strong>.</li>
+      <li>Multiplicar frações: de cima × de cima e de baixo × de baixo (<span class="mono">1/2 × 3/4 = 3/8</span>). Dividir: multiplique pelo inverso (<span class="mono">3 ÷ 1/4 = 12</span>). Vezes um número menor que 1 diminui; dividido por ele aumenta.</li>
   </ul>
 </div>
+
+<div class="carta" data-carta="D2-multiplicar-fracoes"></div>
 
 <!-- ============ exercicios ============ -->
 <h2><span class="n">✏️</span> Afie o lápis</h2>
@@ -351,6 +378,9 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
 <script src="../../assets/auth-ui.js"></script>
 <script src="../../assets/catalogo.js"></script>
 <script src="../../assets/menu.js"></script>
+<script src="../../assets/cartas.js"></script>
+<script src="../../assets/caixa.js"></script>
+<script src="../../assets/missao.js"></script>
 <script>
 (function(){
 "use strict";

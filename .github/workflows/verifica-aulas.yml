@@ -19,6 +19,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Mapa de trilhas, pré-requisitos e peças da missão
+        run: node tests/padrao.js
       - name: Instala Playwright e Chromium
         run: |
           npm install --no-save playwright

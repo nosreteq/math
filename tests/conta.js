@@ -149,7 +149,7 @@ function confere(cond, msg) { console.log((cond ? '  ✔ ' : '  ✘ ') + msg); i
   await p.goto(BASE + '/index.html#/desempenho');
   await p.waitForSelector('.dsp .tile');
   const tiles = await p.textContent('.dsp .tiles');
-  confere(/3\s*de 240 exercícios feitos/.test(tiles.replace(/\s+/g, ' ')), 'mostra 3 exercícios feitos');
+  confere(/3\s*de 252 exercícios feitos/.test(tiles.replace(/\s+/g, ' ')), 'mostra 3 exercícios feitos');
   confere((await p.textContent('.dsp')).includes('Aula 1 — Múltiplos'), 'lista a aula com atividade');
   confere((await p.textContent('.dsp')).includes('Exercício 4'), 'o ex4 (que teve erro) aparece em "Para revisar"');
   confere(await p.locator('.dsp .grafico svg path').count() >= 1, 'desenha a evolução semanal');
@@ -157,7 +157,7 @@ function confere(cond, msg) { console.log((cond ? '  ✔ ' : '  ✘ ') + msg); i
   console.log('recarregar');
   await p.reload();
   await p.waitForSelector('.dsp .tile');
-  confere(/3\s*de 240/.test((await p.textContent('.dsp .tiles')).replace(/\s+/g, ' ')), 'os dados continuam depois de recarregar');
+  confere(/3\s*de 252/.test((await p.textContent('.dsp .tiles')).replace(/\s+/g, ' ')), 'os dados continuam depois de recarregar');
 
   console.log('exportar, apagar, importar');
   const [down] = await Promise.all([p.waitForEvent('download'), p.click('[data-exportar]')]);

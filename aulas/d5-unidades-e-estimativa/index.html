@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missão D5 — Unidades e estimativa | Matemática do Zero</title>
+<style>
+:root{
+  --papel:#f6f2e9; --papel2:#fffdf7; --tinta:#1b1b1b; --cinza:#6b7280;
+  --azul:#2563eb; --azulc:#dbeafe; --verm:#dc2626; --vermc:#fee2e2;
+  --verde:#059669; --verdec:#d1fae5; --amar:#fde68a; --laranja:#d97706;
+  --roxo:#7c3aed; --linha:#c9c1ae;
+  --mao:'Comic Sans MS','Comic Neue','Chalkboard SE','Bradley Hand','Marker Felt','Segoe Print','Ink Free',cursive;
+  --corpo:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--corpo);font-size:17px;line-height:1.65}
+.wrap{max-width:820px;margin:0 auto;padding:0 22px 90px}
+
+header{background:var(--tinta);color:var(--papel2);padding:34px 22px 30px;margin-bottom:34px;border-bottom:6px solid var(--laranja)}
+header .inner{max-width:820px;margin:0 auto}
+.serie{font-family:var(--mao);font-size:15px;letter-spacing:.5px;color:var(--amar);margin:0 0 6px}
+header h1{margin:0;font-size:40px;line-height:1.1;letter-spacing:-.5px}
+header .sub{margin:12px 0 0;color:#cfc9bb;font-size:17px;max-width:620px}
+.aula-num{display:inline-block;background:var(--laranja);color:#fff;font-weight:700;padding:3px 13px;border-radius:20px;font-size:14px;margin-bottom:14px;letter-spacing:.5px}
+.voltou{background:#3a3a3a;border-left:5px solid var(--amar);padding:12px 18px;margin:18px 0 0;font-size:15.5px;color:#e6e0d2;border-radius:0 8px 8px 0}
+
+h2{font-size:29px;margin:52px 0 6px;line-height:1.2;border-bottom:3px solid var(--tinta);padding-bottom:8px}
+h2 .n{color:var(--laranja);font-family:var(--mao);font-size:24px;margin-right:8px}
+h3{font-size:21px;margin:32px 0 8px}
+p{margin:14px 0}
+.grande{font-size:20px}
+.centro{text-align:center}
+code,.mono{font-family:'Consolas','Monaco',monospace;background:#eae4d6;padding:2px 7px;border-radius:4px;font-size:.95em}
+
+.guru{display:flex;gap:18px;align-items:flex-start;margin:34px 0;background:linear-gradient(#efe9db,#e8e1d0);border-left:6px solid var(--roxo);padding:20px 22px;border-radius:4px}
+.guru svg{flex:0 0 92px}
+.guru .fala{position:relative;background:#fff;border:2px solid var(--tinta);border-radius:16px;padding:14px 18px;font-family:var(--mao);font-size:16.5px;line-height:1.55}
+.guru .fala:before{content:"";position:absolute;left:-11px;top:26px;width:0;height:0;border:10px solid transparent;border-right-color:var(--tinta)}
+.guru .fala:after{content:"";position:absolute;left:-8px;top:26px;width:0;height:0;border:10px solid transparent;border-right-color:#fff}
+.guru .quem{font-family:var(--mao);font-size:13px;color:var(--roxo);text-align:center;margin-top:4px;font-weight:700}
+
+.idiota{background:#e7eefc;border:3px solid var(--azul);border-radius:10px;padding:6px 24px 20px;margin:34px 0}
+.idiota .tit{font-family:var(--mao);font-size:20px;font-weight:700;color:#fff;background:var(--azul);display:inline-block;padding:5px 16px;border-radius:0 0 10px 10px;margin:0 0 8px}
+.idiota .q{font-weight:700;margin:16px 0 4px}
+.idiota .q:before{content:"P: ";color:var(--azul);font-weight:800}
+.idiota .a{margin:0 0 6px}
+.idiota .a:before{content:"R: ";color:var(--verm);font-weight:800}
+
+.cuidado{background:var(--vermc);border:3px dashed var(--verm);border-radius:10px;padding:16px 20px;margin:30px 0}
+.cuidado .tit{font-family:var(--mao);font-weight:700;color:var(--verm);font-size:19px;margin-bottom:2px}
+
+.pontos{background:#fff;border:3px solid var(--tinta);border-radius:10px;padding:8px 26px 22px;margin:44px 0;box-shadow:6px 6px 0 rgba(27,27,27,.13)}
+.pontos .tit{font-family:var(--mao);font-size:22px;font-weight:700;background:var(--amar);display:inline-block;padding:6px 18px;border:3px solid var(--tinta);border-radius:8px;transform:rotate(-1.5deg);margin:-22px 0 10px}
+.pontos ul{padding-left:22px;margin:8px 0}
+.pontos li{margin:9px 0}
+
+.sticky{background:var(--amar);padding:16px 20px;font-family:var(--mao);font-size:16px;transform:rotate(-1.2deg);box-shadow:3px 4px 9px rgba(0,0,0,.16);margin:30px auto;max-width:540px;border-radius:2px}
+.rabisco{font-family:var(--mao);color:var(--laranja);font-size:15.5px;line-height:1.4}
+
+.lab{background:var(--papel2);border:3px solid var(--tinta);border-radius:12px;padding:8px 24px 26px;margin:34px 0;box-shadow:6px 6px 0 rgba(27,27,27,.13)}
+.lab .tit{font-family:var(--mao);font-size:19px;font-weight:700;background:var(--verde);color:#fff;display:inline-block;padding:6px 16px;border-radius:8px;transform:rotate(-1deg);margin:-20px 0 6px;border:3px solid var(--tinta)}
+.controles{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}
+button{font-family:var(--corpo);font-size:16px;font-weight:700;cursor:pointer;background:var(--azul);color:#fff;border:3px solid var(--tinta);border-radius:9px;padding:9px 18px;box-shadow:3px 3px 0 var(--tinta);transition:.09s}
+button:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--tinta)}
+button:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--tinta)}
+button.sec{background:#fff;color:var(--tinta)}
+button.on{background:var(--verde)}
+button:disabled{opacity:.5;cursor:not-allowed;box-shadow:none;transform:none}
+.alt:focus-visible{outline:3px solid var(--laranja);outline-offset:2px}
+input[type=number]{font-family:var(--corpo);font-size:18px;font-weight:700;width:92px;padding:8px 10px;border:3px solid var(--tinta);border-radius:9px;background:#fff;text-align:center}
+input:focus{outline:3px solid var(--amar)}
+input[type=range]{width:100%;max-width:280px;accent-color:var(--azul);height:26px;vertical-align:middle}
+label.lab-l{font-weight:700;font-size:15px}
+.sl-linha{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0}
+.sl-val{font-family:var(--mao);font-size:22px;font-weight:700;min-width:52px;text-align:center;background:var(--amar);border:2px solid var(--tinta);border-radius:8px;padding:1px 8px}
+
+.tela{background:#fff;border:2px solid var(--linha);border-radius:10px;padding:6px}
+.tela svg{width:100%;height:auto;display:block;max-width:400px;margin:0 auto}
+
+.ex{background:var(--papel2);border:3px solid var(--tinta);border-radius:12px;padding:8px 24px 24px;margin:30px 0;box-shadow:6px 6px 0 rgba(27,27,27,.13);position:relative}
+.ex .tit{font-family:var(--mao);font-size:19px;font-weight:700;background:var(--laranja);color:#fff;display:inline-block;padding:6px 16px;border-radius:8px;transform:rotate(-1deg);margin:-20px 0 6px;border:3px solid var(--tinta)}
+.alt{display:block;background:#fff;border:3px solid var(--tinta);border-radius:10px;padding:12px 16px;margin:9px 0;cursor:pointer;font-size:16.5px;transition:.12s;font-weight:600}
+.alt:hover{background:var(--amar)}
+.alt.certa{background:var(--verdec);border-color:var(--verde)}
+.alt.errada{background:var(--vermc);border-color:var(--verm)}
+.fb{margin-top:14px;font-family:var(--mao);font-size:17px;min-height:0;padding:0;border-radius:9px;overflow:hidden;transition:.2s}
+.fb.mostra{padding:12px 16px;min-height:24px}
+.fb.ok{background:var(--verdec);border:3px solid var(--verde);color:#065f46}
+.fb.no{background:var(--vermc);border:3px solid var(--verm);color:#991b1b}
+@keyframes chacoalha{0%,100%{transform:translateX(0)}15%{transform:translateX(-10px)}30%{transform:translateX(10px)}45%{transform:translateX(-7px)}60%{transform:translateX(7px)}75%{transform:translateX(-3px)}}
+.chacoalha{animation:chacoalha .5s}
+@keyframes pulsa{0%{transform:scale(1)}45%{transform:scale(1.11)}100%{transform:scale(1)}}
+.pulsa{animation:pulsa .45s}
+.selo{position:absolute;right:16px;top:14px;font-size:34px;opacity:0;transform:scale(.2) rotate(-25deg);transition:.4s cubic-bezier(.34,1.7,.5,1)}
+.selo.ver{opacity:1;transform:scale(1) rotate(-12deg)}
+.dica{font-size:14.5px;color:var(--cinza);margin-top:10px;font-style:italic}
+
+.placar{background:var(--tinta);color:var(--papel2);border-radius:14px;padding:26px 28px;margin:44px 0 0;text-align:center}
+.placar .n{font-size:52px;font-weight:800;font-family:var(--mao);color:var(--amar);line-height:1}
+.barra{height:20px;background:#3a3a3a;border-radius:12px;overflow:hidden;margin:16px auto;max-width:420px}
+.barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--verde),var(--amar));transition:.6s}
+.conf{position:fixed;top:-20px;width:11px;height:16px;z-index:99;pointer-events:none;border-radius:2px}
+@keyframes cai{to{transform:translateY(105vh) rotate(720deg);opacity:.1}}
+
+footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:var(--cinza);font-size:15px;text-align:center}
+@media(max-width:620px){header h1{font-size:30px}h2{font-size:24px}.guru{flex-direction:column;align-items:center}.guru svg{flex:0 0 auto}}
+</style>
+<link rel="stylesheet" href="../../assets/pecas.css">
+<link rel="stylesheet" href="../../assets/missao.css">
+</head>
+<body>
+
+<header>
+  <div class="inner">
+    <p class="serie">✏️ MATEMÁTICA DO ZERO — trilha D, dinheiro e medidas · nível 1, básico</p>
+    <span class="aula-num">MISSÃO D5 · TRILHA D · NÍVEL 1 · BÁSICO</span>
+    <h1>Unidades e estimativa</h1>
+    <p class="sub">Quantos litros cabem na caixa-d'água? Quantos metros tem uma maratona em centímetros? A escada de 10 converte qualquer medida — e o truque de Fermi acerta o tamanho da resposta sem dado nenhum.</p>
+    <div class="voltou"><strong>Você já sabe:</strong> a vírgula é uma fração de 10, 100, 1000 (Aula 2) e a regra de três compara grandezas proporcionais (Aula 3). Hoje a vírgula anda por uma escada.</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<div class="problema-dia" data-problema-do-dia>
+  <div class="tit">❓ Problema do dia</div>
+  <p class="pergunta">Quantos litros de água a sua casa gasta por mês?</p>
+  <p>Você não tem o medidor na mão, nem a conta de água. Mesmo assim dá para chegar a um número do tamanho certo — e decidir se um chuveiro mais econômico vale a pena. No fim da aula você monta essa conta no laboratório 6.</p>
+  <p class="nota">Ferramentas desta missão: converter unidades (comprimento, área, volume, litro, tempo) e estimar a ordem de grandeza.</p>
+</div>
+
+<div class="cerebro">
+  <div class="tit">🧠 Poder do cérebro</div>
+  <p>Uma caixa de papelão tem <strong>1 metro</strong> de cada lado. Quantas garrafas de <strong>1 litro</strong> de água cabem dentro dela? Chute um número antes de continuar.</p>
+  <details><summary>Ver a resposta</summary><p>Mil. É bem mais do que quase todo mundo chuta: 10 garrafas de comprido, 10 de largura e 10 de altura. A seção 3 mostra por que o volume pula de 1000 em 1000 quando o lado pula de 10 em 10.</p></details>
+</div>
+
+<!-- ============ 1 ============ -->
+<h2><span class="n">1</span> A escada de 10</h2>
+
+<p>Um metro tem 10 decímetros, 100 centímetros, 1000 milímetros. Do outro lado, 1000 metros fazem um quilômetro. Cada degrau da escada é <strong>× 10</strong>: descer um degrau (para uma unidade menor) multiplica por 10; subir divide por 10. Na prática, é só a <strong>vírgula andando</strong> — uma casa por degrau.</p>
+
+<div class="sticky">km · hm · dam · <strong>m</strong> · dm · cm · mm<br>Desceu um degrau: × 10 (a vírgula anda para a direita). Subiu: ÷ 10 (anda para a esquerda).</div>
+
+<div class="lab">
+  <div class="tit">🔧 Laboratório: a escada das unidades</div>
+  <p>Escolha uma medida em metros e para qual unidade levar. A bolinha desce ou sobe a escada e a vírgula anda junto.</p>
+  <div class="sl-linha"><label class="lab-l" for="slV1" style="min-width:110px">medida (m):</label><input type="range" id="slV1" min="1" max="300" step="1" value="25"><span class="sl-val" id="vV1">2,5</span></div>
+  <div class="sl-linha"><label class="lab-l" for="slU1" style="min-width:110px">levar para:</label><input type="range" id="slU1" min="0" max="6" step="1" value="5"><span class="sl-val" id="vU1">cm</span></div>
+  <div class="tela"><svg id="svg1" role="img" aria-label="Escada com as unidades de comprimento e a medida convertida"></svg></div>
+  <p class="rabisco centro" id="txt1"></p>
+</div>
+
+<div class="porque">
+  <div class="tit">✅ Por que funciona? A vírgula anda porque o sistema é de 10</div>
+  <ol>
+    <li>No nosso jeito de escrever números, cada casa vale 10 vezes a casa da direita: em 2,5, o 2 são unidades e o 5 são décimos.</li>
+    <li>Multiplicar por 10 empurra cada algarismo uma casa para a esquerda — que é o mesmo que a vírgula andar uma casa para a direita: 2,5 × 10 = 25.</li>
+    <li>O sistema métrico foi inventado (na França, em 1795) justamente para que cada unidade fosse 10 vezes a vizinha. Por isso converter vira só andar com a vírgula. Polegadas, pés e milhas não têm essa sorte.</li>
+  </ol>
+</div>
+
+<!-- ============ 2 ============ -->
+<h2><span class="n">2</span> Área: a escada pula de 100 em 100</h2>
+
+<p>Um <strong>metro quadrado</strong> (m²) é um quadrado de 1 m de lado. Quantos quadradinhos de 1 cm cabem nele? A tentação é dizer 100 — mas 100 é só uma fileira. São 100 fileiras de 100: <span class="mono">100 × 100 = 10.000 cm²</span>. Para área, cada degrau da escada vale <strong>× 100</strong>, porque você corta os <em>dois</em> lados.</p>
+
+<div class="lab">
+  <div class="tit">🔧 Laboratório: cortar o metro quadrado</div>
+  <p>Corte cada lado do quadrado de 1 m em mais partes e conte os quadradinhos.</p>
+  <div class="sl-linha"><label class="lab-l" for="slK2" style="min-width:150px">cortar cada lado em:</label><input type="range" id="slK2" min="1" max="10" step="1" value="10"><span class="sl-val" id="vK2">10</span></div>
+  <div class="tela"><svg id="svg2" role="img" aria-label="Quadrado de 1 metro dividido numa grade de quadradinhos"></svg></div>
+  <p class="rabisco centro" id="txt2"></p>
+</div>
+
+<!-- ============ 3 ============ -->
+<h2><span class="n">3</span> Volume e litro: a escada pula de 1000 em 1000</h2>
+
+<p>Com volume, você corta <em>três</em> lados: comprimento, largura e altura. Um cubo de 1 dm de lado (10 cm) tem exatamente <strong>1 litro</strong>. E um <strong>metro cúbico</strong> (m³), o cubo de 1 m de lado, tem 10 × 10 × 10 desses cubinhos.</p>
+
+<div class="aposta" data-aposta="caixa" data-certa="2">
+  <p>Quantos litros cabem num cubo de 1 m × 1 m × 1 m?</p>
+  <div class="palpites"><button>10 L</button><button>100 L</button><button>1.000 L</button><button>10.000 L</button></div>
+  <div class="revela" hidden><p>São <strong>1.000 litros</strong>: 10 cubinhos de 1 litro no comprimento, 10 na largura e 10 na altura. É por isso que a conta de água vem em m³: cada metro cúbico são mil litros. Confira no laboratório abaixo.</p></div>
+</div>
+
+<div class="lab">
+  <div class="tit">🔧 Laboratório: litros dentro de um cubo</div>
+  <p>Mude o lado do cubo, em decímetros. Cada cubinho tem 1 dm de lado — ou seja, 1 litro.</p>
+  <div class="sl-linha"><label class="lab-l" for="slL3" style="min-width:110px">lado (dm):</label><input type="range" id="slL3" min="1" max="10" step="1" value="4"><span class="sl-val" id="vL3">4</span></div>
+  <div class="tela"><svg id="svg3" role="img" aria-label="Cubo desenhado em perspectiva com a grade de cubinhos de 1 litro"></svg></div>
+  <p class="rabisco centro" id="txt3"></p>
+</div>
+
+<div class="cuidado">
+  <div class="tit">⚠️ Cuidado — área e volume não andam de 10 em 10</div>
+  <p style="margin:6px 0 0">1 m = 100 cm, mas <span class="mono">1 m² = 10.000 cm²</span> e <span class="mono">1 m³ = 1.000.000 cm³</span>. O erro mais comum é converter metro quadrado ou metro cúbico como se fosse metro. Uma saída segura: converta <strong>cada lado</strong> antes de multiplicar. Uma caixa de 1,2 m × 1 m × 0,5 m tem 12 dm × 10 dm × 5 dm = 600 dm³ = 600 litros.</p>
+</div>
+
+<!-- ============ 4 ============ -->
+<h2><span class="n">4</span> O tempo não é de 10 em 10</h2>
+
+<p>Uma hora tem <strong>60</strong> minutos, não 100. Por isso <span class="mono">1,5 h</span> é 1 hora e <strong>30</strong> minutos (meia hora), e não 1 hora e 50. Para converter minutos em horas, divida por 60; para passar o resto para minutos, multiplique a parte depois da vírgula por 60.</p>
+
+<div class="lab">
+  <div class="tit">🔧 Laboratório: minutos, horas e a vírgula enganosa</div>
+  <p>Arraste os minutos. A barra mostra cada hora cheia e o pedaço que sobra.</p>
+  <div class="sl-linha"><label class="lab-l" for="slM4" style="min-width:110px">minutos:</label><input type="range" id="slM4" min="0" max="300" step="5" value="135"><span class="sl-val" id="vM4">135</span></div>
+  <div class="tela"><svg id="svg4" role="img" aria-label="Barras de 60 minutos preenchidas com os minutos escolhidos"></svg></div>
+  <p class="rabisco centro" id="txt4"></p>
+</div>
+
+<div class="guru">
+  <svg viewBox="0 0 100 118" width="92">
+    <ellipse cx="50" cy="112" rx="34" ry="6" fill="#00000018"/>
+    <path d="M50 60 L20 108 L80 108 Z" fill="#7c3aed" stroke="#1b1b1b" stroke-width="3"/>
+    <circle cx="50" cy="34" r="20" fill="#f3d5b5" stroke="#1b1b1b" stroke-width="3"/>
+    <path d="M30 36 q20 46 40 0 q-6 34 -20 34 q-14 0 -20 -34" fill="#e5e7eb" stroke="#1b1b1b" stroke-width="3"/>
+    <path d="M40 31 q5 -4 10 0" fill="none" stroke="#1b1b1b" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M52 31 q5 -4 10 0" fill="none" stroke="#1b1b1b" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M30 22 q20 -12 40 0" fill="none" stroke="#1b1b1b" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="24" cy="86" r="7" fill="#f3d5b5" stroke="#1b1b1b" stroke-width="3"/>
+    <circle cx="76" cy="86" r="7" fill="#f3d5b5" stroke="#1b1b1b" stroke-width="3"/>
+  </svg>
+  <div>
+    <div class="fala">Antes de fazer qualquer conta com medidas, pergunte: as unidades são as mesmas? Metade dos erros de engenharia famosos — inclusive uma sonda espacial perdida em Marte — foi alguém somando unidades diferentes sem perceber.</div>
+    <div class="quem">— o Guru</div>
+  </div>
+</div>
+
+<!-- ============ 5 ============ -->
+<h2><span class="n">5</span> Estimativa de Fermi: o tamanho certo, sem dado nenhum</h2>
+
+<p>O físico Enrico Fermi gostava de perguntas impossíveis: "quantos afinadores de piano existem em Chicago?". O truque é <strong>quebrar a pergunta em pedaços que você consegue chutar</strong> (quantas pessoas, quantas casas têm piano, quantas afinações por ano…), multiplicar e olhar só o <strong>tamanho</strong> da resposta: é perto de 10, de 100, de 1.000? Esse tamanho se chama <strong>ordem de grandeza</strong>.</p>
+
+<p>Os chutes erram — uns para cima, outros para baixo — e os erros costumam se compensar. O resultado quase sempre cai na ordem de grandeza certa, e muitas decisões só precisam disso: "dá ou não dá?", "vale ou não vale?".</p>
+
+<div class="lab" data-jogo>
+  <div class="tit">🎮 Laboratório-jogo: acerte a ordem de grandeza</div>
+  <p>Uma pergunta é sorteada. Escolha o tamanho da resposta. O jogo diz "mais" ou "menos" até você acertar — tente vencer com poucas tentativas. Vale o tamanho mais perto <em>em vezes</em>: 500 está a 5 vezes de 100 e só a 2 vezes de 1.000, então fica com 1.000.</p>
+  <div id="jogo5" data-sorteio></div>
+  <p class="pergunta-jogo" id="perg5" style="font-weight:700;font-size:18px"></p>
+  <div class="controles" id="ops5"></div>
+  <p class="rabisco" id="txt5"></p>
+</div>
+
+<!-- ============ 6 ============ -->
+<h2><span class="n">6</span> De volta ao problema do dia</h2>
+
+<p>Agora o problema do dia sai em minutos: quanto gasta cada banho, cada descarga, a cozinha e a limpeza, vezes as pessoas, vezes 30 dias. Antes de montar a conta, aposte.</p>
+
+<div class="aposta" data-aposta="familia" data-certa="1">
+  <p>Uma família de 4 pessoas gasta, por mês, mais perto de quantos litros?</p>
+  <div class="palpites"><button>1.000 L</button><button>10.000 L</button><button>100.000 L</button><button>1.000.000 L</button></div>
+  <div class="revela" hidden><p>Mais perto de <strong>10.000 litros</strong> (10 m³). A média brasileira fica em torno de 150 litros por pessoa por dia: 150 × 4 × 30 = 18.000 L. Um caminhão-pipa leva uns 10.000 L — a família gasta perto de dois por mês. Monte a sua conta abaixo.</p></div>
+</div>
+
+<div class="lab">
+  <div class="tit">🔧 Laboratório: a conta de água da casa</div>
+  <p>Ajuste os chutes para a sua casa. Cada barra é uma parte do gasto do mês.</p>
+  <div class="sl-linha"><label class="lab-l" for="slP6" style="min-width:190px">pessoas na casa:</label><input type="range" id="slP6" min="1" max="8" step="1" value="4"><span class="sl-val" id="vP6">4</span></div>
+  <div class="sl-linha"><label class="lab-l" for="slB6" style="min-width:190px">minutos de banho por dia:</label><input type="range" id="slB6" min="3" max="20" step="1" value="8"><span class="sl-val" id="vB6">8</span></div>
+  <div class="sl-linha"><label class="lab-l" for="slC6" style="min-width:190px">chuveiro (litros por minuto):</label><input type="range" id="slC6" min="4" max="15" step="1" value="10"><span class="sl-val" id="vC6">10</span></div>
+  <div class="sl-linha"><label class="lab-l" for="slD6" style="min-width:190px">descargas por pessoa por dia:</label><input type="range" id="slD6" min="2" max="8" step="1" value="5"><span class="sl-val" id="vD6">5</span></div>
+  <div class="tela"><svg id="svg6" role="img" aria-label="Barras com o gasto de água do mês em banho, descarga, cozinha e limpeza"></svg></div>
+  <p class="rabisco centro" id="txt6"></p>
+</div>
+
+<!-- ============ programar ============ -->
+<h2><span class="n">💻</span> Programe a escada</h2>
+
+<p>Um computador converte unidades do mesmo jeito que você: andando degraus. Complete a função e aperte Rodar — os testes dizem se ela funciona.</p>
+
+<div class="codigo" data-codigo="escada">
+  <div class="tit">💻 Programe: a escada de 10</div>
+  <p>A lista <code>escada</code> tem as unidades da maior para a menor. Descer um degrau multiplica por 10; subir divide por 10. Complete a linha que falta (onde está o <code>???</code>) e depois escreva <code>litrosDaCaixa</code>: as medidas chegam em metros e a resposta sai em litros.</p>
+<textarea>const escada = ["km", "hm", "dam", "m", "dm", "cm", "mm"];
+
+function converte(valor, de, para) {
+  let degraus = escada.indexOf(para) - escada.indexOf(de);
+  while (degraus > 0) { valor = valor * 10; degraus = degraus - 1; }  // desce
+  while (degraus < 0) { valor = ???; degraus = degraus + 1; }        // sobe
+  return valor;
+}
+
+function litrosDaCaixa(comprimento, largura, altura) {
+  // 1 m³ = 1000 litros
+  return 0;
+}
+
+console.log("2,5 m em cm:", converte(2.5, "m", "cm"));</textarea>
+<script type="text/plain" class="testes">
+confere(converte(2.5, "m", "cm"), 250, "converte(2.5, \"m\", \"cm\")");
+confere(converte(1500, "m", "km"), 1.5, "converte(1500, \"m\", \"km\")");
+confere(converte(7, "cm", "cm"), 7, "converte(7, \"cm\", \"cm\")");
+confere(converte(3, "km", "m"), 3000, "converte(3, \"km\", \"m\")");
+confere(litrosDaCaixa(1.2, 1, 0.5), 600, "litrosDaCaixa(1.2, 1, 0.5)");
+confere(litrosDaCaixa(2, 2, 1), 4000, "litrosDaCaixa(2, 2, 1)");
+</script>
+<script type="text/plain" class="solucao">
+const escada = ["km", "hm", "dam", "m", "dm", "cm", "mm"];
+
+function converte(valor, de, para) {
+  let degraus = escada.indexOf(para) - escada.indexOf(de);
+  while (degraus > 0) { valor = valor * 10; degraus = degraus - 1; }  // desce
+  while (degraus < 0) { valor = valor / 10; degraus = degraus + 1; }  // sobe
+  return valor;
+}
+
+function litrosDaCaixa(comprimento, largura, altura) {
+  return comprimento * largura * altura * 1000;   // m³ → litros
+}
+
+console.log("2,5 m em cm:", converte(2.5, "m", "cm"));
+</script>
+</div>
+
+<div class="idiota">
+  <div class="tit">Não existe pergunta idiota</div>
+  <p class="q">Por que o computador às vezes mostra 0.30000000000000004 em vez de 0,3?</p>
+  <p class="a">Porque por dentro ele guarda números em base 2, e 0,1 não tem escrita exata em base 2 — como 1/3 não tem em base 10 (0,333…). O erro é minúsculo; para dinheiro e medidas, arredonde na hora de mostrar.</p>
+  <p class="q">Estimar não é "chutar"?</p>
+  <p class="a">É chutar <em>com método</em>: cada pedaço é um chute pequeno e defensável ("um banho tem uns 10 minutos"), e você sabe dizer de onde veio cada número. Se o resultado parecer estranho, dá para achar qual chute errou.</p>
+</div>
+
+<div class="pontos">
+  <div class="tit">Pontos importantes</div>
+  <ul>
+    <li>Comprimento: cada degrau da escada (km, hm, dam, m, dm, cm, mm) vale × 10 — a vírgula anda uma casa.</li>
+    <li>Área: cada degrau vale × 100 (<span class="mono">1 m² = 10.000 cm²</span>). Volume: × 1000 (<span class="mono">1 m³ = 1.000 L</span>).</li>
+    <li><span class="mono">1 dm³ = 1 litro</span> e <span class="mono">1 cm³ = 1 mL</span>.</li>
+    <li>Tempo é de 60 em 60: <span class="mono">1,5 h = 1 h 30 min</span>.</li>
+    <li>Na dúvida, converta cada lado antes de multiplicar.</li>
+    <li>Estimativa de Fermi: quebre em pedaços que dá para chutar, multiplique e olhe a ordem de grandeza.</li>
+  </ul>
+</div>
+
+<div class="carta" data-carta="D5-converter-unidades"></div>
+<div class="carta" data-carta="D5-estimativa-fermi"></div>
+
+<!-- ============ exercicios ============ -->
+<h2><span class="n">✏️</span> Afie o lápis</h2>
+<p>Seis exercícios. Erre à vontade — a correção explica o porquê.</p>
+
+<div class="ex" id="ex1" data-tipo="aplicar cotidiano">
+  <div class="tit">Exercício 1</div>
+  <div class="selo">✅</div>
+  <p>Uma garrafa de refrigerante tem <span class="mono">1,5 L</span>. Quantos copos de <span class="mono">250 mL</span> ela enche?</p>
+  <div class="alts" data-r="1">
+    <div class="alt" data-i="0">3 copos</div>
+    <div class="alt" data-i="1">6 copos</div>
+    <div class="alt" data-i="2">60 copos</div>
+    <div class="alt" data-i="3">0,6 copo</div>
+  </div>
+  <div class="fb"></div>
+</div>
+
+<div class="ex" id="ex2" data-tipo="aplicar">
+  <div class="tit">Exercício 2</div>
+  <div class="selo">✅</div>
+  <p>Quantos centímetros há em <span class="mono">3,2 m</span>?</p>
+  <p><input type="number" data-r="320" aria-label="Resposta do exercício 2"></p>
+  <button class="check" data-ex="ex2">Conferir</button>
+  <div class="fb"></div>
+  <p class="dica">Dica: de metro para centímetro são dois degraus para baixo.</p>
+</div>
+
+<div class="ex" id="ex3" data-tipo="aplicar cotidiano">
+  <div class="tit">Exercício 3</div>
+  <div class="selo">✅</div>
+  <p>Uma caixa-d'água tem forma de caixa de sapato: <span class="mono">1,2 m</span> de comprimento, <span class="mono">1 m</span> de largura e <span class="mono">0,5 m</span> de altura. Quantos <strong>litros</strong> cabem nela?</p>
+  <p><input type="number" data-r="600" aria-label="Resposta do exercício 3"></p>
+  <button class="check" data-ex="ex3">Conferir</button>
+  <div class="fb"></div>
+  <p class="dica">Dica: passe cada lado para decímetros — cada dm³ é um litro.</p>
+</div>
+
+<div class="ex" id="ex4" data-tipo="aplicar">
+  <div class="tit">Exercício 4</div>
+  <div class="selo">✅</div>
+  <p>Um metro quadrado tem quantos centímetros quadrados?</p>
+  <div class="alts" data-r="2">
+    <div class="alt" data-i="0">100 cm²</div>
+    <div class="alt" data-i="1">1.000 cm²</div>
+    <div class="alt" data-i="2">10.000 cm²</div>
+    <div class="alt" data-i="3">1.000.000 cm²</div>
+  </div>
+  <div class="fb"></div>
+</div>
+
+<div class="ex" id="ex5" data-tipo="desafio cotidiano">
+  <div class="tit">Exercício 5 — o desafio</div>
+  <div class="selo">🏆</div>
+  <p>Numa casa, 4 pessoas tomam, cada uma, um banho de 10 minutos por dia. O chuveiro gasta 10 litros por minuto. Quantos <strong>metros cúbicos</strong> de água os banhos gastam em 25 dias?</p>
+  <p><input type="number" data-r="10" aria-label="Resposta do exercício 5"></p>
+  <button class="check" data-ex="ex5">Conferir</button>
+  <div class="fb"></div>
+  <p class="dica">Dica: primeiro os litros (minutos × litros por minuto × pessoas × dias); depois, cada 1.000 L é 1 m³.</p>
+</div>
+
+<div class="ex" id="ex6" data-tipo="aplicar">
+  <div class="tit">Exercício 6 — quem faz o quê?</div>
+  <div class="selo">✅</div>
+  <p>Ligue cada coisa à unidade mais natural para medi-la.</p>
+  <table class="ligar">
+    <tr><td>uma colher de xarope</td><td><select data-r="0" aria-label="uma colher de xarope"><option value="">escolha...</option><option value="0">mililitros (mL)</option><option value="1">litros (L)</option><option value="2">metros cúbicos (m³)</option><option value="3">quilômetros (km)</option></select></td></tr>
+    <tr><td>uma garrafa de suco</td><td><select data-r="1" aria-label="uma garrafa de suco"><option value="">escolha...</option><option value="0">mililitros (mL)</option><option value="1">litros (L)</option><option value="2">metros cúbicos (m³)</option><option value="3">quilômetros (km)</option></select></td></tr>
+    <tr><td>a água de uma piscina</td><td><select data-r="2" aria-label="a água de uma piscina"><option value="">escolha...</option><option value="0">mililitros (mL)</option><option value="1">litros (L)</option><option value="2">metros cúbicos (m³)</option><option value="3">quilômetros (km)</option></select></td></tr>
+    <tr><td>a distância entre duas cidades</td><td><select data-r="3" aria-label="a distância entre duas cidades"><option value="">escolha...</option><option value="0">mililitros (mL)</option><option value="1">litros (L)</option><option value="2">metros cúbicos (m³)</option><option value="3">quilômetros (km)</option></select></td></tr>
+  </table>
+  <button class="check" data-ex="ex6">Conferir</button>
+  <div class="fb"></div>
+</div>
+
+<div class="placar" id="placar">
+  <p style="margin:0 0 4px;font-family:var(--mao);font-size:19px">Seu placar</p>
+  <div class="n"><span id="pn">0</span> / 6</div>
+  <div class="barra"><i id="pbar"></i></div>
+  <p id="pmsg" style="margin:0;color:#cfc9bb">Resolva os exercícios acima e acompanhe aqui.</p>
+</div>
+
+<footer>
+  Matemática do Zero · Missão D5 — Unidades e estimativa<br>
+  <strong>Próxima aula:</strong> Potências e raízes.
+</footer>
+
+</div>
+
+<script src="../../assets/banco.js"></script>
+<script src="../../assets/progresso.js"></script>
+<script src="../../assets/auth.js"></script>
+<script src="../../assets/auth-ui.js"></script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/menu.js"></script>
+<script src="../../assets/cartas.js"></script>
+<script src="../../assets/caixa.js"></script>
+<script src="../../assets/missao.js"></script>
+<script>
+(function(){
+"use strict";
+var AULA_ID = "d5-unidades-e-estimativa";
+var NS="http://www.w3.org/2000/svg";
+function $(id){ return document.getElementById(id); }
+function num(v,d){
+  if(d===undefined) d=2;
+  var p=Math.pow(10,d), r=Math.round(v*p)/p;
+  if(r===0) r=0;
+  return String(r).replace(".",",").replace("-","−");
+}
+function milhar(v){
+  var s=Math.round(v).toString(), neg=s.charAt(0)==="-"; if(neg) s=s.slice(1);
+  var out=""; while(s.length>3){ out="."+s.slice(-3)+out; s=s.slice(0,-3); }
+  return (neg?"−":"")+s+out;
+}
+function el(tag,attrs,pai){
+  var e=document.createElementNS(NS,tag);
+  for(var k in attrs) e.setAttribute(k,attrs[k]);
+  if(pai) pai.appendChild(e);
+  return e;
+}
+function limpa(g){ while(g.firstChild) g.removeChild(g.firstChild); }
+/* plano cartesiano: grade, eixos e conversao de coordenadas */
+function plano(svg,o){
+  /* ox/oy: desenha o plano numa regiao de um svg maior (sem mexer no viewBox) */
+  var w=o.w||400, h=o.h||300, ox=o.ox||0, oy=o.oy||0, regiao=("ox" in o)||("oy" in o);
+  if(!regiao) svg.setAttribute("viewBox","0 0 "+w+" "+h);
+  var P={w:w,h:h,o:o};
+  P.X=function(x){ return ox+(x-o.xmin)/(o.xmax-o.xmin)*w; };
+  P.Y=function(y){ return oy+h-(y-o.ymin)/(o.ymax-o.ymin)*h; };
+  P.xDe=function(px){ return o.xmin+(px-ox)/w*(o.xmax-o.xmin); };
+  var g=el("g",{},svg), px=o.px||1, py=o.py||1, i, eps=1e-9;
+  for(i=Math.ceil(o.xmin/px)*px;i<=o.xmax+eps;i+=px) el("line",{x1:P.X(i),y1:oy,x2:P.X(i),y2:oy+h,stroke:"#ece7da","stroke-width":1},g);
+  for(i=Math.ceil(o.ymin/py)*py;i<=o.ymax+eps;i+=py) el("line",{x1:ox,y1:P.Y(i),x2:ox+w,y2:P.Y(i),stroke:"#ece7da","stroke-width":1},g);
+  if(o.ymin<=0&&o.ymax>=0) el("line",{x1:ox,y1:P.Y(0),x2:ox+w,y2:P.Y(0),stroke:"#1b1b1b","stroke-width":1.6},g);
+  if(o.xmin<=0&&o.xmax>=0) el("line",{x1:P.X(0),y1:oy,x2:P.X(0),y2:oy+h,stroke:"#1b1b1b","stroke-width":1.6},g);
+  if(o.rotulos){
+    var lx=o.rotX||px, ly=o.rotY||py, y0=(o.ymin<=0&&o.ymax>=0)?P.Y(0):oy+h, x0=(o.xmin<=0&&o.xmax>=0)?P.X(0):ox;
+    var dx=(o.xmax-o.xmin)*0.03, dy=(o.ymax-o.ymin)*0.04;
+    for(i=Math.ceil(o.xmin/lx)*lx;i<=o.xmax+eps;i+=lx) if(Math.abs(i)>eps&&i>o.xmin+dx&&i<o.xmax-dx) el("text",{x:P.X(i),y:Math.min(oy+h-3,y0+14),"font-size":11,fill:"#6b7280","text-anchor":"middle"},g).textContent=num(i);
+    for(i=Math.ceil(o.ymin/ly)*ly;i<=o.ymax+eps;i+=ly) if(Math.abs(i)>eps&&i>o.ymin+dy&&i<o.ymax-dy) el("text",{x:x0-4<ox+14?x0+4:x0-4,y:P.Y(i)+4,"font-size":11,fill:"#6b7280","text-anchor":x0-4<ox+14?"start":"end"},g).textContent=num(i);
+  }
+  P.camada=el("g",{},svg);
+  if(regiao){
+    /* numa regiao, o que passa da borda e cortado para nao invadir o vizinho */
+    plano.n=(plano.n||0)+1;
+    var id="corte"+plano.n+"_"+Math.floor(Math.random()*1e6);
+    var cp=el("clipPath",{id:id},svg);
+    el("rect",{x:ox,y:oy,width:w,height:h},cp);
+    P.camada.setAttribute("clip-path","url(#"+id+")");
+  }
+  /* caminho de uma funcao, amostrada; valores fora da tela sao cortados */
+  P.d=function(f,a,b,n){
+    a=(a===undefined)?o.xmin:a; b=(b===undefined)?o.xmax:b; n=n||240;
+    var s="", novo=true, lim=(o.ymax-o.ymin)*3;
+    for(var k=0;k<=n;k++){
+      var x=a+(b-a)*k/n, y=f(x);
+      if(!isFinite(y)){ novo=true; continue; }
+      y=Math.max(o.ymin-lim,Math.min(o.ymax+lim,y));
+      s+=(novo?"M":"L")+P.X(x).toFixed(1)+" "+P.Y(y).toFixed(1)+" "; novo=false;
+    }
+    return s||"M0 0";
+  };
+  return P;
+}
+/* arrastar uma alca dentro de um svg; cb recebe coordenadas do viewBox */
+function arrasta(svg,alca,cb){
+  var ativo=false;
+  function pos(ev){
+    var r=svg.getBoundingClientRect(), vb=svg.viewBox.baseVal;
+    cb((ev.clientX-r.left)/r.width*vb.width,(ev.clientY-r.top)/r.height*vb.height);
+  }
+  alca.addEventListener("pointerdown",function(ev){ ativo=true; ev.preventDefault(); pos(ev); });
+  svg.addEventListener("pointermove",function(ev){ if(ativo) pos(ev); });
+  window.addEventListener("pointerup",function(){ ativo=false; });
+  teclaAlca(svg,alca,cb);
+}
+/* teclado: as setas movem a alça (Shift = passo maior); aumenta o passo até ela sair do lugar,
+   para funcionar também quando o laboratório encaixa a posição numa grade */
+function teclaAlca(svg,alca,cb){
+  alca.setAttribute("tabindex","0");
+  if(!alca.getAttribute("aria-label")) alca.setAttribute("aria-label","alça arrastável: use as setas do teclado");
+  alca.addEventListener("keydown",function(ev){
+    var d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[ev.key]; if(!d) return;
+    ev.preventDefault();
+    var r=svg.getBoundingClientRect(), vb=svg.viewBox.baseVal;
+    function centro(){ var b=alca.getBoundingClientRect(); return [(b.left+b.width/2-r.left)/r.width*vb.width,(b.top+b.height/2-r.top)/r.height*vb.height]; }
+    var c=centro(), passo=vb.width/(ev.shiftKey?20:80);
+    for(var k=1;k<=40;k++){
+      cb(c[0]+d[0]*passo*k,c[1]+d[1]*passo*k);
+      var n=centro(); if(Math.abs(n[0]-c[0])+Math.abs(n[1]-c[1])>0.5) break;
+    }
+  });
+}
+/* texto de receita sem "+ -": termos [[coef, "x²"], [coef, "x"], [coef, ""]] */
+function receita(termos){
+  var s="";
+  termos.forEach(function(t){
+    var c=t[0], v=t[1];
+    if(Math.abs(c)<1e-9) return;
+    var a=Math.abs(c), cs=(a===1&&v)?"":num(a);
+    if(s==="") s=(c<0?"−":"")+cs+v;
+    else s+=(c<0?" − ":" + ")+cs+v;
+  });
+  return s||"0";
+}
+/* potencia com expoente inteiro em sobrescrito (2¹⁰); com virgula fica 2^0,5 */
+function pot(b,n){
+  var t=num(n,1);
+  if(t.indexOf(",")!==-1) return b+"^"+t;
+  var m={"0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹","−":"⁻"};
+  return b+t.split("").map(function(c){return m[c]||c;}).join("");
+}
+
+
+/* ---------- lab 1: a escada das unidades ---------- */
+var UNID=["km","hm","dam","m","dm","cm","mm"];
+var svg1=$("svg1"); svg1.setAttribute("viewBox","0 0 400 220");
+function fmt(v){
+  /* sem notação exponencial: até 7 casas, sem zeros sobrando, com ponto de milhar */
+  var s=(Math.round(v*1e7)/1e7).toFixed(7).replace(/0+$/,"").replace(/\.$/,"");
+  var p=s.split("."), i=milhar(parseInt(p[0],10));
+  return p[1]?i+","+p[1]:i;
+}
+function pinta1(){
+  var v=parseInt($("slV1").value,10)/10, u=parseInt($("slU1").value,10);
+  $("vV1").textContent=num(v,1); $("vU1").textContent=UNID[u];
+  limpa(svg1);
+  for(var k=0;k<7;k++){
+    var x=18+k*52, y=30+k*24;
+    el("rect",{x:x,y:y,width:56,height:200-y,fill:k===3?"#fde68a":k===u?"#dbeafe":"#fffdf7",stroke:"#1b1b1b","stroke-width":1.5},svg1);
+    el("text",{x:x+28,y:y+18,"font-size":14,"font-weight":700,"text-anchor":"middle",fill:"#1b1b1b"},svg1).textContent=UNID[k];
+  }
+  var d=u-3, xb=18+u*52+28, yb=30+u*24-12;
+  el("circle",{cx:xb,cy:yb,r:9,fill:"#dc2626",stroke:"#1b1b1b","stroke-width":2},svg1);
+  if(d!==0){
+    var x0=18+3*52+28, y0=30+3*24-12;
+    el("path",{d:"M"+x0+" "+y0+" Q"+((x0+xb)/2)+" "+(Math.min(y0,yb)-30)+" "+xb+" "+(yb-10),fill:"none",stroke:"#2563eb","stroke-width":2.5,"stroke-dasharray":"6 4"},svg1);
+  }
+  var r=v*Math.pow(10,d), fator="";
+  if(d>0) fator=" (desceu "+d+(d>1?" degraus":" degrau")+": × "+milhar(Math.pow(10,d))+" — a vírgula anda "+d+(d>1?" casas":" casa")+" para a direita)";
+  else if(d<0) fator=" (subiu "+(-d)+(-d>1?" degraus":" degrau")+": ÷ "+milhar(Math.pow(10,-d))+" — a vírgula anda "+(-d)+(-d>1?" casas":" casa")+" para a esquerda)";
+  else fator=" (mesma unidade: nada muda)";
+  $("txt1").textContent=num(v,1)+" m = "+fmt(r)+" "+UNID[u]+fator;
+}
+$("slV1").addEventListener("input",pinta1); $("slU1").addEventListener("input",pinta1); pinta1();
+
+/* ---------- lab 2: cortar o metro quadrado ---------- */
+var svg2=$("svg2"); svg2.setAttribute("viewBox","0 0 400 250");
+function pinta2(){
+  var k=parseInt($("slK2").value,10); $("vK2").textContent=k;
+  limpa(svg2);
+  var L=200, x0=20, y0=20, s=L/k;
+  for(var i=0;i<k;i++) for(var j=0;j<k;j++)
+    el("rect",{x:x0+i*s,y:y0+j*s,width:s,height:s,fill:(i===0)?"#bfdbfe":"#fff",stroke:"#9ca3af","stroke-width":0.8},svg2);
+  el("rect",{x:x0,y:y0,width:L,height:L,fill:"none",stroke:"#1b1b1b","stroke-width":2.5},svg2);
+  el("text",{x:x0+L/2,y:y0+L+20,"font-size":13,"text-anchor":"middle",fill:"#1b1b1b"},svg2).textContent="1 m = "+k+" partes";
+  var nome={1:"o metro inteiro",10:"decímetro",100:"centímetro"}[k];
+  el("text",{x:240,y:60,"font-size":15,"font-weight":700,fill:"#1b1b1b"},svg2).textContent=k+" × "+k+" = "+(k*k);
+  el("text",{x:240,y:84,"font-size":13,fill:"#6b7280"},svg2).textContent="quadradinhos";
+  el("text",{x:240,y:120,"font-size":13,fill:"#2563eb"},svg2).textContent="em azul: só a 1ª fileira ("+k+")";
+  var t=k+" × "+k+" = "+(k*k)+" quadradinhos.";
+  if(k===10) t+=" Cada um tem 1 dm de lado: 1 m² = 100 dm². E se cada dm fosse cortado em 10 cm? 100 × 100 = 10.000 cm².";
+  else if(k===1) t+=" Sem cortar, é só o metro quadrado inteiro.";
+  else t+=" Cortar o lado em "+k+" multiplica a quantidade por "+(k*k)+", não por "+k+": os dois lados foram cortados.";
+  $("txt2").textContent=t;
+}
+$("slK2").addEventListener("input",pinta2); pinta2();
+
+/* ---------- lab 3: litros dentro de um cubo ---------- */
+var svg3=$("svg3"); svg3.setAttribute("viewBox","0 0 400 300");
+function pinta3(){
+  var n=parseInt($("slL3").value,10); $("vL3").textContent=n;
+  limpa(svg3);
+  var s=16, ox=120, oy=285, dx=s*0.55, dy=s*0.35;
+  function P(x,y,z){ return [ox+x*s+y*dx, oy-z*s-y*dy]; }
+  function face(pts,cor){ el("polygon",{points:pts.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1);}).join(" "),fill:cor,stroke:"#1b1b1b","stroke-width":0.7},svg3); }
+  var i,j;
+  /* frente (y=0), topo (z=n) e lado (x=n), com a grade de cubinhos */
+  for(i=0;i<n;i++) for(j=0;j<n;j++) face([P(i,0,j),P(i+1,0,j),P(i+1,0,j+1),P(i,0,j+1)],"#93c5fd");
+  for(i=0;i<n;i++) for(j=0;j<n;j++) face([P(i,j,n),P(i+1,j,n),P(i+1,j+1,n),P(i,j+1,n)],"#dbeafe");
+  for(i=0;i<n;i++) for(j=0;j<n;j++) face([P(n,i,j),P(n,i+1,j),P(n,i+1,j+1),P(n,i,j+1)],"#60a5fa");
+  var L=n*n*n;
+  el("text",{x:20,y:30,"font-size":15,"font-weight":700,fill:"#1b1b1b"},svg3).textContent=n+" × "+n+" × "+n+" = "+milhar(L)+" cubinhos";
+  el("text",{x:20,y:50,"font-size":13,fill:"#6b7280"},svg3).textContent="cada cubinho: 1 dm³ = 1 litro";
+  var t="Lado de "+n+" dm ("+(n*10)+" cm): "+milhar(L)+(L===1?" litro.":" litros.");
+  if(n===10) t+=" É o metro cúbico: 1 m³ = 1.000 L — a unidade da conta de água.";
+  else if(n===5) t+=" Metade do lado guarda só 1/8 do volume: 125 contra 1.000.";
+  else t+=" Dobrar o lado multiplica o volume por 8 (2 × 2 × 2).";
+  $("txt3").textContent=t;
+}
+$("slL3").addEventListener("input",pinta3); pinta3();
+
+/* ---------- lab 4: minutos e horas ---------- */
+var svg4=$("svg4"); svg4.setAttribute("viewBox","0 0 400 150");
+function pinta4(){
+  var m=parseInt($("slM4").value,10); $("vM4").textContent=m;
+  limpa(svg4);
+  var h=Math.floor(m/60), resto=m%60, barras=Math.max(1,Math.ceil(m/60)), w=Math.min(70,360/barras-8);
+  for(var k=0;k<barras;k++){
+    var x=20+k*(w+8), cheio=Math.min(60,Math.max(0,m-k*60));
+    el("rect",{x:x,y:30,width:w,height:80,fill:"#fff",stroke:"#1b1b1b","stroke-width":1.5},svg4);
+    el("rect",{x:x,y:30+80*(1-cheio/60),width:w,height:80*cheio/60,fill:cheio===60?"#059669":"#f59e0b"},svg4);
+    el("text",{x:x+w/2,y:128,"font-size":11,"text-anchor":"middle",fill:"#6b7280"},svg4).textContent=cheio+" min";
+  }
+  var dec=m/60, falso=h+","+String(resto).padStart(2,"0");
+  var t=m+" min = "+h+" h "+resto+" min = "+num(dec,2)+" h";
+  if(resto && num(dec,2)!==falso) t+=" — e não "+falso+" h! A vírgula da hora conta em centésimos de hora, não em minutos.";
+  $("txt4").textContent=t;
+}
+$("slM4").addEventListener("input",pinta4); pinta4();
+
+/* ---------- lab 5 (jogo): acerte a ordem de grandeza ---------- */
+var PERGUNTAS=[
+  ["Quantos litros de água cabem numa banheira cheia?",200,"Uns 2 m × 0,7 m × 0,5 m de água ≈ 0,7 m³ — perto de 200 litros (a banheira não enche até a borda)."],
+  ["Quantos passos uma pessoa dá para andar 1 km?",1300,"Um passo tem uns 70 a 80 cm: 1.000 m ÷ 0,75 m ≈ 1.300 passos."],
+  ["Quantas batidas o seu coração dá em um dia?",100000,"Umas 70 por minuto × 60 minutos × 24 horas ≈ 100.000 batidas."],
+  ["Quantos litros de água uma pessoa bebe num ano?",700,"Uns 2 litros por dia × 365 dias ≈ 730 litros."],
+  ["Quantos fios de cabelo tem uma cabeça?",100000,"Uns 100 fios por cm² numa área de uns 600 cm² ≈ 60.000 a 150.000 fios."],
+  ["Quantos minutos tem uma semana?",10000,"7 dias × 24 horas × 60 minutos = 10.080 minutos."],
+  ["Quantos litros cabem num balde comum?",10,"Um balde de limpeza tem uns 10 a 12 litros."],
+  ["Quantos litros tem uma caixa-d'água de 1 m × 1 m × 1 m?",1000,"1 m³ = 1.000 litros: 10 × 10 × 10 cubinhos de 1 litro."],
+  ["Quantos segundos tem um dia?",86400,"24 horas × 60 minutos × 60 segundos = 86.400 — mais perto de 100.000 do que de 10.000."],
+  ["Quantos dias vive uma pessoa de 80 anos?",30000,"80 anos × 365 dias ≈ 29.000 dias."]
+];
+var ORDENS=[1,10,100,1000,10000,100000,1000000];
+var alvo5=null, sorteadas=[];
+function ordem(v){ return Math.pow(10,Math.round(Math.log(v)/Math.LN10)); }
+var jogo5=Missao.jogo($("jogo5"),{ id:"ordem", meta:"acerte a ordem de grandeza da resposta", rotuloNovo:"🎲 Nova pergunta",
+  novo:function(){
+    if(sorteadas.length===PERGUNTAS.length) sorteadas=[];
+    var i; do { i=Math.floor(Math.random()*PERGUNTAS.length); } while(sorteadas.indexOf(i)!==-1);
+    sorteadas.push(i);
+    alvo5=PERGUNTAS[i];
+    $("perg5").textContent=alvo5[0];
+    $("txt5").textContent="Escolha um tamanho.";
+    $("ops5").querySelectorAll("button").forEach(function(b){ b.disabled=false; b.classList.remove("on"); });
+  }
+});
+ORDENS.forEach(function(o){
+  var b=document.createElement("button"); b.type="button"; b.className="sec"; b.textContent="≈ "+milhar(o);
+  b.addEventListener("click",function(){
+    if(jogo5.ganhou()) return;
+    jogo5.tentou();
+    var certa=ordem(alvo5[1]);
+    if(o===certa){ b.classList.add("on"); $("txt5").textContent=alvo5[2]; jogo5.venceu("Ordem de grandeza certa!"); $("ops5").querySelectorAll("button").forEach(function(x){ x.disabled=true; }); }
+    else { b.disabled=true; jogo5.msg(o<certa?"Mais! A resposta é maior que "+milhar(o)+".":"Menos! A resposta é menor que "+milhar(o)+".","perto"); }
+  });
+  $("ops5").appendChild(b);
+});
+
+/* ---------- lab 6: a conta de água da casa ---------- */
+var svg6=$("svg6"); svg6.setAttribute("viewBox","0 0 400 220");
+function pinta6(){
+  var p=parseInt($("slP6").value,10), b=parseInt($("slB6").value,10), c=parseInt($("slC6").value,10), d=parseInt($("slD6").value,10);
+  $("vP6").textContent=p; $("vB6").textContent=b; $("vC6").textContent=c; $("vD6").textContent=d;
+  /* chutes fixos: descarga de 6 L; cozinha e beber 20 L por pessoa; limpeza e roupa 25 L por pessoa por dia */
+  var partes=[["banho",b*c*p*30],["descarga",d*6*p*30],["cozinha",20*p*30],["roupa e limpeza",25*p*30]];
+  var total=partes.reduce(function(s,x){return s+x[1];},0), maior=Math.max.apply(null,partes.map(function(x){return x[1];}));
+  limpa(svg6);
+  partes.forEach(function(x,i){
+    var y=20+i*46, w=Math.max(2,x[1]/maior*200);
+    el("text",{x:10,y:y+20,"font-size":13,fill:"#1b1b1b"},svg6).textContent=x[0];
+    el("rect",{x:120,y:y+4,width:w,height:24,rx:4,fill:"#2563eb"},svg6);
+    el("text",{x:126+w,y:y+21,"font-size":12,fill:"#1b1b1b"},svg6).textContent=milhar(x[1])+" L";
+  });
+  var porPessoaDia=total/p/30, o=ordem(total);
+  $("txt6").textContent="Total do mês: "+milhar(total)+" L = "+num(total/1000,1)+" m³ — ordem de grandeza ≈ "+milhar(o)+" L. São "+milhar(porPessoaDia)+" L por pessoa por dia"
+    +(porPessoaDia>200?" (acima da média brasileira, perto de 150).":porPessoaDia<110?" (abaixo da média brasileira, perto de 150).":" (perto da média brasileira, uns 150).");
+}
+["slP6","slB6","slC6","slD6"].forEach(function(id){ $(id).addEventListener("input",pinta6); }); pinta6();
+
+/* ---------- exercicios ---------- */
+var explica={
+ "ex2": {
+  "ok": "Isso: de metro para centímetro são dois degraus para baixo, × 100. A vírgula anda duas casas: 3,2 → 320.",
+  "no": "Metro → decímetro → centímetro: dois degraus para baixo, × 10 × 10 = × 100. 3,2 × 100 = 320."
+ },
+ "ex3": {
+  "ok": "Perfeito: 12 dm × 10 dm × 5 dm = 600 dm³, e cada dm³ é 1 litro. (Ou: 1,2 × 1 × 0,5 = 0,6 m³ = 600 L.)",
+  "no": "Passe cada lado para decímetros: 12 dm, 10 dm e 5 dm. 12 × 10 × 5 = 600 dm³ = 600 litros. Ou em metros: 1,2 × 1 × 0,5 = 0,6 m³, e cada m³ tem 1.000 L."
+ },
+ "ex5": {
+  "ok": "Isso! 10 min × 10 L = 100 L por banho; × 4 pessoas = 400 L por dia; × 25 dias = 10.000 L = 10 m³.",
+  "no": "Por partes: um banho gasta 10 × 10 = 100 L. Quatro pessoas: 400 L por dia. Em 25 dias: 400 × 25 = 10.000 L. Cada 1.000 L é 1 m³, então são 10 m³."
+ },
+ "ex6": {
+  "ok": "Tudo certo! Colher em mL, garrafa em L, piscina em m³ (cada m³ = 1.000 L) e distância em km.",
+  "no": "Quase. Uma colher tem uns 5 mL; uma garrafa, 1 ou 2 L; uma piscina, dezenas de m³ (dezenas de milhares de litros); entre cidades, quilômetros."
+ }
+};
+var expAlt={
+ "ex1": [
+  "3 copos seria se cada copo tivesse 500 mL. Passe tudo para mL: 1,5 L = 1.500 mL; 1.500 ÷ 250 = 6.",
+  "Isso! 1,5 L = 1.500 mL, e 1.500 ÷ 250 = 6 copos.",
+  "60 copos seria dividir 1.500 por 25 — um copo de 250 mL tem um quarto de litro, não 25 mL.",
+  "0,6 apareceu de dividir 1,5 por 250 sem igualar as unidades. Antes de dividir, ponha tudo em mL: 1.500 ÷ 250 = 6."
+ ],
+ "ex4": [
+  "100 cm² é só uma fileira de quadradinhos de 1 cm. O metro quadrado tem 100 fileiras: 100 × 100.",
+  "1.000 seria se a área pulasse de 10 em 10 três vezes. Na área, cada degrau é × 100: de m² para cm² são dois degraus, × 10.000.",
+  "Isso! 100 cm de cada lado: 100 × 100 = 10.000 cm².",
+  "1.000.000 é para volume: 1 m³ = 100 × 100 × 100 cm³. Área tem só dois lados: 10.000 cm²."
+ ]
+};
+
+var feitos={}, TOTAL=6;
+function confete(){
+  var cores=["#fde68a","#2563eb","#dc2626","#059669","#7c3aed","#d97706"];
+  for(var i=0;i<40;i++){
+    (function(i){
+      var d=document.createElement("div");
+      d.className="conf"; d.style.left=(Math.random()*100)+"vw";
+      d.style.background=cores[i%cores.length];
+      d.style.animation="cai "+(1.9+Math.random()*1.5)+"s linear forwards";
+      d.style.animationDelay=(Math.random()*.5)+"s";
+      document.body.appendChild(d);
+      setTimeout(function(){d.remove();},4200);
+    })(i);
+  }
+}
+function marca(id,ok){
+  if(window.Progresso&&Progresso.tentativa) Progresso.tentativa(AULA_ID,id,ok);
+  if(ok&&!feitos[id]){
+    feitos[id]=true;
+    if(window.Progresso) Progresso.marcar(AULA_ID,id);
+    var n=Object.keys(feitos).length;
+    document.getElementById("pn").textContent=n;
+    document.getElementById("pbar").style.width=(n/TOTAL*100)+"%";
+    var msg=document.getElementById("pmsg");
+    if(n===TOTAL){ msg.innerHTML="<strong style='color:#fde68a'>Você fechou a Missão D5. 🎉</strong> Unidades na mão e estimativa no bolso. Na próxima: potências e raízes."; confete(); }
+    else msg.textContent="Boa! Faltam "+(TOTAL-n)+".";
+    document.querySelector("#"+id+" .selo").classList.add("ver");
+  }
+}
+function restauraProgresso(){
+  if(!window.Progresso) return;
+  Progresso.carregar(AULA_ID).then(function(itens){
+    itens.forEach(function(id){
+      if(!feitos[id] && document.getElementById(id)){
+        feitos[id]=true;
+        document.querySelector("#"+id+" .selo").classList.add("ver");
+      }
+    });
+    var n=Object.keys(feitos).length;
+    if(n===0) return;
+    document.getElementById("pn").textContent=n;
+    document.getElementById("pbar").style.width=(n/TOTAL*100)+"%";
+    var msg=document.getElementById("pmsg");
+    msg.textContent = n===TOTAL
+      ? "Você já tinha concluído esta aula. 🎉"
+      : "Progresso salvo: "+n+"/"+TOTAL+". Faltam "+(TOTAL-n)+".";
+  });
+}
+function fb(box,ok,txt){
+  var f=box.querySelector(".fb");
+  f.className="fb mostra "+(ok?"ok":"no"); f.innerHTML=txt;
+  box.classList.remove("chacoalha");
+  if(!ok){ void box.offsetWidth; box.classList.add("chacoalha"); }
+}
+document.querySelectorAll("button.check").forEach(function(b){
+  b.addEventListener("click",function(){
+    var box=document.getElementById(b.dataset.ex);
+    var ins=box.querySelectorAll("input[data-r],select[data-r]"), tudoOk=true, vazio=false;
+    ins.forEach(function(inp){
+      if(inp.value===""){vazio=true;return;}
+      var ok=Math.abs(parseFloat(inp.value)-parseFloat(inp.dataset.r)) < 0.001;
+      inp.style.borderColor=ok?"#059669":"#dc2626";
+      inp.style.background=ok?"#d1fae5":"#fee2e2";
+      if(!ok) tudoOk=false;
+    });
+    if(vazio){ fb(box,false,"Preencha o campo antes de conferir. 🙂"); return; }
+    fb(box,tudoOk,(tudoOk?"✔ ":"✘ ")+(tudoOk?explica[b.dataset.ex].ok:explica[b.dataset.ex].no));
+    marca(b.dataset.ex,tudoOk);
+  });
+});
+document.querySelectorAll(".alts").forEach(function(grupo){
+  var box=grupo.closest(".ex"), certa=parseInt(grupo.dataset.r,10);
+  grupo.querySelectorAll(".alt").forEach(function(alt){
+    alt.setAttribute("tabindex","0");
+    alt.setAttribute("role","button");
+    alt.setAttribute("aria-label","Alternativa "+alt.textContent.trim());
+    function escolhe(){
+      var i=parseInt(alt.dataset.i,10), ok=(i===certa);
+      grupo.querySelectorAll(".alt").forEach(function(a){a.classList.remove("certa","errada");});
+      alt.classList.add(ok?"certa":"errada");
+      if(ok) alt.classList.add("pulsa");
+      fb(box,ok,(ok?"✔ ":"✘ ")+expAlt[box.id][i]);
+      marca(box.id,ok);
+    }
+    alt.addEventListener("click",escolhe);
+    alt.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();escolhe();}});
+  });
+});
+
+restauraProgresso();
+
+})();
+</script>
+</body>
+</html>

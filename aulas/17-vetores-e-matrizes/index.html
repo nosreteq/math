@@ -113,6 +113,7 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
 @media(max-width:620px){header h1{font-size:30px}h2{font-size:24px}.guru{flex-direction:column;align-items:center}.guru svg{flex:0 0 auto}}
 </style>
 <link rel="stylesheet" href="../../assets/pecas.css">
+<link rel="stylesheet" href="../../assets/missao.css">
 </head>
 <body>
 
@@ -269,7 +270,7 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
   <p class="q">Por que o produto escalar dá um número e não outra seta?</p>
   <p class="a">Porque a conta soma dois produtos comuns — não sobra "direção" nenhuma no resultado, só uma quantidade. É por isso que ele é chamado de "escalar": um número puro, sem seta.</p>
   <p class="q">Onde isso aparece na vida real?</p>
-  <p class="a">Trabalho em física (força vezes deslocamento na mesma direção), similaridade entre duas listas de números (usado em recomendação e busca), e até correlação estatística — que é basicamente "o ângulo" entre duas séries de dados.</p>
+  <p class="a">Trabalho em física (força vezes deslocamento na mesma direção), similaridade entre duas listas de números (usado em recomendação e busca), e até correlação estatística (Aula 22) — que é basicamente "o ângulo" entre duas séries de dados.</p>
 </div>
 
 
@@ -323,6 +324,66 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
   <p class="rabisco centro" id="txtSis"></p>
 </div>
 
+<!-- ============ 6 ============ -->
+<h2><span class="n">6</span> Uma transformação depois da outra: o produto de matrizes</h2>
+
+<p>Girar a foto 90° e <em>depois</em> espelhar. Dá para fazer em dois passos — ou juntar as duas matrizes numa só e aplicar uma vez. Essa matriz única é o <strong>produto</strong> <span class="mono">E · R</span> (lê-se da direita para a esquerda: primeiro R, depois E, como em <span class="mono">E(R(v))</span>).</p>
+
+<p>A conta é <strong>linha vezes coluna</strong>: a casa da linha i, coluna j do resultado é o produto escalar (seção 4) da linha i da primeira com a coluna j da segunda. Com <span class="mono">R = [[0, −1], [1, 0]]</span> (gira 90°) e <span class="mono">E = [[1, 0], [0, −1]]</span> (espelha de cabeça para baixo):</p>
+
+<div class="sticky">E · R: linha 1 de E · coluna 1 de R = 1·0 + 0·1 = 0 · · · e assim por diante:<br><span class="mono">E · R = [[0, −1], [−1, 0]]</span> &nbsp; mas &nbsp; <span class="mono">R · E = [[0, 1], [1, 0]]</span></div>
+
+<div class="aposta" data-aposta="ordem-importa" data-certa="1">
+  <p>Girar 90° e depois espelhar dá a mesma figura que espelhar e depois girar 90°?</p>
+  <div class="palpites"><button>Sim, a ordem não importa</button><button>Não, a ordem importa</button></div>
+  <div class="revela" hidden><p><strong>A ordem importa.</strong> As contas acima dão matrizes diferentes: uma espelha na diagonal que desce, a outra na que sobe. No laboratório da seção 5, gire 90° e espelhe, depois reinicie e faça ao contrário. Com números comuns 2 × 3 = 3 × 2; com matrizes, <span class="mono">A · B</span> quase nunca é <span class="mono">B · A</span>.</p></div>
+</div>
+
+<p>O mesmo "linha vezes coluna" serve para tabelas do dia a dia: se uma tabela diz <strong>quanto de cada ingrediente</strong> vai em cada receita, e outra diz <strong>o preço de cada ingrediente</strong> em cada mercado, o produto delas dá o custo de cada receita em cada mercado — de uma vez só. A condição é as tabelas se encaixarem: as colunas da primeira são as linhas da segunda.</p>
+
+<div class="codigo" data-codigo="produto-matrizes">
+  <div class="tit">💻 Programe: linha vezes coluna</div>
+  <p>Matrizes 2 × 2 como listas de linhas: <code>[[a, b], [c, d]]</code>. Complete <code>multiplica(A, B)</code>; os testes conferem as contas do quadro acima.</p>
+<textarea>function multiplica(A, B) {
+  const C = [[0, 0], [0, 0]];
+  for (let i = 0; i < 2; i++) {
+    for (let j = 0; j < 2; j++) {
+      // complete: linha i de A · coluna j de B
+      C[i][j] = 0;
+    }
+  }
+  return C;
+}
+
+const R = [[0, -1], [1, 0]];   // gira 90°
+const E = [[1, 0], [0, -1]];   // espelha
+console.log("E·R =", multiplica(E, R));
+console.log("R·E =", multiplica(R, E));</textarea>
+<script type="text/plain" class="testes">
+var R_ = [[0, -1], [1, 0]], E_ = [[1, 0], [0, -1]];
+confere(multiplica(E_, R_), [[0, -1], [-1, 0]], "multiplica(E, R)");
+confere(multiplica(R_, E_), [[0, 1], [1, 0]], "multiplica(R, E)");
+confere(multiplica([[1, 2], [3, 4]], [[5, 6], [7, 8]]), [[19, 22], [43, 50]], "multiplica([[1,2],[3,4]], [[5,6],[7,8]])");
+confere(multiplica(R_, multiplica(R_, R_)), [[0, 1], [-1, 0]], "girar 90° três vezes");
+</script>
+<script type="text/plain" class="solucao">
+function multiplica(A, B) {
+  const C = [[0, 0], [0, 0]];
+  for (let i = 0; i < 2; i++) {
+    for (let j = 0; j < 2; j++) {
+      C[i][j] = A[i][0] * B[0][j] + A[i][1] * B[1][j];
+    }
+  }
+  return C;
+}
+
+const R = [[0, -1], [1, 0]];   // gira 90°
+const E = [[1, 0], [0, -1]];   // espelha
+console.log("E·R =", multiplica(E, R));
+console.log("R·E =", multiplica(R, E));
+</script>
+</div>
+
 <div class="pontos">
   <div class="tit">Pontos importantes</div>
   <ul>
@@ -334,8 +395,11 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
     <li>Uma <strong>matriz</strong> é uma tabela de números que transforma setas: gira, estica, espelha.</li>
     <li>A matriz de rotação usa <strong>seno e cosseno</strong> — a Aula 15 volta aqui.</li>
     <li>Um sistema de equações é uma matriz: resolver é achar quantas vezes andar em cada coluna.</li>
+      <li>Produto de matrizes = uma transformação depois da outra, calculado <strong>linha vezes coluna</strong>. A ordem importa: <span class="mono">A · B ≠ B · A</span> quase sempre.</li>
   </ul>
 </div>
+
+<div class="carta" data-carta="E5-produto-de-matrizes"></div>
 
 <!-- ============ exercicios ============ -->
 <h2><span class="n">✏️</span> Afie o lápis</h2>
@@ -431,6 +495,9 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
 <script src="../../assets/auth-ui.js"></script>
 <script src="../../assets/catalogo.js"></script>
 <script src="../../assets/menu.js"></script>
+<script src="../../assets/cartas.js"></script>
+<script src="../../assets/caixa.js"></script>
+<script src="../../assets/missao.js"></script>
 <script>
 (function(){
 "use strict";

@@ -84,11 +84,11 @@
     barra.innerHTML = '<div class="in">'
       + '<span class="trilha"><a class="marca" href="' + base + '#/">✏️ Matemática do Zero</a>'
       + ' <span class="sep">›</span> <a href="' + base + "#/nivel/" + atual.nivel.n + '">' + (atual.nivel.eletiva ? "" : "Nível " + atual.nivel.n + " · ") + esc(atual.nivel.nome) + "</a>"
-      + ' <span class="sep">›</span> Aula ' + atual.aula.n + "</span>"
+      + ' <span class="sep">›</span> ' + rotuloAula(atual.aula) + "</span>"
       + '<span class="acoes">'
-      + (ant ? '<a href="../' + ant.aula.slug + '/index.html" title="Aula ' + ant.aula.n + " — " + esc(ant.aula.titulo) + '">◀ Aula ' + ant.aula.n + "</a>" : "")
+      + (ant ? '<a href="../' + ant.aula.slug + '/index.html" title="' + rotuloAula(ant.aula) + " — " + esc(ant.aula.titulo) + '">◀ ' + rotuloAula(ant.aula) + "</a>" : "")
       + '<a class="curso" href="' + base + "#/aula/" + slug + '">Abrir no curso</a>'
-      + (prox ? '<a href="../' + prox.aula.slug + '/index.html" title="Aula ' + prox.aula.n + " — " + esc(prox.aula.titulo) + '">Aula ' + prox.aula.n + " ▶</a>" : "")
+      + (prox ? '<a href="../' + prox.aula.slug + '/index.html" title="' + rotuloAula(prox.aula) + " — " + esc(prox.aula.titulo) + '">' + rotuloAula(prox.aula) + " ▶</a>" : "")
       + "</span></div>";
     document.body.insertBefore(barra, document.body.firstChild);
   }
@@ -101,7 +101,7 @@
     if (!p[0]) return;
     var a = document.createElement("a");
     a.className = p[2];
-    a.innerHTML = "<small>" + p[1] + "</small>Aula " + p[0].aula.n + " — " + esc(p[0].aula.titulo);
+    a.innerHTML = "<small>" + p[1] + "</small>" + rotuloAula(p[0].aula) + " — " + esc(p[0].aula.titulo);
     ligar(a, p[0]);
     fim.appendChild(a);
   });

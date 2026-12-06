@@ -6,6 +6,8 @@
  *   #/nivel/N       painel com as aulas do nível N
  *   #/aula/<slug>   a aula aberta num quadro (iframe) abaixo do cabeçalho
  *   #/desempenho    a área "Meu desempenho" do aluno com conta (desempenho.js)
+ *   #/mapa          o mapa de habilidades: 8 trilhas × 5 níveis (mapa.js)
+ *   #/caixa         a caixa de ferramentas e a revisão do dia (mapa.js, caixa.js)
  *
  * A aula continua sendo um arquivo HTML autocontido: o iframe mantém o CSS
  * e o JavaScript de cada uma isolados e tudo segue funcionando offline.
@@ -77,7 +79,7 @@
 
   // ---------- visões ----------
   function mostrar(id) {
-    ["v-inicio", "v-nivel", "v-desempenho", "v-aula"].forEach(function (v) { $(v).hidden = v !== id; });
+    ["v-inicio", "v-nivel", "v-desempenho", "v-mapa", "v-caixa", "v-aula"].forEach(function (v) { $(v).hidden = v !== id; });
     document.body.classList.toggle("modo-aula", id === "v-aula");
     if (id !== "v-aula") {
       var q = $("quadro");
@@ -92,14 +94,14 @@
 
   function cardAula(a) {
     if (!a.slug) {
-      return '<div class="card breve"><span class="estado">🔜</span><span class="num">AULA ' + a.n + "</span>"
+      return '<div class="card breve"><span class="estado">🔜</span><span class="num">' + rotuloAula(a).toUpperCase() + "</span>"
         + "<h3>" + esc(a.titulo) + "</h3><p>" + esc(a.desc) + '</p><p class="labs">em preparo</p></div>';
     }
     var f = feitos(a.slug);
     var estado = f === TOTAL_EX ? "✅" : f ? "✏️" : "";
     return '<a class="card" href="#/aula/' + a.slug + '">'
       + (estado ? '<span class="estado">' + estado + "</span>" : "")
-      + '<span class="num">AULA ' + a.n + "</span><h3>" + esc(a.titulo) + "</h3><p>" + esc(a.desc) + "</p>"
+      + '<span class="num">' + rotuloAula(a).toUpperCase() + "</span><h3>" + esc(a.titulo) + "</h3><p>" + esc(a.desc) + "</p>"
       + '<p class="labs">🔧 6 laboratórios · ✏️ ' + f + " de " + TOTAL_EX + " exercícios feitos</p>"
       + '<div class="barra"><i style="width:' + (f / TOTAL_EX * 100) + '%"></i></div></a>';
   }
@@ -152,7 +154,7 @@
     if (i >= 0 && i < ordem.length) {
       el.classList.remove("off");
       el.href = "#/aula/" + ordem[i].aula.slug;
-      el.title = "Aula " + ordem[i].aula.n + " — " + ordem[i].aula.titulo;
+      el.title = rotuloAula(ordem[i].aula) + " — " + ordem[i].aula.titulo;
       el.removeAttribute("aria-disabled");
     } else {
       el.classList.add("off");
@@ -162,8 +164,25 @@
     }
   }
 
+  // atalhos do cabeçalho: destaque da rota atual e quantas revisões há para hoje
+  function atalhos(ativo) {
+    ["mapa", "caixa"].forEach(function (k) {
+      var a = $("at-" + k);
+      if (!a) return;
+      if (ativo === k) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+    var b = $("bolha-rev");
+    if (!b || !window.Caixa) return;
+    if (window.Mapa) Mapa.agendarConcluidas();
+    var n = Caixa.paraHoje().length;
+    b.hidden = !n;
+    b.textContent = n;
+    $("at-caixa").title = "Caixa de ferramentas" + (n ? " — " + n + (n === 1 ? " revisão" : " revisões") + " para hoje" : "");
+  }
+
   // ---------- roteador ----------
   function rota() {
+    atalhos(location.hash.replace(/^#\/?/, ""));
     var h = location.hash.replace(/^#\/?/, "");
     var m;
     // endereço da numeração antiga (18 aulas): troca pelo novo sem empilhar histórico
@@ -193,8 +212,8 @@
         q.parentNode.replaceChild(novo, q);
         q = novo;
       }
-      q.title = "Aula " + item.aula.n + " — " + item.aula.titulo;
-      document.title = "Aula " + item.aula.n + " — " + item.aula.titulo + " · Matemática do Zero";
+      q.title = rotuloAula(item.aula) + " — " + item.aula.titulo;
+      document.title = rotuloAula(item.aula) + " — " + item.aula.titulo + " · Matemática do Zero";
       window.scrollTo(0, 0);
       ajustarQuadro();
       return;
@@ -208,6 +227,18 @@
       renderNivel(nv);
       mostrar("v-nivel");
       document.title = (nv.eletiva ? "" : "Nível " + nv.n + " — ") + nv.nome + " · Matemática do Zero";
+      window.scrollTo(0, 0);
+      return;
+    }
+    if (h === "mapa" || h === "caixa") {
+      renderNiveis(null);
+      $("l2").hidden = true;
+      mostrar("v-" + h);
+      if (window.Mapa) {
+        if (h === "mapa") Mapa.renderMapa($("painel-mapa"));
+        else Mapa.renderCaixa($("painel-caixa"));
+      }
+      document.title = (h === "mapa" ? "Mapa de habilidades" : "Caixa de ferramentas") + " · Matemática do Zero";
       window.scrollTo(0, 0);
       return;
     }
@@ -238,6 +269,9 @@
     if (m) {
       var i = acharAula(m[1]);
       if (i !== -1) renderChips(ordem[i].nivel, m[1]);
+      atalhos(null);
+    } else if (/^#\/caixa/.test(h)) {
+      atalhos("caixa"); // não redesenha a revisão no meio de uma resposta
     } else {
       rota();
     }
@@ -253,6 +287,15 @@
   });
   // ao entrar no site com conta: o cache local é refeito a partir do banco do navegador
   window.addEventListener("md0-progresso", function () { if (!/^#\/desempenho/.test(location.hash)) atualizarProgresso(); });
+  // revisão respondida nesta página: atualiza o contador (a trava evita laço com agendarConcluidas)
+  var atualizandoAtalhos = false;
+  window.addEventListener("md0-caixa", function () {
+    if (atualizandoAtalhos) return;
+    atualizandoAtalhos = true;
+    try { atalhos(location.hash.replace(/^#\/?/, "")); } finally { atualizandoAtalhos = false; }
+  });
+  // carta guardada dentro da aula (o quadro é outra página): atualiza o contador de revisões
+  window.addEventListener("storage", function (e) { if (e.key && /_(cartas|revisoes)$/.test(e.key)) atalhos(location.hash.replace(/^#\/?/, "")); });
   if (window.Auth && Auth.estaLogado() && window.Progresso) Progresso.sincronizarCache();
 
   window.addEventListener("hashchange", rota);
