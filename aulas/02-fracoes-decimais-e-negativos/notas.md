@@ -121,6 +121,21 @@ algum primo diferente de 2 e 5 (os primos do 10) — a Aula 1 de novo.
 
 ---
 
+## 7. Multiplicar e dividir pedaços (e contas com vírgula)
+
+**Metade de 3/4 da pizza:** corte cada pedaço ao meio — 1/2 × 3/4 = 3/8. Multiplique os de cima e os
+de baixo; não precisa igualar nada antes. "De" quer dizer "vezes".
+
+**Quantos copos de 1/4 L cabem em 3 L?** 3 ÷ 1/4 = 3 × 4 = 12. Dividir por uma fração é multiplicar
+pelo inverso: 2/3 ÷ 1/6 = 2/3 × 6 = 4.
+
+**Com vírgula:** conte sem a vírgula e devolva as casas no fim (0,3 × 0,2 = 0,06; 0,5 × 0,5 = 0,25).
+Na divisão, multiplique os dois por 10 até sumir a vírgula de quem divide: 1,5 ÷ 0,5 = 15 ÷ 5 = 3 e
+6 ÷ 0,5 = 60 ÷ 5 = 12. Vezes um número menor que 1 diminui; dividido por ele, aumenta.
+
+> **🃏 Carta da ferramenta — Multiplicar e dividir frações:** use para "metade de", "um terço de",
+> "quantos cabem". Não use para somar frações: aí é preciso igualar os pedaços pelo MMC.
+
 ## Pontos importantes
 
 - `3/8`: cortar em 8 e pegar 3. Fração também é divisão: `3 ÷ 8 = 0,375`.

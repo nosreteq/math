@@ -156,6 +156,17 @@ O **e** é o resultado de crescer 100% "o tempo todo, sem parar". Ele vai reapar
 
 ---
 
+## 7. ln: o logaritmo na base e
+
+**ln x = logₑ x**: ln(eˣ) = x, ln 1 = 0, ln e = 1. Crescimento contínuo se escreve e^(r·t); para
+saber em quanto tempo dobra, resolva e^(r·t) = 2 → t = ln 2 ÷ r ≈ 0,693 ÷ r — a **regra do 70**:
+70 ÷ (taxa em %). A 10% ao ano contínuo, o dinheiro dobra em uns 7 anos.
+
+**💻 Programe:** `tempoParaDobrar(taxa)` = Math.log(2) / taxa (Math.log é o ln).
+
+> **🃏 Carta da ferramenta — Logaritmo natural (ln):** use para achar o tempo num crescimento
+> contínuo ("em quanto tempo dobra?", "meia-vida"). Não use em crescimento por soma fixa.
+
 ## Pontos importantes
 
 - Somar sempre o mesmo → **reta** (PA, juros simples). Multiplicar sempre pelo mesmo →

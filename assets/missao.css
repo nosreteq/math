@@ -1,0 +1,67 @@
+/*
+ * missao.css — as peças da missão de sete movimentos (PLANO.md, seção 5).
+ * Usadas por missao.js; cada aula carrega este arquivo junto com pecas.css.
+ */
+
+/* 1. Problema do dia */
+.problema-dia{background:#fff;border:3px solid #1b1b1b;border-radius:12px;padding:6px 22px 16px;margin:30px 0;box-shadow:6px 6px 0 rgba(27,27,27,.13)}
+.problema-dia .tit{font-family:var(--mao);font-size:19px;font-weight:700;color:#1b1b1b;background:#fde68a;display:inline-block;padding:5px 16px;border:3px solid #1b1b1b;border-radius:8px;transform:rotate(-1.5deg);margin:-20px 0 6px}
+.problema-dia .pergunta{font-size:20px;font-weight:700;margin:8px 0}
+.problema-dia .nota{font-size:14.5px;color:#6b7280;margin:6px 0 0}
+
+/* 2. Laboratório-jogo: meta, tentativas e recorde, com o mesmo visual em todo o curso */
+.jogo-barra{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;background:#1b1b1b;color:#fffdf7;border-radius:10px;padding:10px 14px;margin:12px 0}
+.jogo-barra .meta{flex:1 1 220px;font-weight:700}
+.jogo-barra .meta b{color:#fde68a}
+.jogo-barra .cont{font-family:var(--mao);font-size:15px;white-space:nowrap}
+.jogo-barra .cont b{color:#fde68a}
+.jogo-barra button{font-size:14px;padding:6px 12px;box-shadow:2px 2px 0 #000;border-width:2px}
+.jogo-msg{font-family:var(--mao);font-size:17px;margin:8px 0;min-height:1.4em}
+.jogo-msg.venceu{color:#059669;font-weight:700}
+.jogo-msg.perto{color:#d97706}
+
+/* 3. Aposta: palpite antes da revelação */
+.aposta{background:#eef2ff;border:3px solid #4f46e5;border-radius:12px;padding:6px 22px 16px;margin:28px 0}
+.aposta .tit{font-family:var(--mao);font-size:19px;font-weight:700;color:#fff;background:#4f46e5;display:inline-block;padding:5px 16px;border-radius:0 0 10px 10px;margin:0 0 6px}
+.aposta .palpites{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.aposta .palpites button{background:#fff;color:#1b1b1b;font-size:15.5px}
+.aposta .palpites button.escolhido{outline:3px solid #f59e0b;outline-offset:2px}
+.aposta .palpites button.certo{background:#d1fae5;border-color:#059669}
+.aposta .palpites button.errado{background:#fee2e2;border-color:#dc2626}
+.aposta .palpites button:disabled{opacity:1;cursor:default}
+.aposta .resultado{font-family:var(--mao);font-size:17px;font-weight:700;margin:6px 0}
+.aposta .resultado.certo{color:#059669}
+.aposta .resultado.errado{color:#b45309}
+.aposta .placar-apostas{font-size:13.5px;color:#4338ca;margin:6px 0 0}
+
+/* 6. Laboratório de código */
+.codigo{background:#0f172a;color:#e2e8f0;border:3px solid #1b1b1b;border-radius:12px;padding:8px 22px 20px;margin:34px 0;box-shadow:6px 6px 0 rgba(27,27,27,.13)}
+.codigo .tit{font-family:var(--mao);font-size:19px;font-weight:700;background:#38bdf8;color:#0f172a;display:inline-block;padding:6px 16px;border-radius:8px;transform:rotate(-1deg);margin:-20px 0 6px;border:3px solid #1b1b1b}
+.codigo p{color:#cbd5e1}
+.codigo code{background:#1e293b;color:#fde68a}
+.codigo textarea{display:block;width:100%;min-height:150px;resize:vertical;background:#020617;color:#e2e8f0;border:2px solid #334155;border-radius:8px;padding:12px;font-family:'Consolas','Monaco','Courier New',monospace;font-size:14.5px;line-height:1.5;tab-size:2}
+.codigo textarea:focus{outline:3px solid #38bdf8;outline-offset:1px}
+.codigo .acoes{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.codigo .acoes button{font-size:14.5px;padding:7px 14px}
+.codigo .acoes button.sec{background:#1e293b;color:#e2e8f0;border-color:#475569;box-shadow:2px 2px 0 #000}
+.codigo pre.saida{background:#020617;border:2px solid #334155;border-radius:8px;padding:10px 12px;margin:8px 0 0;white-space:pre-wrap;word-break:break-word;font-family:'Consolas','Monaco','Courier New',monospace;font-size:13.5px;min-height:2.5em;color:#cbd5e1}
+.codigo .ok{color:#4ade80}
+.codigo .no{color:#f87171}
+.codigo .venceu{color:#fde68a;font-weight:700}
+.codigo details{margin-top:10px}
+.codigo summary{cursor:pointer;color:#93c5fd;font-weight:700}
+.codigo details pre{background:#020617;border-radius:8px;padding:10px 12px;overflow-x:auto;font-size:13.5px}
+
+/* 7. Carta da ferramenta */
+.carta{background:#fffdf7;border:3px solid #1b1b1b;border-radius:14px;padding:6px 22px 18px;margin:34px auto;max-width:640px;box-shadow:6px 6px 0 #d97706;position:relative}
+.carta .tit{font-family:var(--mao);font-size:13px;font-weight:700;letter-spacing:.5px;color:#d97706;margin:10px 0 0}
+.carta h3{margin:2px 0 10px;font-size:22px}
+.carta dl{margin:0}
+.carta dt{font-weight:800;font-size:14px;margin:10px 0 2px}
+.carta dt.usar{color:#059669}
+.carta dt.nao{color:#dc2626}
+.carta dt.sinais{color:#2563eb}
+.carta dd{margin:0;font-size:15.5px;line-height:1.5}
+.carta .guardar{margin-top:14px;font-size:14.5px;padding:8px 14px}
+.carta .guardar.guardada{background:#059669}
+.carta .missao-id{position:absolute;top:10px;right:14px;font-family:var(--mao);font-weight:700;font-size:13px;background:#1b1b1b;color:#fde68a;padding:2px 10px;border-radius:12px}

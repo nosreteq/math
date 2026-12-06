@@ -1,10 +1,18 @@
 # Plano do curso — versão 2: matemática aplicada, aprendida brincando
 
-> **Estado:** plano novo, de dezembro de 2026. **Feito:** a fase F0b (conta do aluno, banco SQLite no
-> navegador e área "Meu desempenho"). **Próximo:** F0 (fundação das trilhas) e F1 (fechar os buracos). Substitui o
-> [plano da versão 1](PLANO-v1.md), que organizou as 40 aulas atuais na ordem da escola. Nada é
-> jogado fora: as 40 aulas são reaproveitadas dentro da estrutura nova (veja o
+> **Estado:** plano novo, de dezembro de 2026. **Feito:** as fases F0b (conta do aluno, banco SQLite no
+> navegador e área "Meu desempenho"), F0 (mapa de trilhas com pré-requisitos em `assets/trilhas.js`,
+> mapa de habilidades, caixa de ferramentas com revisão do dia, peças da missão em `assets/missao.js`
+> e o teste `tests/padrao.js`) e F1 (seções novas em D2, M5, M6 e E5, missões novas D5 e T2, ajustes
+> nas Aulas 16, 34 e 36 — teste de pré-requisitos sem nenhuma falha). **Próximo:** F2, remodelar as
+> 40 aulas nos sete movimentos, trilha por trilha.
+> Substitui o [plano da versão 1](PLANO-v1.md), que organizou as 40 aulas atuais na ordem da escola.
+> Nada é jogado fora: as 40 aulas são reaproveitadas dentro da estrutura nova (veja o
 > [mapa de reaproveitamento](#14-o-que-se-aproveita-das-40-aulas)).
+>
+> **Ajuste feito na F0:** o teste de pré-requisitos mostrou que A4 (curva normal) usa a integral e A6
+> (passeio aleatório) usa o método de Euler; as duas subiram de nível (A4 para Especialista, A6 para
+> Pesquisador), para nenhuma missão depender de outra de nível mais alto.
 
 ## 1. Objetivo
 
@@ -124,7 +132,7 @@ quê?, o **preveja e confira**, o placar, o progresso salvo, `notas.md` e `figur
   curso, para o aluno reconhecer "isto é um desafio".
 - **Aposta:** botões de palpite antes da revelação; o acerto conta ponto no placar.
 - **Laboratório de código:** editor simples em JavaScript que roda **dentro da página, offline**,
-  isolado num `iframe` sem acesso à rede; começa com "complete a linha" e chega a "escreva a função".
+  isolado num Worker sem acesso à rede e com tempo limite (um laço infinito é parado em 2 s); começa com "complete a linha" e chega a "escreva a função".
 - **Carta da ferramenta** e **caixa de ferramentas:** coleção pessoal do aluno, com busca por
   "tenho este problema, qual ferramenta?".
 - **Revisão do dia:** repetição espaçada das cartas e de exercícios já feitos (1, 3, 7, 21 dias).
@@ -153,9 +161,9 @@ na aula atual (vem das análises de qualidade, seção 12).
 | A1 Contar sem contar um por um | Básico | quantas senhas de 4 dígitos existem? | árvore, permutação, arranjo | 06 (parte) | — |
 | A2 Chance e valor esperado | Básico | vale a pena comprar a garantia estendida? | probabilidade, frequência, valor esperado | 06 | dado misterioso sorteado: o aluno decide se é viciado |
 | A3 O exame deu positivo | Intermediário | o exame acerta 99%: quão provável é estar doente? | probabilidade condicional, independência, **Bayes** com tabela de frequências | 🆕 | aula nova |
-| A4 O sino | Avançado | por que tantas medidas formam a mesma curva? | combinações, curva normal, z, caudas gordas | 21 | "aposte na pilha" na máquina de Galton (placar contra o acaso) |
+| A4 O sino | Especialista | por que tantas medidas formam a mesma curva? | combinações, curva normal, z, caudas gordas | 21 | "aposte na pilha" na máquina de Galton (placar contra o acaso) |
 | A5 Amostras que decidem | Especialista | 60 de 100 clientes preferiram o site novo: é sorte? | amostra, intervalo de confiança, teste A/B, valor-p | 🆕 | aula nova: fecha a lacuna de inferência |
-| A6 O caminhante | Especialista | por que a fila às vezes cresce sozinha? | passeio aleatório, √n, browniano | 29 | "aposte no intervalo": onde o caminhante estará depois de n passos (regra do √n) |
+| A6 O caminhante | Pesquisador | por que a fila às vezes cresce sozinha? | passeio aleatório, √n, browniano | 29 | "aposte no intervalo": onde o caminhante estará depois de n passos (regra do √n) |
 | A7 Mil futuros | Pesquisador | quanto guardar para o pior mês? | simulação de Monte Carlo, risco, percentis | 39 (parte) + 🆕 | missão nova a partir dos labs de Monte Carlo |
 
 ### Trilha I — Informação nos dados (ciência de dados)
@@ -227,7 +235,7 @@ na aula atual (vem das análises de qualidade, seção 12).
 | R3 Segredos | Pesquisador | como o banco protege a senha? | aritmética do relógio, RSA | 31 | "missão espião": chave sorteada e escondida, o aluno descobre pelas barras |
 | R4 Escolher contra alguém | Pesquisador | baixar o preço ou manter, se o concorrente também decide? | teoria dos jogos, equilíbrio | 🆕 | aula nova |
 | R5 Simetrias | Pesquisador | quantos jeitos de girar o azulejo sem mudar o desenho? | grupos | 33 | palpite antes do teste; exercícios com azulejo e cubo mágico |
-| R6 Formas de borracha | Pesquisador | o mapa do metrô mente na distância? | topologia | 34 | labirinto de Jordan como "dentro ou fora?" (pontos sorteados, placar); corrigir a referência a "três dimensões" na Aula 17 |
+| R6 Formas de borracha | Pesquisador | o mapa do metrô mente na distância? | topologia | 34 | labirinto de Jordan como "dentro ou fora?" (pontos sorteados, placar); corrigir a referência a "três dimensões" na Aula 34 (feito na F1) |
 | R7 Detalhe sem fim | Pesquisador | qual o tamanho do litoral? | fractais, dimensão | 38 | "caça ao c": órbita presa por mais passos; exercício do litoral |
 
 **Total:** 40 aulas atuais reaproveitadas (a Aula 02 vira duas missões) + **14 missões novas**
@@ -352,9 +360,9 @@ A rubrica mede o desenho da aula, não o que o aluno aprende. Por isso:
 
 | Fase | Entrega | Pronto quando |
 |---|---|---|
-| **F0 Fundação** | catálogo de trilhas × níveis com pré-requisitos; mapa de habilidades no site; componentes novos (lab-jogo, aposta, laboratório de código, carta, revisão do dia); padrão de excelência nos testes | testes novos verdes nas 40 aulas atuais (só com avisos onde ainda falta peça) |
+| **F0 Fundação** ✅ | catálogo de trilhas × níveis com pré-requisitos; mapa de habilidades no site; componentes novos (lab-jogo, aposta, laboratório de código, carta, revisão do dia); padrão de excelência nos testes | testes novos verdes nas 40 aulas atuais (só com avisos onde ainda falta peça) |
 | **F0b Conta e desempenho** ✅ | banco SQLite no navegador, migração do `localStorage`, criar conta e entrar por formulário, área de desempenho, exportar, importar e apagar | testes da seção 9.4 verdes; progresso antigo importado sem perda |
-| **F1 Fechar os buracos** | seções novas em D2, M5, M6, E5 e as missões D5 e T2; ajustes pequenos (Você já sabe da Aula 16, referência 3D da Aula 34, Σ na T7) | teste de pré-requisitos sem nenhuma falha |
+| **F1 Fechar os buracos** ✅ | seções novas em D2, M5, M6, E5 e as missões D5 e T2; ajustes pequenos (Você já sabe da Aula 16, referência 3D da Aula 34, Σ na T7) | teste de pré-requisitos sem nenhuma falha |
 | **F2 Remodelar as 40 aulas** | os sete movimentos e a melhoria da seção 6 em cada aula, trilha por trilha | cada aula com nota lúdica ≥ 8 e os critérios da seção 10 |
 | **F3 Missões novas** | as outras 12 missões (D7, A3, A5, A7, I2, I7, I8, M7, T4, T6, S2, R4) | critérios da seção 10 |
 | **F4 Escolher a ferramenta** | 8 aulas de "Qual ferramenta?" e 5 projetos de nível | piloto: aluno escolhe a ferramenta certa em ≥ 80% dos problemas mistos |

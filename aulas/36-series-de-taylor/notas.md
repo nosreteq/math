@@ -50,6 +50,11 @@ termos você guarda.
 
 ---
 
+
+**A notação Σ.** Para não escrever "..." para sempre, usa-se a letra grega Σ (sigma, o "S" de soma):
+Σ xᵏ/k! quer dizer "some xᵏ/k! para k = 0, 1, 2, 3, …". Assim, eˣ = Σ xᵏ/k!. Quando a soma para, os
+números embaixo e em cima do Σ dizem de onde até onde vai o k.
+
 ## O seno de uma calculadora
 
 As derivadas de sen x em 0 repetem `0, 1, 0, −1, ...` (Aula 19). Sobram só as potências ímpares, com

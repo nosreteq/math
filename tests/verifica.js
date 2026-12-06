@@ -99,12 +99,48 @@ async function checaSPA(browser) {
   await p.waitForTimeout(200);
   if (!p.url().endsWith('#/aula/08-equacoes-e-inequacoes')) falha(nome, `endereço antigo não redirecionou: ${p.url()}`);
 
+  // mapa de habilidades: uma caixinha por missão; as que têm aula viram link
+  await p.goto(base + '#/mapa');
+  await p.waitForTimeout(200);
+  if (!(await visivel('#v-mapa'))) falha(nome, 'mapa de habilidades não aparece em #/mapa');
+  const mapa = await p.evaluate(() => ({
+    nos: document.querySelectorAll('.grade-mapa .no').length,
+    links: document.querySelectorAll('.grade-mapa a.no').length,
+    missoes: TRILHAS.missoes.length,
+    prontas: TRILHAS.missoes.filter(m => m.slug).length,
+    m1: (document.querySelector('.grade-mapa a.no[href="#/aula/07-letras-no-lugar-de-numeros"]') || {}).className || '',
+  }));
+  if (mapa.nos !== mapa.missoes) falha(nome, `mapa com ${mapa.nos} missões (esperado ${mapa.missoes})`);
+  if (mapa.links !== mapa.prontas) falha(nome, `mapa com ${mapa.links} missões clicáveis (esperado ${mapa.prontas})`);
+  if (!/andamento/.test(mapa.m1)) falha(nome, `exercício feito na Aula 7 não aparece "em andamento" no mapa (${mapa.m1})`);
+
+  // caixa de ferramentas: busca e revisão do dia (uma carta vencida hoje)
+  await p.evaluate(() => {
+    localStorage.setItem('md0_cartas', JSON.stringify({ 'D5-estimativa-fermi': { em: new Date().toISOString() } }));
+    localStorage.setItem('md0_revisoes', JSON.stringify({ 'carta:D5-estimativa-fermi': { proxima: Caixa.hoje(), intervalo: 1 } }));
+  });
+  await p.goto(base + '#/caixa');
+  await p.reload();
+  await p.waitForTimeout(200);
+  if (!(await visivel('#v-caixa'))) falha(nome, 'caixa de ferramentas não aparece em #/caixa');
+  if ((await p.textContent('#bolha-rev')).trim() !== '1') falha(nome, 'contador de revisões do cabeçalho não mostra 1');
+  const nCartas = await p.evaluate(() => Object.keys(CARTAS).length);
+  if ((await p.locator('.mini-carta').count()) !== nCartas) falha(nome, 'caixa não lista todas as cartas');
+  await p.fill('#busca-ferramenta', 'litros');
+  const visiveis = await p.locator('.mini-carta:not([hidden])').count();
+  if (!visiveis || visiveis === nCartas) falha(nome, `busca "litros" mostrou ${visiveis} de ${nCartas} cartas`);
+  await p.click('.revisao .virar');
+  await p.click('.revisao .lembrei');
+  const aviso = await p.textContent('.aviso-rev').catch(() => '');
+  if (!/volta em 3 dias/.test(aviso)) falha(nome, `revisão: "lembrei" não reagendou para 3 dias (${aviso})`);
+  if (await p.evaluate(() => Caixa.paraHoje().length) !== 0) falha(nome, 'revisão respondida continua para hoje');
+
   await p.goto(base + '#/rota/que-nao-existe');
   if (!(await visivel('#v-inicio'))) falha(nome, 'rota desconhecida não volta ao início');
 
   // celular: nenhuma visão rola para o lado
   await p.setViewportSize({ width: 375, height: 800 });
-  for (const r of ['#/', '#/nivel/1', '#/nivel/3', '#/aula/17-vetores-e-matrizes', '#/aula/18-girar-multiplicando']) {
+  for (const r of ['#/', '#/nivel/1', '#/nivel/3', '#/mapa', '#/caixa', '#/aula/17-vetores-e-matrizes', '#/aula/d5-unidades-e-estimativa']) {
     await p.goto(base + r);
     await p.waitForTimeout(300);
     const sobra = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
@@ -142,7 +178,8 @@ async function checaSPA(browser) {
     }
     const num = await p.locator('.aula-num').textContent().catch(() => '');
     const nAula = parseInt(slug, 10);
-    const esperado = nAula > 30 ? '^ELETIVA ' + (nAula - 30) + ' de 10 ' : '^AULA ' + nAula + ' de 30 ';
+    const missao = (slug.match(/^([a-z]\d+)-/) || [])[1];
+    const esperado = missao ? '^MISSÃO ' + missao.toUpperCase() + ' ' : nAula > 30 ? '^ELETIVA ' + (nAula - 30) + ' de 10 ' : '^AULA ' + nAula + ' de 30 ';
     if (!new RegExp(esperado).test((num || '').trim())) falha(slug, `cabeçalho "${(num || '').trim()}" não bate com a pasta`);
 
     const labs = await p.locator('div.lab').count();
@@ -228,6 +265,34 @@ async function checaSPA(browser) {
       }
       if (!(await p.textContent(`#${id} .fb`)).trim().startsWith('✔')) falha(slug, `${id}: gabarito não aceito`);
     }
+    // peças da missão (missao.js): aposta revela, código da solução passa nos testes, carta vai para a caixa
+    for (const ap of await p.locator('[data-aposta]').all()) {
+      await ap.locator('.palpites button').first().click();
+      if (!(await ap.locator('.revela').isVisible())) falha(slug, 'aposta não revelou a resposta');
+      if (!/Palpite certo|Surpresa/.test(await ap.locator('.resultado').textContent())) falha(slug, 'aposta sem resultado');
+    }
+    for (const cx of await p.locator('[data-codigo]').all()) {
+      const nome = await cx.getAttribute('data-codigo');
+      const sol = await cx.locator('script.solucao').textContent().catch(() => '');
+      if (!sol.trim()) { falha(slug, `código ${nome}: sem solução completa para conferir`); continue; }
+      await cx.locator('textarea').fill(sol);
+      await cx.locator('button.rodar').click();
+      await p.waitForFunction(c => !/rodando/.test(c.querySelector('pre.saida').textContent), await cx.elementHandle(), { timeout: 4000 }).catch(() => {});
+      const said = await cx.locator('pre.saida').textContent();
+      if (!/Todos os \d+ testes passaram/.test(said)) falha(slug, `código ${nome}: a solução não passa nos testes — ${said.slice(0, 160)}`);
+      await cx.locator('textarea').fill('while(true){}');
+      await cx.locator('button.rodar').click();
+      await p.waitForFunction(c => /demorou|Erro/.test(c.querySelector('pre.saida').textContent), await cx.elementHandle(), { timeout: 5000 })
+        .catch(() => falha(slug, `código ${nome}: laço infinito não foi parado`));
+    }
+    for (const ct of await p.locator('[data-carta]').all()) {
+      const b = ct.locator('button.guardar');
+      if (!(await b.count())) { falha(slug, `carta ${await ct.getAttribute('data-carta')} não montou (id fora de cartas.js?)`); continue; }
+      await b.click();
+      if (!/Na sua caixa/.test(await b.textContent())) falha(slug, 'carta não foi guardada na caixa de ferramentas');
+    }
+    if (await p.locator('[data-jogo]').count() && !(await p.locator('[data-jogo] .jogo-barra').count())) falha(slug, 'laboratório-jogo sem a barra de meta e recorde');
+
     const placar = await p.textContent('#pn');
     if (placar !== String(ids.length)) falha(slug, `placar ${placar}/${ids.length}`);
 

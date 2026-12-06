@@ -35,7 +35,7 @@ window.Desempenho = (function () {
   CAT.forEach(function (nv) { nv.aulas.forEach(function (a) { if (a.slug) porSlug[a.slug] = { nivel: nv, aula: a }; }); });
   function nomeAula(slug) {
     var x = porSlug[slug];
-    return x ? "Aula " + x.aula.n + " — " + x.aula.titulo : slug;
+    return x ? rotuloAula(x.aula) + " — " + x.aula.titulo : slug;
   }
   function nomeItem(item) { return /^ex(\d+)$/.test(item) ? "Exercício " + item.slice(2) : item; }
 
@@ -81,14 +81,14 @@ window.Desempenho = (function () {
 
   // ---------- consultas ----------
   // primeira tentativa de cada exercício (o "acerto de primeira")
-  var PRIMEIRAS = "SELECT missao, item, acertou, quando FROM tentativas t WHERE aluno_id = ?1 AND id = " +
+  var PRIMEIRAS = "SELECT missao, item, acertou, quando FROM tentativas t WHERE aluno_id = ?1 AND item LIKE 'ex%' AND id = " +
     "(SELECT MIN(id) FROM tentativas t2 WHERE t2.aluno_id = t.aluno_id AND t2.missao = t.missao AND t2.item = t.item)";
 
   function consultar(id) {
     return Promise.all([
       Banco.sql("SELECT missao, COUNT(DISTINCT item) AS feitos FROM tentativas WHERE aluno_id = ?1 AND acertou = 1 AND item LIKE 'ex%' GROUP BY missao", [id]),
       Banco.sql("SELECT missao, COUNT(*) AS itens, SUM(acertou) AS certos FROM (" + PRIMEIRAS + ") GROUP BY missao", [id]),
-      Banco.sql("SELECT missao, COUNT(*) AS tentativas, SUM(1 - acertou) AS erros FROM tentativas WHERE aluno_id = ?1 GROUP BY missao", [id]),
+      Banco.sql("SELECT missao, COUNT(*) AS tentativas, SUM(1 - acertou) AS erros FROM tentativas WHERE aluno_id = ?1 AND item LIKE 'ex%' GROUP BY missao", [id]),
       Banco.sql("SELECT missao, SUM((julianday(fim) - julianday(inicio)) * 86400) AS seg FROM sessoes WHERE aluno_id = ?1 GROUP BY missao", [id]),
       // concluída quando o 6º exercício diferente foi acertado pela primeira vez
       // (vale também para o progresso herdado de antes de existir conta)
@@ -96,7 +96,7 @@ window.Desempenho = (function () {
         "WHERE aluno_id = ?1 AND acertou = 1 AND item LIKE 'ex%' GROUP BY missao, item) GROUP BY missao HAVING COUNT(*) >= " + TOTAL_EX, [id]),
       Banco.sql("SELECT d FROM (SELECT date(quando, 'localtime') AS d FROM tentativas WHERE aluno_id = ?1 UNION SELECT date(inicio, 'localtime') FROM sessoes WHERE aluno_id = ?1) ORDER BY d", [id]),
       Banco.sql("SELECT date(quando, 'localtime', 'weekday 0', '-6 days') AS semana, COUNT(*) AS itens, SUM(acertou) AS certos FROM (" + PRIMEIRAS + ") GROUP BY semana ORDER BY semana", [id]),
-      Banco.sql("SELECT missao, item, SUM(1 - acertou) AS erros, MAX(acertou) AS resolvido, MAX(quando) AS ultima FROM tentativas WHERE aluno_id = ?1 GROUP BY missao, item HAVING erros > 0 ORDER BY erros DESC, ultima DESC LIMIT 6", [id]),
+      Banco.sql("SELECT missao, item, SUM(1 - acertou) AS erros, MAX(acertou) AS resolvido, MAX(quando) AS ultima FROM tentativas WHERE aluno_id = ?1 AND item LIKE 'ex%' GROUP BY missao, item HAVING erros > 0 ORDER BY erros DESC, ultima DESC LIMIT 6", [id]),
     ]).then(function (r) {
       function mapa(linhas, campo) { var m = {}; linhas.forEach(function (l) { m[l.missao] = campo ? l[campo] : l; }); return m; }
       return {

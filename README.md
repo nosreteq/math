@@ -5,7 +5,8 @@ Um curso de matemática construído do chão para cima, para quem só sabe as qu
 faculdade** — frações e porcentagem, álgebra, geometria, trigonometria, álgebra linear, cálculo,
 probabilidade, números complexos e equações diferenciais — sem passar por nenhuma etapa no escuro.
 
-O curso segue a **ordem da escola** — Fundamental → Médio → Faculdade — em **5 níveis e 30 aulas**, mais **10 eletivas** de aprofundamento.
+O curso segue a **ordem da escola** — Fundamental → Médio → Faculdade — em **5 níveis e 30 aulas**, mais **10 eletivas** de aprofundamento e as primeiras **missões novas** do plano de trilhas (D5 e T2).
+As aulas também formam um **mapa de habilidades**: 8 trilhas de aplicação (dinheiro, acaso, dados, modelos, espaço, mudança, sistemas e redes) × 5 níveis de profundidade.
 O roteiro completo, com o que entra em cada aula e de onde vem cada pré-requisito, está em
 **[PLANO.md](PLANO.md)**; a trilha de referência usada para montar a ordem está em
 [`trilha_de_aprendizado_em_matemativa.md`](trilha_de_aprendizado_em_matemativa.md).
@@ -29,6 +30,7 @@ usar nada que não tenha sido apresentado numa aula anterior — nem entre níve
 | 01 | [Múltiplos, divisores e primos](aulas/01-multiplos-divisores-e-primos/) | Quem cabe dentro de quem: pulos na reta, o crivo dos primos, engrenagens (MMC) e ladrilhos (MDC). |
 | 02 | [Pedaços e sinais: frações, decimais e negativos](aulas/02-fracoes-decimais-e-negativos/) | Pizza, régua e termômetro: todo tipo de número morando na mesma reta. |
 | 03 | [Porcentagem, razão e regra de três](aulas/03-porcentagem-razao-e-regra-de-tres/) | Desconto, receita de bolo e mapa são a mesma conta: comparar por divisão. |
+| D5 | [Unidades e estimativa](aulas/d5-unidades-e-estimativa/) | Litro, metro cúbico e a escada de 10 — e o truque de Fermi para acertar a ordem de grandeza sem dado nenhum. *(missão nova)* |
 | 04 | [Potências e raízes](aulas/04-potencias-e-raizes/) | Ao quadrado é um quadrado, ao cubo é um cubo, e a raiz é o lado deles. Mais: números gigantes com potências de 10. |
 | 05 | [Dados: média, mediana, moda e desvio](aulas/05-dados-media-mediana-moda-e-desvio/) | Resumir uma lista em poucos números — e descobrir o que cada resumo esconde. |
 | 06 | [Contagem e chance](aulas/06-contagem-e-chance/) | Árvores de possibilidades, filas e moedas: o acaso tem régua. |
@@ -60,6 +62,7 @@ usar nada que não tenha sido apresentado numa aula anterior — nem entre níve
 | # | Aula | Assunto |
 |---|------|---------|
 | 19 | [Limites e a derivada](aulas/19-limites-e-a-derivada/) | A lupa que endireita a curva: a inclinação em cada ponto. |
+| T2 | [Regras da derivada: soma, produto e cadeia](aulas/t2-regras-da-derivada/) | O retângulo que estica, a engrenagem dentro da engrenagem e o balão que enche. *(missão nova)* |
 | 20 | [A integral](aulas/20-a-integral/) | Somar fatias cada vez mais finas — e o caminho de volta da derivada. |
 | 21 | [A curva normal](aulas/21-a-curva-normal/) | Pascal, Galton e o sino: milhares de acasos desenham sempre a mesma curva. |
 | 22 | [Correlação: estatística com vetores](aulas/22-correlacao/) | Correlação é só o cosseno do ângulo entre duas listas de números. |
@@ -112,6 +115,8 @@ de anterior/próxima. As rotas ficam no `#` do endereço, então dá para favori
 |---|---|
 | `index.html#/` | início do curso |
 | `index.html#/nivel/2` | painel do Nível 2, com o progresso de cada aula |
+| `index.html#/mapa` | **mapa de habilidades**: as missões por trilha e nível — feitas, em andamento, liberadas e recomendadas para depois |
+| `index.html#/caixa` | **caixa de ferramentas**: as cartas guardadas, a busca "qual ferramenta?" e a **revisão do dia** (1, 3, 7 e 21 dias) |
 | `index.html#/desempenho` | **Meu desempenho**: acerto de primeira, tempo e evolução por nível e por aula (com conta) |
 | `index.html#/aula/08-equacoes-e-inequacoes` | a Aula 8 aberta dentro do curso |
 
@@ -126,6 +131,25 @@ git clone https://github.com/nosreteq/math.git
 cd math
 # abra index.html no navegador
 ```
+
+### Missões, mapa e caixa de ferramentas
+
+O plano de trilhas ([PLANO.md](PLANO.md)) transforma cada aula numa **missão de sete movimentos**:
+problema do dia, brincar (laboratório-jogo com meta), apostar, a ferramenta, usar (exercícios),
+programar e a carta da ferramenta. As peças comuns ficam em `assets/` e as aulas só as marcam no HTML:
+
+- **`trilhas.js`** — as 56 missões (8 trilhas × 5 níveis) com os pré-requisitos e os termos-chave que
+  cada uma ensina; desenha o mapa e alimenta o teste de pré-requisitos.
+- **`missao.js` / `missao.css`** — aposta (`data-aposta`), laboratório-jogo com meta, tentativas e
+  recorde (`Missao.jogo`), laboratório de código (`data-codigo`: roda num Worker, sem rede e com
+  tempo limite de 2 s) e carta da ferramenta (`data-carta`).
+- **`cartas.js`** — o texto de cada carta (quando usar, quando não usar, sinais no enunciado).
+- **`caixa.js`** — as cartas guardadas e a revisão espaçada; com conta, vai também para as tabelas
+  `cartas` e `revisoes` do banco do navegador.
+- **`mapa.js`** — as telas `#/mapa` e `#/caixa`.
+
+O cadeado do mapa é um conselho, não uma porta: toda missão continua aberta. As missões D5 e T2 já
+seguem os sete movimentos; as outras 40 aulas ganham as peças na fase F2.
 
 ### Conta do aluno e "Meu desempenho"
 
@@ -208,7 +232,9 @@ math/
 │   ├── 37-calor-e-ondas-edp/                   ]
 │   ├── 38-fractais-e-dimensao/                 ]
 │   ├── 39-calculo-estocastico/                 ]
-│   └── 40-metodos-numericos/                   ]
+│   ├── 40-metodos-numericos/                   ]
+│   ├── d5-unidades-e-estimativa/               missões novas do plano de trilhas
+│   └── t2-regras-da-derivada/                  (pasta com o código da missão)
 │       (mesma estrutura: index.html, notas.md, figuras.png)
 │
 ├── assets/
@@ -220,11 +246,16 @@ math/
 │   ├── banco.js, banco-worker.mjs      banco SQLite do aluno no navegador
 │   ├── auth.js, auth-ui.js             conta local: criar, entrar, sair
 │   ├── desempenho.js                   a área "Meu desempenho"
+│   ├── trilhas.js                      as 8 trilhas × 5 níveis: missões, pré-requisitos e termos-chave
+│   ├── missao.js, missao.css           peças da missão: aposta, laboratório-jogo, código, carta
+│   ├── cartas.js                       o texto das cartas da ferramenta
+│   ├── caixa.js                        caixa de ferramentas e revisão espaçada
+│   ├── mapa.js                         as telas #/mapa e #/caixa
 │   └── vendor/sqlite-wasm/             SQLite oficial em WebAssembly (cópia sem modificações)
 │
 └── scripts/
     ├── README.md
-    └── figuras_aula01.py .. figuras_aula40.py    gera o figuras.png de cada aula (matplotlib)
+    └── figuras_aula01.py .. figuras_aula40.py, figuras_d5.py, figuras_t2.py    gera o figuras.png de cada aula (matplotlib)
 ```
 
 Cada aula tem três formas do mesmo conteúdo:
@@ -291,9 +322,16 @@ aulas (`.github/workflows/verifica-aulas.yml`). Para rodar localmente:
 npm install --no-save playwright && npx playwright install chromium
 node tests/verifica.js
 AULAS=13,14 node tests/verifica.js   # só algumas aulas
+node tests/padrao.js                 # mapa de trilhas, pré-requisitos e peças da missão (sem navegador)
 node tests/conta.js                  # conta, banco no navegador e desempenho
 node tests/playtest.js               # registra o que cada laboratório responde
 ```
+
+`tests/padrao.js` falha se o mapa de trilhas tiver requisito inexistente, ciclo ou requisito de
+nível mais alto, se uma aula usar um termo-chave (Bhaskara, ln, Σ, regra da cadeia…) cuja missão de
+origem não está entre os seus pré-requisitos, ou se o quadro "Você já sabe" citar uma aula que não é
+pré-requisito. Também lista as peças da missão de sete movimentos que ainda faltam em cada aula
+(`PADRAO_DETALHE=1`); esses avisos só viram falha com `PADRAO_ESTRITO=1`.
 
 `tests/conta.js` sobe um servidor local (o banco não funciona em `file://`) e confere criar conta,
 senha curta e e-mail repetido recusados, senha errada recusada, tentativas gravadas pela aula

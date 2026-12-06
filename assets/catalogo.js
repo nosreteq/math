@@ -2,6 +2,8 @@
  * catalogo.js — fonte única dos níveis e aulas do curso.
  * Lido pela SPA (index.html) e pela barra das aulas abertas avulsas (menu.js).
  * Aula sem "slug" ainda não existe: aparece como "em breve".
+ * Missões novas do plano de trilhas entram com o código da missão no lugar do número
+ * (n: "D5"): aparecem como "Missão D5" (rotuloAula).
  * CATALOGO_ANTIGOS mapeia os endereços da numeração anterior (18 aulas) para os novos.
  */
 window.CATALOGO = [
@@ -12,6 +14,7 @@ window.CATALOGO = [
       { n: 1, slug: "01-multiplos-divisores-e-primos", titulo: "Múltiplos, divisores e primos", desc: "Quem cabe dentro de quem: pulos na reta, o crivo dos primos, engrenagens (MMC) e ladrilhos (MDC)." },
       { n: 2, slug: "02-fracoes-decimais-e-negativos", titulo: "Pedaços e sinais: frações, decimais e negativos", desc: "Pizza, régua e termômetro: todo tipo de número morando na mesma reta." },
       { n: 3, slug: "03-porcentagem-razao-e-regra-de-tres", titulo: "Porcentagem, razão e regra de três", desc: "Desconto, receita de bolo e mapa são a mesma conta: comparar por divisão." },
+      { n: "D5", slug: "d5-unidades-e-estimativa", titulo: "Unidades e estimativa", desc: "Litro, metro cúbico e a escada de 10 — e o truque de Fermi para acertar a ordem de grandeza sem dado nenhum." },
       { n: 4, slug: "04-potencias-e-raizes", titulo: "Potências e raízes", desc: "Ao quadrado é um quadrado, ao cubo é um cubo, e a raiz é o lado deles. Mais: números gigantes com potências de 10." },
       { n: 5, slug: "05-dados-media-mediana-moda-e-desvio", titulo: "Dados: média, mediana, moda e desvio", desc: "Resumir uma lista em poucos números — e descobrir o que cada resumo esconde." },
       { n: 6, slug: "06-contagem-e-chance", titulo: "Contagem e chance", desc: "Árvores de possibilidades, filas e moedas: o acaso tem régua." }
@@ -46,6 +49,7 @@ window.CATALOGO = [
     resumo: "Limites, derivadas e integrais, a curva normal e a extração de padrões em dados.",
     aulas: [
       { n: 19, slug: "19-limites-e-a-derivada", titulo: "Limites e a derivada", desc: "A lupa que endireita a curva: a inclinação em cada ponto." },
+      { n: "T2", slug: "t2-regras-da-derivada", titulo: "Regras da derivada: soma, produto e cadeia", desc: "Derivar sem limite toda vez: o retângulo que estica, a engrenagem dentro da engrenagem e o balão que enche." },
       { n: 20, slug: "20-a-integral", titulo: "A integral", desc: "Somar fatias cada vez mais finas — e o caminho de volta da derivada." },
       { n: 21, slug: "21-a-curva-normal", titulo: "A curva normal", desc: "Pascal, Galton e o sino: milhares de acasos desenham sempre a mesma curva." },
       { n: 22, slug: "22-correlacao", titulo: "Correlação: estatística com vetores", desc: "Correlação é só o cosseno do ângulo entre duas listas de números." },
@@ -101,3 +105,6 @@ window.CATALOGO_ANTIGOS = {
   "16-somando-fatias": "20-a-integral",
   "17-acaso-com-regua": "21-a-curva-normal"
 };
+
+/* "Aula 7" ou "Missão D5" */
+window.rotuloAula = function (a) { return (typeof a.n === "number" ? "Aula " : "Missão ") + a.n; };

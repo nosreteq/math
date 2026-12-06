@@ -6,7 +6,7 @@
 *Esqueça medidas, ângulos e retas. Se tudo fosse de borracha, o que ainda daria para distinguir? A
 resposta é a topologia — a geometria dos buracos.*
 
-**Você já sabe:** figuras planas e sólidos (Aula 12), girar e desenhar em três dimensões (Aula 17) e
+**Você já sabe:** figuras planas e sólidos (Aula 12), setas e coordenadas, que localizam cada ponto de uma figura (Aula 17) e
 contar com cuidado (Aula 6). Hoje você vai contar vértices, arestas e faces — e descobrir que o
 resultado não depende da forma.
 

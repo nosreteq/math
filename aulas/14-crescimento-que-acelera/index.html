@@ -108,6 +108,7 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
 @media(max-width:620px){header h1{font-size:30px}h2{font-size:24px}.guru{flex-direction:column;align-items:center}.guru svg{flex:0 0 auto}}
 </style>
 <link rel="stylesheet" href="../../assets/pecas.css">
+<link rel="stylesheet" href="../../assets/missao.css">
 </head>
 <body>
 
@@ -276,6 +277,54 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
   <p class="rabisco centro" id="txt6"></p>
 </div>
 
+<!-- ============ 7 ============ -->
+<h2><span class="n">7</span> ln: o logaritmo na base e</h2>
+
+<p>O logaritmo da seção 4 respondia "quantas vezes eu multiplico pela base?". Quando a base é o número e da seção 6, ele ganha nome próprio: <strong>logaritmo natural</strong>, escrito <span class="mono">ln</span>.</p>
+
+<p class="centro" style="font-size:22px;font-weight:800">ln x = log<sub>e</sub> x &nbsp; · &nbsp; ln(eˣ) = x &nbsp; · &nbsp; ln 1 = 0 &nbsp; · &nbsp; ln e = 1</p>
+
+<p>Por que logo o e? Porque crescimento <em>contínuo</em> — juros que rendem o tempo todo, uma colônia de bactérias, a meia-vida de um remédio — é escrito como <span class="mono">e<sup>r·t</sup></span>, com r a taxa. E o ln desfaz o e: para saber <strong>em quanto tempo algo dobra</strong>, resolva <span class="mono">e<sup>r·t</sup> = 2</span> → <span class="mono">r · t = ln 2</span> → <span class="mono">t = ln 2 ÷ r</span>. Como <span class="mono">ln 2 ≈ 0,693</span>, sai a famosa <strong>regra do 70</strong>: o tempo para dobrar é mais ou menos 70 dividido pela taxa em porcentagem.</p>
+
+<div class="aposta" data-aposta="regra-70" data-certa="1">
+  <p>Um dinheiro rende 10% ao ano, de forma contínua. Em quanto tempo ele dobra?</p>
+  <div class="palpites"><button>5 anos</button><button>7 anos</button><button>10 anos</button><button>20 anos</button></div>
+  <div class="revela" hidden><p><strong>Uns 7 anos</strong> (6,93). t = ln 2 ÷ 0,10 ≈ 0,693 ÷ 0,1. Quem chuta 10 anos esquece que os juros também rendem juros — é o crescimento que acelera desta aula.</p></div>
+</div>
+
+<div class="codigo" data-codigo="dobrar">
+  <div class="tit">💻 Programe: em quanto tempo dobra?</div>
+  <p>Em JavaScript, <code>Math.log(x)</code> é o ln (logaritmo na base e). Complete <code>tempoParaDobrar(taxa)</code> (taxa 0,1 = 10% por unidade de tempo, crescimento contínuo) e <code>tempoParaMultiplicar(taxa, k)</code>, o tempo para multiplicar por k.</p>
+<textarea>function tempoParaDobrar(taxa) {
+  return 0;   // complete: e^(taxa·t) = 2
+}
+
+function tempoParaMultiplicar(taxa, k) {
+  return 0;   // complete: e^(taxa·t) = k
+}
+
+console.log("10% ao ano:", tempoParaDobrar(0.1), "anos");
+console.log("ln de e =", Math.log(Math.E));</textarea>
+<script type="text/plain" class="testes">
+confere(tempoParaDobrar(0.1), Math.log(2) / 0.1, "tempoParaDobrar(0.1)", 1e-9);
+confere(tempoParaDobrar(0.07), Math.log(2) / 0.07, "tempoParaDobrar(0.07)", 1e-9);
+confere(tempoParaMultiplicar(0.1, 10), Math.log(10) / 0.1, "tempoParaMultiplicar(0.1, 10)", 1e-9);
+confere(tempoParaMultiplicar(0.5, 1), 0, "tempoParaMultiplicar(0.5, 1)", 1e-9);
+</script>
+<script type="text/plain" class="solucao">
+function tempoParaDobrar(taxa) {
+  return Math.log(2) / taxa;
+}
+
+function tempoParaMultiplicar(taxa, k) {
+  return Math.log(k) / taxa;
+}
+
+console.log("10% ao ano:", tempoParaDobrar(0.1), "anos");
+console.log("ln de e =", Math.log(Math.E));
+</script>
+</div>
+
 <div class="pontos">
   <div class="tit">Pontos importantes</div>
   <ul>
@@ -287,8 +336,11 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
     <li><strong>Logaritmo</strong> = "quantas vezes multiplicar": <span class="mono">log₂ 8 = 3</span>, <span class="mono">log₁₀ 1.000 = 3</span>.</li>
     <li>Na régua logarítmica, exponencial vira reta.</li>
     <li><span class="mono">(1 + 1/n)ⁿ</span> se aproxima de <strong>e ≈ 2,718</strong>: o crescimento contínuo.</li>
+      <li><span class="mono">ln</span> é o logaritmo na base e: <span class="mono">ln(eˣ) = x</span>. Tempo para dobrar no crescimento contínuo: <span class="mono">ln 2 ÷ r ≈ 70 ÷ (taxa em %)</span>.</li>
   </ul>
 </div>
+
+<div class="carta" data-carta="M6-logaritmo-natural"></div>
 
 <!-- ============ exercicios ============ -->
 <h2><span class="n">✏️</span> Afie o lápis</h2>
@@ -380,6 +432,9 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
 <script src="../../assets/auth-ui.js"></script>
 <script src="../../assets/catalogo.js"></script>
 <script src="../../assets/menu.js"></script>
+<script src="../../assets/cartas.js"></script>
+<script src="../../assets/caixa.js"></script>
+<script src="../../assets/missao.js"></script>
 <script>
 (function(){
 "use strict";

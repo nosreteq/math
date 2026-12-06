@@ -127,6 +127,94 @@ body.modo-aula{overflow:hidden}
 .escolha .card h3{margin-top:2px}
 .escolha .card .num{background:var(--tinta)}
 
+
+/* ---------- atalhos do cabeçalho ---------- */
+.atalhos{display:flex;gap:6px;flex:0 0 auto}
+.atalhos a{position:relative;color:#e6e0d2;text-decoration:none;padding:6px 12px;border-radius:20px;font-size:14px;font-weight:600;white-space:nowrap;background:#333}
+.atalhos a:hover{background:#474747}
+.atalhos a[aria-current="page"]{background:var(--laranja);color:#fff}
+.atalhos .bolha{position:absolute;top:-4px;right:-4px;background:var(--verm);color:#fff;font-size:11px;font-weight:800;border-radius:10px;padding:0 6px;line-height:17px}
+@media(max-width:1250px){.atalhos .t{display:none}.atalhos a{padding:6px 10px}}
+.convite-mapa{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:#fff;border:3px solid var(--tinta);border-radius:12px;padding:16px 20px;margin:30px 0;box-shadow:6px 6px 0 var(--laranja)}
+.convite-mapa div{flex:1 1 300px}
+.convite-mapa b{display:block;font-size:18px;margin-bottom:4px}
+.convite-mapa span{font-size:15.5px;color:#444}
+.convite-mapa a{background:var(--azul);color:#fff;text-decoration:none;font-weight:700;padding:9px 18px;border-radius:9px;border:3px solid var(--tinta);box-shadow:3px 3px 0 var(--tinta)}
+
+/* ---------- mapa de habilidades ---------- */
+.mapa{max-width:1180px;padding-top:30px}
+.mapa .rotulo{font-family:var(--mao);font-size:15px;color:var(--laranja);font-weight:700;margin:0}
+.mapa h1{font-size:36px;line-height:1.1;margin:4px 0 10px;letter-spacing:-.5px}
+.mapa .resumo{font-size:18px;color:#444;margin:0 0 10px;max-width:760px}
+.mapa h2.sub{font-size:22px;margin:30px 0 10px;border-bottom:2px solid var(--linha);padding-bottom:6px}
+.mapa-topo{display:flex;gap:14px;flex-wrap:wrap;margin:18px 0}
+.mapa .tile{flex:1 1 220px;background:#fff;border:2px solid var(--linha);border-radius:12px;padding:12px 16px;text-decoration:none;color:inherit}
+.mapa a.tile:hover{border-color:var(--tinta)}
+.mapa .tile b{display:block;font-size:30px;line-height:1.1}
+.mapa .tile span{font-size:14px;color:#555}
+.legenda{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 10px}
+.legenda .no{display:inline-block;padding:3px 10px;font-size:13px}
+.sugestoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.no{display:block;text-decoration:none;color:var(--tinta);background:#fff;border:2px solid var(--linha);border-radius:10px;padding:7px 10px;margin:0 0 8px;font-size:13.5px;line-height:1.3}
+a.no:hover{border-color:var(--tinta);transform:translate(1px,1px)}
+.no .id{display:inline-block;font-family:var(--mao);font-weight:700;font-size:12px;background:var(--tinta);color:var(--amar);border-radius:8px;padding:0 7px;margin-right:6px}
+.no b{font-weight:700}
+.no small{display:block;color:#555;font-size:12px;margin-top:3px}
+.no.feita{background:#d1fae5;border-color:var(--verde)}
+.no.andamento{background:#fef3c7;border-color:var(--laranja)}
+.no.liberada{background:#fff;border-color:var(--azul);box-shadow:2px 2px 0 rgba(37,99,235,.25)}
+.no.bloqueada{background:#f3f4f6;border-color:#d1d5db;color:#4b5563}
+.no.breve{background:transparent;border:2px dashed #c9c1ae;color:#8b8b8b;cursor:default}
+.no.breve .id{background:#9ca3af;color:#fff}
+.grade-mapa{margin:10px 0 20px;border:2px solid var(--tinta);border-radius:12px;overflow:hidden;background:var(--papel2)}
+.grade-mapa .cab,.grade-mapa .linha{display:grid;grid-template-columns:170px repeat(5,minmax(0,1fr))}
+.grade-mapa .cab span{background:var(--tinta);color:var(--papel2);font-size:13.5px;font-weight:700;padding:8px 10px}
+.grade-mapa .linha{border-top:1px solid var(--linha)}
+.grade-mapa .trilha{padding:10px;background:#efe9db;border-right:1px solid var(--linha)}
+.grade-mapa .trilha b{display:block;font-size:14.5px;line-height:1.25}
+.grade-mapa .trilha small{display:block;font-size:12px;color:#555;margin-top:3px;line-height:1.3}
+.grade-mapa .celula{padding:8px 8px 0;border-right:1px solid #e6e0d2;min-width:0}
+.grade-mapa .celula:last-child{border-right:0}
+.grade-mapa .nv-movel{display:none}
+.mapa .nota{font-size:14px;color:#6b7280}
+.mapa .nota a{color:var(--azul)}
+@media(max-width:900px){
+  .grade-mapa .cab{display:none}
+  .grade-mapa .linha{grid-template-columns:1fr;border-top:3px solid var(--tinta)}
+  .grade-mapa .linha:first-of-type{border-top:0}
+  .grade-mapa .trilha{border-right:0}
+  .grade-mapa .celula{border-right:0;border-top:1px solid #e6e0d2;padding:6px 10px 0}
+  .grade-mapa .celula:empty,.grade-mapa .celula:not(:has(.no)){display:none}
+  .grade-mapa .nv-movel{display:block;font-size:12px;font-weight:700;color:var(--laranja);margin:2px 0 4px}
+  .mapa h1{font-size:28px}
+}
+
+/* ---------- caixa de ferramentas ---------- */
+.caixa .vazio{background:#fff;border:2px dashed var(--linha);border-radius:10px;padding:14px 18px;color:#555}
+.caixa .vazio a{color:var(--azul);font-weight:700}
+.revisao{background:#fff;border:3px solid var(--tinta);border-radius:14px;padding:14px 20px 18px;box-shadow:6px 6px 0 var(--laranja);max-width:680px}
+.revisao .faltam{font-family:var(--mao);color:var(--laranja);font-weight:700;margin:0 0 6px}
+.revisao .frente{margin:6px 0}
+.revisao .pergunta{font-weight:700;margin:12px 0}
+.revisao .verso{border-top:2px dashed var(--linha);margin-top:12px;padding-top:6px}
+.revisao .verso h3{margin:6px 0}
+.revisao .verso .nao{color:#991b1b;font-size:15px}
+.revisao .verso a{color:var(--azul);font-weight:700}
+.revisao button,.caixa .resp button{font-family:var(--corpo);font-size:15px;font-weight:700;cursor:pointer;background:var(--azul);color:#fff;border:3px solid var(--tinta);border-radius:9px;padding:7px 14px;box-shadow:3px 3px 0 var(--tinta);margin:4px 8px 0 0}
+.revisao button.sec{background:#fff;color:var(--tinta)}
+.revisao .resp{margin-top:10px}
+.aviso-rev{background:#d1fae5;border:2px solid var(--verde);border-radius:10px;padding:8px 14px;color:#065f46;font-weight:700;max-width:680px}
+.busca{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 16px}
+.busca span{font-weight:700}
+.busca input{flex:1 1 260px;font-size:16px;padding:9px 12px;border:3px solid var(--tinta);border-radius:9px;background:#fff;font-family:var(--corpo)}
+.cartas{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.mini-carta{background:#fffdf7;border:3px solid var(--tinta);border-radius:12px;padding:10px 16px 12px;position:relative;box-shadow:4px 4px 0 rgba(217,119,6,.6)}
+.mini-carta.nao-guardada{border-style:dashed;box-shadow:none;opacity:.8}
+.mini-carta .id{position:absolute;top:10px;right:12px;font-family:var(--mao);font-weight:700;font-size:12px;background:var(--tinta);color:var(--amar);padding:1px 8px;border-radius:10px}
+.mini-carta h3{margin:4px 50px 6px 0;font-size:18px}
+.mini-carta p{font-size:14.5px;margin:6px 0;line-height:1.45}
+.mini-carta .falta{color:#6b7280}
+.mini-carta a{color:var(--azul);font-weight:700}
 .md0-auth{top:auto;bottom:14px}
 @media(max-width:620px){
   .topo .l1{flex-wrap:wrap;gap:4px 10px;padding:8px 12px}
@@ -136,6 +224,9 @@ body.modo-aula{overflow:hidden}
   .niveis{gap:2px}
   .niveis a{padding:5px 8px;font-size:13px}
   .niveis .nn,.niveis .mini{display:none}
+  .atalhos{margin-left:auto;order:1}
+  .topo .conta{order:1}
+  .niveis{order:2}
   .topo .l2 .in{padding:6px 12px;flex-wrap:wrap}
   .chips{flex-basis:100%}
   .passo{width:100%}
@@ -151,6 +242,10 @@ body.modo-aula{overflow:hidden}
   <div class="l1">
     <a class="marca" href="#/">✏️ Matemática do Zero</a>
     <nav class="niveis" id="niveis" aria-label="Níveis do curso"></nav>
+    <nav class="atalhos" aria-label="Mapa e ferramentas">
+      <a href="#/mapa" id="at-mapa" title="Mapa de habilidades">🗺️<span class="t"> Mapa</span></a>
+      <a href="#/caixa" id="at-caixa" title="Caixa de ferramentas e revisão do dia">🧰<span class="t"> Ferramentas</span><span class="bolha" id="bolha-rev" hidden></span></a>
+    </nav>
     <div class="conta" id="conta"></div>
   </div>
   <div class="l2" id="l2" hidden>
@@ -187,6 +282,11 @@ body.modo-aula{overflow:hidden}
 <p style="font-size:19px">Se você sabe <strong>somar, subtrair, multiplicar e dividir</strong>, você tem tudo o que precisa para começar. Cada aula é uma página que você abre no navegador: mexe nos controles, o desenho responde, e os exercícios explicam o erro em vez de só marcar em vermelho.</p>
 
 <div class="sticky">Regra da casa: <strong>não decore nada.</strong> Se você entendeu, a fórmula vem de graça depois. Se decorou sem entender, esquece em uma semana. 🙂</div>
+
+<div class="convite-mapa">
+  <div><b>🗺️ Novo: o mapa de habilidades</b><span>As aulas agora formam 8 trilhas de aplicação — dinheiro, acaso, dados, modelos, espaço, mudança, sistemas e redes. O mapa mostra o que você já fez e o que está liberado.</span></div>
+  <a href="#/mapa">Abrir o mapa</a>
+</div>
 
 <h2><span class="n">📚</span> Escolha o seu nível</h2>
 <p>Os níveis estão no topo da página, sempre à mão. Cada um abre o painel com as suas aulas — e a aula abre ali mesmo, sem sair do curso.</p>
@@ -258,6 +358,14 @@ body.modo-aula{overflow:hidden}
   <div class="wrap painel-nivel" id="painel-nivel"></div>
 </section>
 
+<!-- ============ MAPA E CAIXA DE FERRAMENTAS ============ -->
+<section class="visao" id="v-mapa" hidden>
+  <div id="painel-mapa"></div>
+</section>
+<section class="visao" id="v-caixa" hidden>
+  <div id="painel-caixa"></div>
+</section>
+
 <!-- ============ DESEMPENHO ============ -->
 <section class="visao" id="v-desempenho" hidden>
   <div id="painel-desempenho"></div>
@@ -271,10 +379,14 @@ body.modo-aula{overflow:hidden}
 </main>
 
 <script src="assets/catalogo.js"></script>
+<script src="assets/trilhas.js"></script>
+<script src="assets/cartas.js"></script>
 <script src="assets/banco.js"></script>
 <script src="assets/progresso.js"></script>
 <script src="assets/auth.js"></script>
 <script src="assets/auth-ui.js"></script>
+<script src="assets/caixa.js"></script>
+<script src="assets/mapa.js"></script>
 <script src="assets/desempenho.js"></script>
 <script src="assets/spa.js"></script>
 </body>

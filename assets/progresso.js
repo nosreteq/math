@@ -84,7 +84,7 @@ window.Progresso = (function () {
     Banco.sql(
       "SELECT COUNT(*) AS itens, SUM(primeira) AS certos FROM (" +
       " SELECT item, (SELECT acertou FROM tentativas t2 WHERE t2.aluno_id = t.aluno_id AND t2.missao = t.missao AND t2.item = t.item ORDER BY id LIMIT 1) AS primeira" +
-      " FROM tentativas t WHERE aluno_id = ? AND missao = ? GROUP BY item)", [a.id, aulaId]
+      " FROM tentativas t WHERE aluno_id = ? AND missao = ? AND item LIKE 'ex%' GROUP BY item)", [a.id, aulaId]
     ).then(function (r) {
       var pct = r[0].itens ? r[0].certos / r[0].itens : null;
       var feita = feitos >= TOTAL_EX;
@@ -142,6 +142,8 @@ window.Progresso = (function () {
       var por = {};
       r.forEach(function (l) { (por[l.missao] = por[l.missao] || []).push(l.item); });
       Object.keys(por).forEach(function (m) { salvarLocal(m, por[m], pref); });
+      return window.Caixa ? Caixa.sincronizar() : null;
+    }).then(function () {
       try { window.dispatchEvent(new Event("md0-progresso")); } catch (e) { /* navegador antigo */ }
     }).catch(function () {});
   }

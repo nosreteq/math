@@ -129,6 +129,22 @@ vezes andar em cada seta** para chegar no ponto `(5, 1)`.
 
 ---
 
+## 6. Uma transformação depois da outra: o produto de matrizes
+
+Girar e depois espelhar é uma matriz só: o produto E · R (primeiro R, depois E). A conta é **linha
+vezes coluna**: a casa (i, j) é o produto escalar da linha i da primeira com a coluna j da segunda.
+
+Com R = [[0, −1], [1, 0]] (gira 90°) e E = [[1, 0], [0, −1]] (espelha):
+E · R = [[0, −1], [−1, 0]], mas R · E = [[0, 1], [1, 0]]. **A ordem importa.**
+
+O mesmo serve para tabelas que se encaixam: quantidades de ingredientes por receita × preço de cada
+ingrediente por mercado = custo de cada receita em cada mercado.
+
+**💻 Programe:** `multiplica(A, B)` para matrizes 2 × 2.
+
+> **🃏 Carta da ferramenta — Produto de matrizes:** use para juntar transformações ou fazer muitas
+> contas de linha vezes coluna. Não multiplique casa por casa, e não troque a ordem.
+
 ## Pontos importantes
 
 - Um **vetor** é uma seta: tem tamanho e direção.

@@ -5,8 +5,9 @@
 
 *Onde você descobre que a onda não é outra coisa — é o giro visto de lado.*
 
-**Na aula passada:** um ponto gira num círculo de raio 1. Cosseno é a sombra horizontal dele, seno é
-a altura vertical — e os dois vivem entre −1 e 1.
+**Você já sabe:** um ponto gira num círculo de raio 1; cosseno é a sombra horizontal dele, seno é a
+altura vertical, e os dois vivem entre −1 e 1 (Aula 15). Também já sabe deslocar um gráfico para o
+lado trocando x por x − h (Aula 13). Hoje o giro vira onda.
 
 ![Ilustrações da aula 16](figuras.png)
 

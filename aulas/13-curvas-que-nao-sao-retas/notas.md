@@ -146,6 +146,23 @@ diferenças mudam — mas as **diferenças das diferenças** ficam iguais.
 
 ---
 
+## 7. A fórmula de Bhaskara
+
+A arrumação da balança, feita uma vez com letras para ax² + bx + c = 0:
+
+**x = (−b ± √Δ) ÷ 2a, com Δ = b² − 4ac**
+
+**Por que funciona?** O vértice fica em h = −b ÷ 2a, e a parábola é a(x − h)² + k com
+k = c − b² ÷ 4a. Pela balança, (x − h)² = (b² − 4ac) ÷ 4a²; tire a raiz com os dois sinais e some h.
+
+O **Δ** (discriminante) conta as raízes: positivo, duas; zero, uma; negativo, nenhuma.
+Exemplo: x² − 5x + 6 = 0 → Δ = 1 → x = 3 ou 2. A bola h = −5t² + 10t + 15 toca o chão em t = 3 s.
+
+**💻 Programe:** `raizes(a, b, c)` devolve as raízes em ordem (lista vazia se Δ < 0).
+
+> **🃏 Carta da ferramenta — Fórmula de Bhaskara:** use quando há x² e a conta não sai de cabeça. Se
+> falta o termo do meio ou o solto, isole ou ponha x em evidência — é mais rápido.
+
 ## Pontos importantes
 
 - `x²` dentro da máquina faz o gráfico dobrar: a **parábola**.
