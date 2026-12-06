@@ -292,6 +292,12 @@ async function checaSPA(browser) {
       if (!/Na sua caixa/.test(await b.textContent())) falha(slug, 'carta não foi guardada na caixa de ferramentas');
     }
     if (await p.locator('[data-jogo]').count() && !(await p.locator('[data-jogo] .jogo-barra').count())) falha(slug, 'laboratório-jogo sem a barra de meta e recorde');
+    // desafios fora dos laboratórios: todo botão responde sem quebrar o texto
+    for (const b of await p.locator('.desafio-lab button').all()) { try { await b.click({ timeout: 1500 }); } catch (e) {} }
+    for (const d of await p.locator('.desafio-lab').all()) {
+      const t = await d.innerText();
+      if (/NaN|undefined|Infinity/.test(t)) falha(slug, `desafio com texto quebrado: ${t.slice(0, 100)}`);
+    }
 
     const placar = await p.textContent('#pn');
     if (placar !== String(ids.length)) falha(slug, `placar ${placar}/${ids.length}`);

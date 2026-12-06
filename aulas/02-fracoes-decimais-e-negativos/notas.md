@@ -136,6 +136,17 @@ Na divisão, multiplique os dois por 10 até sumir a vírgula de quem divide: 1,
 > **🃏 Carta da ferramenta — Multiplicar e dividir frações:** use para "metade de", "um terço de",
 > "quantos cabem". Não use para somar frações: aí é preciso igualar os pedaços pelo MMC.
 
+## 🎯 A missão desta aula
+
+> **❓ Problema do dia:** três amigos dividem uma pizza de 8 fatias e uma conta de R$ 47. — Cada um
+> fica com 8/3 de fatia (2 fatias e 2/3) e paga 47 ÷ 3 = 15,666… ≈ R$ 15,67.
+
+- **🎲 Apostas:** (−2) × (−3) = 6; 0,5 × 0,5 = 0,25; 6 ÷ 0,5 = 12.
+- **🎮 Desafio:** acerte a fração — um decimal sorteado, e você monta na pizza uma fração que valha
+  exatamente isso (qualquer equivalente vale).
+- **💻 Programe:** somar frações com o MMC dos de baixo e simplificar pelo MDC.
+- **🃏 Cartas:** somar frações, multiplicar e dividir frações, negativos e a regra de sinais.
+
 ## Pontos importantes
 
 - `3/8`: cortar em 8 e pegar 3. Fração também é divisão: `3 ÷ 8 = 0,375`.

@@ -108,6 +108,7 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
 @media(max-width:620px){header h1{font-size:30px}h2{font-size:24px}.guru{flex-direction:column;align-items:center}.guru svg{flex:0 0 auto}}
 </style>
 <link rel="stylesheet" href="../../assets/pecas.css">
+<link rel="stylesheet" href="../../assets/missao.css">
 </head>
 <body>
 
@@ -132,6 +133,14 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
 </div>
 
 <!-- ============ 1 ============ -->
+<div class="problema-dia" data-problema-do-dia>
+  <div class="tit">❓ Problema do dia</div>
+  <p class="pergunta">Uma loja sobe todos os preços em 20% e, uma semana depois, anuncia "20% de desconto em tudo!". O preço volta a ser o de antes?</p>
+  <p>Parece que sim: subiu 20, desceu 20. A seção 3 mostra o truque de transformar qualquer porcentagem numa multiplicação — e aí a resposta aparece sozinha.</p>
+  <details><summary>Ver a resposta (depois da seção 3)</summary><p>Não: fica <strong>4% mais barato</strong> que o original. Subir 20% é × 1,2; descer 20% é × 0,8; e 1,2 × 0,8 = 0,96. Os 20% do desconto são calculados em cima do preço já aumentado.</p></details>
+  <p class="nota">Ferramentas desta missão: razão, porcentagem, aumento e desconto, escala e regra de três.</p>
+</div>
+
 <h2><span class="n">1</span> Razão e proporção: a receita que dobra</h2>
 
 <p>Uma receita pede <strong>2 xícaras de farinha para 1 de açúcar</strong>. Essa comparação é uma <strong>razão</strong>: 2 para 1, ou <span class="mono">2/1</span>. Para fazer o dobro do bolo, dobra tudo: 4 para 2 — outra razão, mas <strong>a mesma</strong>, porque <span class="mono">4/2 = 2/1</span>. Duas razões iguais formam uma <strong>proporção</strong> (são as frações equivalentes da Aula 2).</p>
@@ -159,6 +168,12 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
 </div>
 
 <!-- ============ 3 ============ -->
+<div class="aposta" data-aposta="sobe-desce" data-certa="1">
+  <p>Antes da próxima seção: um preço sobe 20% e depois cai 20%. O preço final fica…</p>
+  <div class="palpites"><button>igual ao original</button><button>4% menor</button><button>4% maior</button><button>20% menor</button></div>
+  <div class="revela" hidden><p><strong>4% menor.</strong> R$ 100 sobe para R$ 120; 20% de 120 são 24; 120 − 24 = R$ 96. A porcentagem é sempre "de alguma coisa" — e a base mudou no meio do caminho. Confira no laboratório desconto × aumento.</p></div>
+</div>
+
 <h2><span class="n">3</span> Aumento e desconto: multiplicar por um número só</h2>
 
 <p>Aumentar 10% é ficar com 100% + 10% = 110% do valor: <strong>multiplicar por 1,1</strong>. Descontar 10% é ficar com 90%: <strong>multiplicar por 0,9</strong>. Esse truque (trocar "mais tantos por cento" por "vezes um número") vai virar os juros compostos da Aula 14.</p>
@@ -251,6 +266,50 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
   <p class="a">Do latim <em>per centum</em>, "por cem". O símbolo % é um "1/00" desenhado às pressas — um 1 sobre dois zeros.</p>
 </div>
 
+<div class="desafio-lab" data-jogo>
+  <div class="tit">🎮 Desafio: direta ou inversa?</div>
+  <p>Situações do dia a dia são sorteadas. Decida se as duas grandezas são <strong>diretamente</strong> proporcionais (dobra uma, dobra a outra), <strong>inversamente</strong> (dobra uma, a outra cai pela metade) ou <strong>nenhuma das duas</strong>. Acerte 5.</p>
+  <div id="jogoD4" data-sorteio></div>
+  <p class="alvo" id="alvoD4"></p>
+  <div class="opcoes" id="opsD4"></div>
+  <p class="explica" id="expD4"></p>
+</div>
+
+<div class="codigo" data-codigo="regra-de-tres">
+  <div class="tit">💻 Programe: a regra de três</div>
+  <p>"Se a vale b, quanto vale c?" Na <strong>direta</strong>, a resposta é b × c ÷ a. Na <strong>inversa</strong>, o produto fica constante: a × b ÷ c. Complete as duas funções; os testes usam os exemplos desta aula.</p>
+<textarea>// direta: a está para b assim como c está para x
+function direta(a, b, c) {
+  return 0;   // complete
+}
+
+// inversa: a × b = c × x
+function inversa(a, b, c) {
+  return 0;   // complete
+}
+
+console.log("5 cadernos custam 30; 8 custam:", direta(5, 30, 8));</textarea>
+<script type="text/plain" class="testes">
+confere(direta(5, 30, 8), 48, "8 cadernos (5 custam R$ 30)");
+confere(direta(4, 3, 12), 9, "ovos para 12 pessoas (4 pessoas, 3 ovos)");
+confere(inversa(2, 6, 3), 4, "3 pedreiros (2 fazem em 6 dias)");
+confere(inversa(60, 2, 80), 1.5, "a 80 km/h (a 60 km/h leva 2 h)");
+</script>
+<script type="text/plain" class="solucao">
+// direta: a está para b assim como c está para x
+function direta(a, b, c) {
+  return b * c / a;
+}
+
+// inversa: a × b = c × x
+function inversa(a, b, c) {
+  return a * b / c;
+}
+
+console.log("5 cadernos custam 30; 8 custam:", direta(5, 30, 8));
+</script>
+</div>
+
 <div class="pontos">
   <div class="tit">Pontos importantes</div>
   <ul>
@@ -263,11 +322,15 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
   </ul>
 </div>
 
+<div class="carta" data-carta="D4-porcentagem"></div>
+
+<div class="carta" data-carta="D4-regra-de-tres"></div>
+
 <!-- ============ exercicios ============ -->
 <h2><span class="n">✏️</span> Afie o lápis</h2>
 <p>Seis exercícios. Erre à vontade — a correção explica o porquê.</p>
 
-<div class="ex" id="ex1">
+<div class="ex" id="ex1" data-tipo="aplicar">
   <div class="tit">Exercício 1</div>
   <div class="selo">✅</div>
   <p>Quanto é 20% de 150?</p>
@@ -276,7 +339,7 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
   <div class="fb"></div>
 </div>
 
-<div class="ex" id="ex2">
+<div class="ex" id="ex2" data-tipo="aplicar cotidiano">
   <div class="tit">Exercício 2</div>
   <div class="selo">✅</div>
   <p>Uma receita para 4 pessoas usa 3 ovos. Quantos ovos para 12 pessoas?</p>
@@ -285,7 +348,7 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
   <div class="fb"></div>
 </div>
 
-<div class="ex" id="ex3">
+<div class="ex" id="ex3" data-tipo="aplicar cotidiano">
   <div class="tit">Exercício 3</div>
   <div class="selo">✅</div>
   <p>Um produto de R$ 100 subiu 10% e depois teve 10% de desconto. Quanto custa agora?</p>
@@ -298,7 +361,7 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
   <div class="fb"></div>
 </div>
 
-<div class="ex" id="ex4">
+<div class="ex" id="ex4" data-tipo="aplicar cotidiano">
   <div class="tit">Exercício 4</div>
   <div class="selo">✅</div>
   <p>5 cadernos custam R$ 30. Quanto custam 8 cadernos (em reais)?</p>
@@ -308,7 +371,7 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
   <p class="dica">Dica: quanto custa 1 caderno?</p>
 </div>
 
-<div class="ex" id="ex5">
+<div class="ex" id="ex5" data-tipo="desafio cotidiano aplicar">
   <div class="tit">Exercício 5 — o desafio</div>
   <div class="selo">🏆</div>
   <p>2 máquinas iguais fazem 100 peças em 5 horas. Quantas peças 4 dessas máquinas fazem em 3 horas?</p>
@@ -318,7 +381,7 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
   <p class="dica">Dica: quanto 1 máquina faz em 1 hora?</p>
 </div>
 
-<div class="ex" id="ex6">
+<div class="ex" id="ex6" data-tipo="lembrar">
   <div class="tit">Exercício 6 — quem faz o quê?</div>
   <div class="selo">✅</div>
   <p>Ligue cada expressão ao que ela quer dizer.</p>
@@ -352,6 +415,9 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
 <script src="../../assets/auth-ui.js"></script>
 <script src="../../assets/catalogo.js"></script>
 <script src="../../assets/menu.js"></script>
+<script src="../../assets/cartas.js"></script>
+<script src="../../assets/caixa.js"></script>
+<script src="../../assets/missao.js"></script>
 <script>
 (function(){
 "use strict";
@@ -582,6 +648,48 @@ document.querySelectorAll("[data-s6]").forEach(function(b){ b.addEventListener("
   pinta6();
 }); });
 $("slX6").addEventListener("input",pinta6); pinta6();
+
+/* ---------- desafio (F2): direta ou inversa? ---------- */
+(function(){
+  var S=[
+    ["quantidade de pães e preço pago (mesma padaria)","direta","2 pães custam o dobro de 1 pão."],
+    ["número de pintores e dias para pintar a mesma casa","inversa","com o dobro de pintores, o serviço leva metade dos dias."],
+    ["velocidade do carro e tempo da mesma viagem","inversa","o dobro da velocidade faz a viagem na metade do tempo."],
+    ["litros de gasolina e quilômetros rodados (mesmo carro)","direta","o dobro de gasolina leva o dobro de distância."],
+    ["idade de uma pessoa e altura dela","nenhuma","dos 20 aos 40 anos a idade dobra, mas a altura não muda."],
+    ["horas trabalhadas e salário (por hora)","direta","trabalhar o dobro de horas paga o dobro."],
+    ["torneiras iguais abertas e tempo para encher a caixa","inversa","duas torneiras enchem na metade do tempo de uma."],
+    ["preço da corrida de táxi e distância (com bandeirada)","nenhuma","a bandeirada é fixa: 2 km não custam o dobro de 1 km."],
+    ["pessoas na festa e pedaços de bolo para cada (mesmo bolo)","inversa","o dobro de pessoas deixa metade para cada."],
+    ["ovos e quantidade de bolo (mesma receita)","direta","o dobro de ovos (e do resto) faz o dobro de bolo."],
+    ["lado de um quadrado e área dele","nenhuma","dobrar o lado multiplica a área por 4, não por 2."],
+    ["número de prestações e valor de cada uma (mesma dívida, sem juros)","inversa","em 10 vezes cada parcela é metade da de 5 vezes."]
+  ];
+  var atual=null, acertos=0, META=5, usadas=[];
+  function proxima(){
+    if(usadas.length===S.length) usadas=[];
+    var i; do { i=Math.floor(Math.random()*S.length); } while(usadas.indexOf(i)!==-1);
+    usadas.push(i); atual=S[i];
+    $("alvoD4").textContent=atual[0];
+    $("opsD4").querySelectorAll("button").forEach(function(b){ b.disabled=false; });
+  }
+  var jogo=Missao.jogo($("jogoD4"),{ id:"direta-inversa", meta:"classifique 5 situações", rotuloNovo:"🎲 Recomeçar",
+    novo:function(){ acertos=0; $("expD4").textContent="Acertos: 0 de "+META+"."; proxima(); }});
+  [["direta","📈 direta"],["inversa","📉 inversa"],["nenhuma","🤷 nenhuma"]].forEach(function(o){
+    var b=document.createElement("button"); b.type="button"; b.className="sec"; b.textContent=o[1];
+    b.addEventListener("click",function(){
+      if(jogo.ganhou()) return;
+      jogo.tentou();
+      if(o[0]===atual[1]){
+        acertos++;
+        $("expD4").textContent="✔ "+atual[1].charAt(0).toUpperCase()+atual[1].slice(1)+": "+atual[2]+" Acertos: "+acertos+" de "+META+".";
+        if(acertos>=META){ jogo.venceu("5 situações certas!"); $("opsD4").querySelectorAll("button").forEach(function(x){ x.disabled=true; }); }
+        else proxima();
+      } else { b.disabled=true; jogo.msg("Ainda não. Pergunte: se uma dobrar, o que acontece com a outra?","perto"); }
+    });
+    $("opsD4").appendChild(b);
+  });
+})();
 
 /* ---------- exercicios ---------- */
 var feitos={}, TOTAL=6;

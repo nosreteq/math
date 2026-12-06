@@ -117,6 +117,17 @@ dois zeros.
 
 ---
 
+## 🎯 A missão desta aula
+
+> **❓ Problema do dia:** a loja sobe 20% e depois dá 20% de desconto. O preço volta ao de antes? —
+> Não: 1,2 × 0,8 = 0,96, fica 4% mais barato.
+
+- **🎲 Aposta:** sobe 20% e cai 20% — o preço final é 4% menor.
+- **🎮 Desafio:** direta ou inversa? — situações sorteadas (pintores e dias, táxi com bandeirada,
+  lado e área…); acerte 5.
+- **💻 Programe:** `direta(a, b, c) = b × c ÷ a` e `inversa(a, b, c) = a × b ÷ c`.
+- **🃏 Cartas:** aumento e desconto como multiplicação; regra de três (direta ou inversa).
+
 ## Pontos importantes
 
 - **Razão** compara por divisão (2 para 1). Razões iguais formam uma **proporção**.

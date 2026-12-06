@@ -65,3 +65,11 @@
 .carta .guardar{margin-top:14px;font-size:14.5px;padding:8px 14px}
 .carta .guardar.guardada{background:#059669}
 .carta .missao-id{position:absolute;top:10px;right:14px;font-family:var(--mao);font-weight:700;font-size:13px;background:#1b1b1b;color:#fde68a;padding:2px 10px;border-radius:12px}
+
+/* 2b. Desafio fora dos laboratórios de exploração (aulas antigas remodeladas na F2) */
+.desafio-lab{background:var(--papel2,#fffdf7);border:3px solid var(--tinta,#1b1b1b);border-radius:12px;padding:8px 24px 22px;margin:34px 0;box-shadow:6px 6px 0 #4f46e5}
+.desafio-lab > .tit{font-family:var(--mao,cursive);font-size:19px;font-weight:700;background:#4f46e5;color:#fff;display:inline-block;padding:6px 16px;border-radius:8px;transform:rotate(-1deg);margin:-20px 0 6px;border:3px solid var(--tinta,#1b1b1b)}
+.desafio-lab .alvo{font-size:20px;font-weight:700;text-align:center;margin:10px 0}
+.desafio-lab .linha-resp{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin:8px 0}
+.desafio-lab .opcoes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+.desafio-lab .explica{text-align:center;color:#374151;font-size:15.5px;min-height:1.2em}

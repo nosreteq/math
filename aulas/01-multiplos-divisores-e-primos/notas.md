@@ -118,6 +118,17 @@ divisor comum. O maior de todos é o **MDC**, máximo divisor comum: `MDC(12, 18
 
 ---
 
+## 🎯 A missão desta aula
+
+> **❓ Problema do dia:** dois ônibus saem juntos às 7h, um a cada 12 minutos e outro a cada 18. A
+> que horas saem juntos de novo? — Às 7h36: MMC(12, 18) = 36.
+
+- **🎲 Aposta:** quantos primos existem de 1 a 100? — 25.
+- **🎮 Desafio:** caça ao MMC e ao MDC — um par sorteado, pistas a cada chute, recorde de tentativas.
+- **💻 Programe:** o algoritmo de Euclides — MDC(a, b) = MDC(b, resto de a ÷ b), até o resto dar
+  zero; e MMC(a, b) = a × b ÷ MDC(a, b).
+- **🃏 Cartas:** MMC (ciclos que se encontram) e MDC (o maior pedaço que cabe certinho).
+
 ## Pontos importantes
 
 - **Múltiplos** de 3: 3, 6, 9, 12... (a tabuada). **Divisores** de 12: 1, 2, 3, 4, 6, 12 (dividem

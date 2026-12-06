@@ -13,6 +13,62 @@
  *   exemplo  um problema curto que se resolve com ela (frente da carta na revisão)
  */
 window.CARTAS = {
+  "D1-mmc": {
+    missao: "D1", titulo: "MMC — quando os ciclos se encontram",
+    usar: "Quando duas coisas se repetem em ciclos diferentes e você quer saber quando elas coincidem de novo (ônibus, remédios, luzes que piscam) — ou para igualar os pedaços antes de somar frações.",
+    naoUsar: "Quando a pergunta é dividir em partes iguais o MAIOR possível (pacotes, ladrilhos): aí é o MDC. O MMC é sempre maior ou igual ao maior dos números; o MDC, menor ou igual ao menor.",
+    sinais: "\"juntos de novo\", \"ao mesmo tempo\", \"a cada … e a cada …\", \"de quanto em quanto tempo coincidem\".",
+    exemplo: "Um remédio é tomado a cada 6 horas e outro a cada 8. Tomou os dois agora. Quando toma os dois juntos de novo?"
+  },
+  "D1-mdc": {
+    missao: "D1", titulo: "MDC — o maior pedaço que cabe certinho",
+    usar: "Para cortar ou repartir duas quantidades em partes iguais, do maior tamanho possível, sem sobrar nada (ladrilhos, pacotes, tiras de tecido) — e para simplificar frações.",
+    naoUsar: "Quando a pergunta é quando dois ciclos se encontram: aí é o MMC.",
+    sinais: "\"o maior possível\", \"sem sobrar\", \"pacotes iguais\", \"cortar em pedaços iguais\".",
+    exemplo: "Duas tábuas de 84 cm e 60 cm vão ser cortadas em pedaços iguais, os maiores possíveis, sem sobra. Quanto mede cada pedaço?"
+  },
+  "D2-somar-fracoes": {
+    missao: "D2", titulo: "Somar frações: iguale os pedaços",
+    usar: "Para juntar pedaços de inteiros cortados de jeitos diferentes (meio bolo + um terço de bolo): leve os dois ao mesmo denominador com o MMC e some só os de cima.",
+    naoUsar: "Nunca some os de baixo: 1/2 + 1/3 não é 2/5. E para multiplicar frações não precisa igualar nada.",
+    sinais: "\"juntando\", \"ao todo\", \"sobrou quanto\", pedaços de tamanhos diferentes na mesma conta.",
+    exemplo: "Você comeu 1/4 de uma pizza e seu irmão 1/3 da mesma pizza. Quanto da pizza vocês comeram juntos?"
+  },
+  "D3-regra-de-sinais": {
+    missao: "D3", titulo: "Negativos e a regra de sinais",
+    usar: "Para saldo, dívida, temperatura abaixo de zero, andar e voltar: somar anda para a direita na reta, subtrair para a esquerda. Na multiplicação, sinais iguais dão +, diferentes dão −.",
+    naoUsar: "A regra \"menos com menos dá mais\" é da multiplicação e da divisão — na soma, −3 + (−5) = −8, mais negativo.",
+    sinais: "\"dívida\", \"saldo\", \"abaixo de zero\", \"perdeu\", \"desceu\", \"tirar uma dívida\".",
+    exemplo: "O saldo era −R$ 40. Você pagou 3 dívidas de R$ 10 que estavam lançadas (tirou 3 vezes −10). Qual o saldo agora?"
+  },
+  "D4-porcentagem": {
+    missao: "D4", titulo: "Aumento e desconto: multiplique por um número só",
+    usar: "Para qualquer aumento ou desconto em porcentagem: +20% é × 1,2 e −20% é × 0,8. Vários seguidos? Multiplique os fatores: subir 20% e baixar 20% dá × 0,96.",
+    naoUsar: "Não some nem subtraia porcentagens seguidas (+20% e −20% não voltam ao preço antigo). E porcentagem de quê? A base muda a cada passo.",
+    sinais: "\"aumentou\", \"desconto\", \"rendeu\", \"caiu\", \"%\", \"em cima do novo preço\".",
+    exemplo: "Um produto de R$ 200 subiu 10% e depois teve 10% de desconto. Quanto custa agora?"
+  },
+  "D4-regra-de-tres": {
+    missao: "D4", titulo: "Regra de três (direta ou inversa)",
+    usar: "Quando duas grandezas variam juntas na mesma proporção e falta um valor. Direta: dobra uma, dobra a outra (preço e quantidade). Inversa: dobra uma, a outra cai pela metade (operários e dias).",
+    naoUsar: "Quando a relação não é proporcional (o táxi com bandeirada, a idade de duas pessoas, área quando o lado dobra). Antes de armar, pergunte: dobrando uma, o que acontece com a outra?",
+    sinais: "Três valores conhecidos e um quarto pedido; \"se … então quanto…\"; receitas, preços por unidade, velocidade e tempo.",
+    exemplo: "4 torneiras iguais enchem uma caixa em 6 horas. Em quanto tempo 3 torneiras enchem a mesma caixa?"
+  },
+  "D6-notacao-cientifica": {
+    missao: "D6", titulo: "Potências de 10 para números gigantes e minúsculos",
+    usar: "Para escrever, comparar e multiplicar números muito grandes ou muito pequenos (distâncias, populações, átomos): 150.000.000 km = 1,5 × 10⁸ km. Para multiplicar, multiplique os números da frente e some os expoentes.",
+    naoUsar: "Para somar números de tamanhos parecidos do dia a dia — escrever 2,3 × 10¹ em vez de 23 só complica.",
+    sinais: "\"milhões\", \"bilhões\", \"milésimos\", números com muitos zeros, comparar tamanhos muito diferentes.",
+    exemplo: "A luz anda 3 × 10⁵ km por segundo. Quantos km ela anda em 500 segundos (o tempo do Sol até a Terra)?"
+  },
+  "D6-escala-area-volume": {
+    missao: "D6", titulo: "Ampliar k vezes: área × k², volume × k³",
+    usar: "Quando uma figura ou objeto aumenta (ou diminui) mantendo a forma: com o lado k vezes maior, a área fica k² vezes maior e o volume, k³. Dobrar a aresta de uma caixa: 8 vezes mais volume.",
+    naoUsar: "Quando só uma medida muda (só o comprimento de uma caixa): aí o volume cresce na mesma proporção que essa medida.",
+    sinais: "\"o dobro do tamanho\", \"uma maquete\", \"ampliar a foto\", \"a mesma forma, maior\".",
+    exemplo: "Uma panela tem o dobro da largura, do comprimento e da altura de outra, com a mesma forma. Cabe quantas vezes mais sopa?"
+  },
   "D2-multiplicar-fracoes": {
     missao: "D2", titulo: "Multiplicar e dividir frações",
     usar: "Para pegar uma fração DE outra quantidade (metade de 3/4 da pizza) ou para saber quantas vezes um pedaço cabe em outro (quantos copos de 1/4 L cabem em 3 L).",

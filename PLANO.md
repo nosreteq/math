@@ -5,7 +5,9 @@
 > mapa de habilidades, caixa de ferramentas com revisão do dia, peças da missão em `assets/missao.js`
 > e o teste `tests/padrao.js`) e F1 (seções novas em D2, M5, M6 e E5, missões novas D5 e T2, ajustes
 > nas Aulas 16, 34 e 36 — teste de pré-requisitos sem nenhuma falha). **Próximo:** F2, remodelar as
-> 40 aulas nos sete movimentos, trilha por trilha.
+> 40 aulas nos sete movimentos, trilha por trilha — **em andamento:** trilha D feita (Aulas 01–04
+> com problema do dia, desafio com meta e sorteio, apostas, laboratório de código e cartas; os
+> exercícios não foram alterados, e as Aulas 02 e 04 ainda têm menos de 2 exercícios do cotidiano).
 > Substitui o [plano da versão 1](PLANO-v1.md), que organizou as 40 aulas atuais na ordem da escola.
 > Nada é jogado fora: as 40 aulas são reaproveitadas dentro da estrutura nova (veja o
 > [mapa de reaproveitamento](#14-o-que-se-aproveita-das-40-aulas)).
@@ -363,7 +365,7 @@ A rubrica mede o desenho da aula, não o que o aluno aprende. Por isso:
 | **F0 Fundação** ✅ | catálogo de trilhas × níveis com pré-requisitos; mapa de habilidades no site; componentes novos (lab-jogo, aposta, laboratório de código, carta, revisão do dia); padrão de excelência nos testes | testes novos verdes nas 40 aulas atuais (só com avisos onde ainda falta peça) |
 | **F0b Conta e desempenho** ✅ | banco SQLite no navegador, migração do `localStorage`, criar conta e entrar por formulário, área de desempenho, exportar, importar e apagar | testes da seção 9.4 verdes; progresso antigo importado sem perda |
 | **F1 Fechar os buracos** ✅ | seções novas em D2, M5, M6, E5 e as missões D5 e T2; ajustes pequenos (Você já sabe da Aula 16, referência 3D da Aula 34, Σ na T7) | teste de pré-requisitos sem nenhuma falha |
-| **F2 Remodelar as 40 aulas** | os sete movimentos e a melhoria da seção 6 em cada aula, trilha por trilha | cada aula com nota lúdica ≥ 8 e os critérios da seção 10 |
+| **F2 Remodelar as 40 aulas** (trilha D ✅) | os sete movimentos e a melhoria da seção 6 em cada aula, trilha por trilha | cada aula com nota lúdica ≥ 8 e os critérios da seção 10 |
 | **F3 Missões novas** | as outras 12 missões (D7, A3, A5, A7, I2, I7, I8, M7, T4, T6, S2, R4) | critérios da seção 10 |
 | **F4 Escolher a ferramenta** | 8 aulas de "Qual ferramenta?" e 5 projetos de nível | piloto: aluno escolhe a ferramenta certa em ≥ 80% dos problemas mistos |
 | **F5 O jogo do curso** | medalhas, recorde, caixa de ferramentas, diagnóstico de entrada | progresso migrado sem perder o que os alunos já fizeram |
