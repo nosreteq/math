@@ -133,6 +133,14 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
 </div>
 
 <!-- ============ 1 ============ -->
+<div class="problema-dia" data-problema-do-dia>
+  <div class="tit">❓ Problema do dia</div>
+  <p class="pergunta">Três amigos pediram uma pizza de 8 fatias e a conta deu R$ 47. Quanto de pizza e quanto de dinheiro cabe a cada um?</p>
+  <p>Oito fatias não se dividem por três, e 47 reais também não. A resposta precisa de pedaços (seção 1) e de vírgula (seção 4).</p>
+  <details><summary>Ver a resposta (depois da seção 4)</summary><p>Cada um fica com <strong>8/3 de fatia</strong> = 2 fatias inteiras e mais 2/3 de fatia. E paga 47 ÷ 3 = 15,666… reais — a dízima do 3 de novo; na prática, R$ 15,67 (e alguém paga um centavo a menos).</p></details>
+  <p class="nota">Ferramentas desta missão: frações, decimais, números negativos e a regra de sinais.</p>
+</div>
+
 <h2><span class="n">1</span> Fração é pedaço</h2>
 
 <p>A fração <span class="mono">3/8</span> (lê-se "três oitavos") diz: <strong>corte em 8 partes iguais e pegue 3</strong>. O número de baixo (o <em>denominador</em>) é em quantas partes você cortou; o de cima (o <em>numerador</em>), quantas pegou. E fração também é uma divisão: <span class="mono">3/8 = 3 ÷ 8</span>.</p>
@@ -228,6 +236,12 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
 </div>
 
 <!-- ============ 6 ============ -->
+<div class="aposta" data-aposta="menos-vezes-menos" data-certa="2">
+  <p>Antes da próxima seção: quanto é <span class="mono">(−2) × (−3)</span>?</p>
+  <div class="palpites"><button>−6</button><button>−5</button><button>6</button><button>5</button></div>
+  <div class="revela" hidden><p><strong>6.</strong> Perdoar 2 dívidas de R$ 3 deixa você R$ 6 mais rico: menos vezes menos dá mais. A seção 6 mostra isso com setas.</p></div>
+</div>
+
 <h2><span class="n">6</span> Multiplicar com sinais: o saldo que entra e sai</h2>
 
 <p>Pense em dinheiro. Uma dívida de R$ 5 é <span class="mono">−5</span>. Receber 3 dívidas dessas: <span class="mono">3 × (−5) = −15</span>, você ficou mais pobre. Agora o truque: se alguém <strong>perdoa</strong> 3 dessas dívidas, isso é tirar três vezes o −5: <span class="mono">(−3) × (−5) = +15</span> — você ficou mais rico. <strong>Menos vezes menos dá mais.</strong></p>
@@ -244,6 +258,15 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
 </div>
 
 <!-- ============ 7 ============ -->
+<div class="desafio-lab" data-jogo>
+  <div class="tit">🎮 Desafio: acerte a fração</div>
+  <p>Um número com vírgula é sorteado. Monte na pizza do laboratório 1 (lá em cima) uma fração que valha exatamente esse número e aperte Conferir. Vale qualquer fração equivalente.</p>
+  <div id="jogoD2" data-sorteio></div>
+  <p class="alvo" id="alvoD2"></p>
+  <div class="linha-resp"><span id="fracD2" class="mono"></span><button type="button" id="btD2">Conferir a pizza</button></div>
+  <p class="explica" id="expD2"></p>
+</div>
+
 <h2><span class="n">7</span> Multiplicar e dividir pedaços (e contas com vírgula)</h2>
 
 <p><strong>Metade de 3/4 da pizza</strong> é quanto? Corte cada um dos 3 pedaços ao meio: ficam 3 pedaços, agora de um oitavo cada. Ou seja, <span class="mono">1/2 × 3/4 = 3/8</span>. A regra: <strong>multiplique os de cima e multiplique os de baixo</strong> — e aqui, ao contrário da soma, não precisa igualar nada antes. "De" quer dizer "vezes": metade <em>de</em> é "× 1/2".</p>
@@ -274,6 +297,41 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
   <p class="a">Não. <span class="mono">1/3 = 0,333...</span> com o 3 repetindo para sempre. Isso acontece quando o de baixo tem algum primo diferente de 2 e 5 (os primos do 10) — a Aula 1 de novo.</p>
 </div>
 
+<div class="codigo" data-codigo="somar-fracoes">
+  <div class="tit">💻 Programe: somar frações</div>
+  <p>Uma fração vira uma lista <code>[em cima, embaixo]</code>. Complete <code>soma</code>: iguale os pedaços pelo MMC dos de baixo, some os de cima e simplifique pelo MDC (as funções <code>mdc</code> e <code>mmc</code> já estão prontas).</p>
+<textarea>function mdc(a, b) { while (b !== 0) { const r = a % b; a = b; b = r; } return a; }
+function mmc(a, b) { return a * b / mdc(a, b); }
+
+function soma(f, g) {
+  const baixo = mmc(f[1], g[1]);
+  const cima = 0;   // complete: f[0] e g[0] reescritos com o novo de baixo, somados
+  const m = mdc(cima, baixo);
+  return [cima / m, baixo / m];
+}
+
+console.log("1/2 + 1/3 =", soma([1, 2], [1, 3]));</textarea>
+<script type="text/plain" class="testes">
+confere(soma([1, 2], [1, 3]), [5, 6], "1/2 + 1/3");
+confere(soma([1, 4], [1, 4]), [1, 2], "1/4 + 1/4");
+confere(soma([2, 3], [1, 6]), [5, 6], "2/3 + 1/6");
+confere(soma([3, 4], [1, 4]), [1, 1], "3/4 + 1/4");
+</script>
+<script type="text/plain" class="solucao">
+function mdc(a, b) { while (b !== 0) { const r = a % b; a = b; b = r; } return a; }
+function mmc(a, b) { return a * b / mdc(a, b); }
+
+function soma(f, g) {
+  const baixo = mmc(f[1], g[1]);
+  const cima = f[0] * (baixo / f[1]) + g[0] * (baixo / g[1]);
+  const m = mdc(cima, baixo);
+  return [cima / m, baixo / m];
+}
+
+console.log("1/2 + 1/3 =", soma([1, 2], [1, 3]));
+</script>
+</div>
+
 <div class="pontos">
   <div class="tit">Pontos importantes</div>
   <ul>
@@ -287,13 +345,17 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
   </ul>
 </div>
 
+<div class="carta" data-carta="D2-somar-fracoes"></div>
+
+<div class="carta" data-carta="D3-regra-de-sinais"></div>
+
 <div class="carta" data-carta="D2-multiplicar-fracoes"></div>
 
 <!-- ============ exercicios ============ -->
 <h2><span class="n">✏️</span> Afie o lápis</h2>
 <p>Seis exercícios. Erre à vontade — a correção explica o porquê.</p>
 
-<div class="ex" id="ex1">
+<div class="ex" id="ex1" data-tipo="aplicar">
   <div class="tit">Exercício 1</div>
   <div class="selo">✅</div>
   <p>Qual destas frações é igual a <span class="mono">6/8</span>?</p>
@@ -306,7 +368,7 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
   <div class="fb"></div>
 </div>
 
-<div class="ex" id="ex2">
+<div class="ex" id="ex2" data-tipo="aplicar">
   <div class="tit">Exercício 2</div>
   <div class="selo">✅</div>
   <p><span class="mono">1/2 + 1/3 = ?/6</span>. Qual é o número de cima?</p>
@@ -316,7 +378,7 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
   <p class="dica">Dica: escreva as duas frações em sextos antes de somar.</p>
 </div>
 
-<div class="ex" id="ex3">
+<div class="ex" id="ex3" data-tipo="aplicar">
   <div class="tit">Exercício 3</div>
   <div class="selo">✅</div>
   <p>Quanto é <span class="mono">−3 + 8</span>?</p>
@@ -325,7 +387,7 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
   <div class="fb"></div>
 </div>
 
-<div class="ex" id="ex4">
+<div class="ex" id="ex4" data-tipo="aplicar">
   <div class="tit">Exercício 4</div>
   <div class="selo">✅</div>
   <p>Quanto é <span class="mono">(−4) × (−5)</span>?</p>
@@ -334,7 +396,7 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
   <div class="fb"></div>
 </div>
 
-<div class="ex" id="ex5">
+<div class="ex" id="ex5" data-tipo="desafio cotidiano aplicar">
   <div class="tit">Exercício 5 — o desafio</div>
   <div class="selo">🏆</div>
   <p>De manhã fazia <span class="mono">−2</span> °C. À tarde esquentou 9 graus e, à noite, esfriou 12. Qual a temperatura à noite?</p>
@@ -344,7 +406,7 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
   <p class="dica">Dica: ande na reta — primeiro 9 para a direita, depois 12 para a esquerda.</p>
 </div>
 
-<div class="ex" id="ex6">
+<div class="ex" id="ex6" data-tipo="lembrar">
   <div class="tit">Exercício 6 — quem faz o quê?</div>
   <div class="selo">✅</div>
   <p>Ligue cada número ao que ele quer dizer.</p>
@@ -635,6 +697,28 @@ function pinta6(){
   $("txt6").textContent="("+num(q)+") × ("+num(v)+") = "+num(r)+" · "+nome+" que "+acao+(q<0&&v<0?" — perdoar dívida te deixa mais rico: menos vezes menos dá mais.":"");
 }
 $("slV6").addEventListener("input",pinta6); $("slQ6").addEventListener("input",pinta6); pinta6();
+
+/* ---------- desafio (F2): acerte a fração na pizza ---------- */
+(function(){
+  var ALVOS=[[1,2],[1,4],[3,4],[1,5],[2,5],[3,5],[4,5],[1,8],[3,8],[5,8],[7,8],[1,10],[3,10],[7,10],[9,10],[5,4],[3,2],[6,5]];
+  var alvo=null;
+  function dec(f){ return num(f[0]/f[1],3); }
+  function atual(){ return [parseInt($("slN1").value,10), parseInt($("slD1").value,10)]; }
+  function mostra(){ var f=atual(); $("fracD2").textContent="sua pizza: "+f[0]+"/"+f[1]+" = "+num(f[0]/f[1],3); }
+  var jogo=Missao.jogo($("jogoD2"),{ id:"acerte-a-fracao", meta:"monte na pizza uma fração igual ao número sorteado", rotuloNovo:"🎲 Novo número",
+    novo:function(){ var a; do { a=ALVOS[Math.floor(Math.random()*ALVOS.length)]; } while(alvo && a===alvo); alvo=a; $("alvoD2").textContent="Alvo: "+dec(alvo); $("expD2").textContent=""; mostra(); }});
+  ["slN1","slD1"].forEach(function(id){ $(id).addEventListener("input",mostra); });
+  $("btD2").addEventListener("click",function(){
+    if(jogo.ganhou()) return;
+    jogo.tentou();
+    var f=atual();
+    if(f[0]*alvo[1]===alvo[0]*f[1]){
+      var s=simp(f[0],f[1]);
+      $("expD2").textContent=f[0]+"/"+f[1]+" = "+dec(alvo)+(s[0]!==f[0]?" — e simplifica para "+s[0]+"/"+s[1]+".":".");
+      jogo.venceu("Fração certa!");
+    } else jogo.msg(f[0]+"/"+f[1]+" = "+num(f[0]/f[1],3)+(f[0]/f[1]<alvo[0]/alvo[1]?": pouco — pegue mais fatias ou corte em menos.":": demais — pegue menos fatias ou corte em mais."),"perto");
+  });
+})();
 
 /* ---------- exercicios ---------- */
 var feitos={}, TOTAL=6;

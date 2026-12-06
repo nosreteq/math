@@ -132,22 +132,22 @@ for (const slug of aulas) {
     ['data-codigo', 'laboratório de código'],
     ['data-carta', 'carta da ferramenta'],
   ];
-  for (const [attr, nome] of pecas) if (!conta(attr + '[\\s=>]')) avisa(slug, nome);
+  for (const [attr, nome] of pecas) if (!conta(attr + '[\\s=>]')) avisa(slug, 'falta ' + nome);
   const tipos = [...html.matchAll(/class="ex"[^>]*data-tipo="([^"]+)"/g)].map(x => x[1]);
   if (tipos.length) {
     const n = t => tipos.filter(x => x.split(/\s+/).includes(t)).length;
-    if (n('aplicar') < 3) avisa(slug, `só ${n('aplicar')} exercícios de aplicar ou analisar (mínimo 3)`);
-    if (n('cotidiano') < 2) avisa(slug, `só ${n('cotidiano')} exercícios com situação do cotidiano (mínimo 2)`);
-    if (n('desafio') < 1) avisa(slug, 'nenhum desafio de dois passos');
-  } else avisa(slug, 'exercícios sem data-tipo (aplicar, cotidiano, desafio)');
+    if (n('aplicar') < 3) avisa(slug, `exercícios de aplicar ou analisar: ${n('aplicar')} (mínimo 3)`);
+    if (n('cotidiano') < 2) avisa(slug, `exercícios com situação do cotidiano: ${n('cotidiano')} (mínimo 2)`);
+    if (n('desafio') < 1) avisa(slug, 'falta um desafio de dois passos');
+  } else avisa(slug, 'falta marcar os exercícios com data-tipo (aplicar, cotidiano, desafio)');
 }
 
 // ---------- relatório ----------
 const nAvisos = Object.keys(avisos).length;
 const prontas = aulas.filter(a => !avisos[a]);
 console.log(`Padrão de sete movimentos: ${prontas.length} de ${aulas.length} aulas completas${prontas.length ? ' (' + prontas.join(', ') + ')' : ''}.`);
-if (nAvisos && process.env.PADRAO_DETALHE) for (const [a, l] of Object.entries(avisos)) console.log(`  ⚠ ${a}: falta ${l.join('; ')}`);
+if (nAvisos && process.env.PADRAO_DETALHE) for (const [a, l] of Object.entries(avisos)) console.log(`  ⚠ ${a}: ${l.join('; ')}`);
 else if (nAvisos) console.log(`  ⚠ ${nAvisos} aulas ainda sem todas as peças (fase F2). PADRAO_DETALHE=1 lista o que falta.`);
-if (process.env.PADRAO_ESTRITO) for (const [a, l] of Object.entries(avisos)) falha(a, `falta ${l.join('; ')}`);
+if (process.env.PADRAO_ESTRITO) for (const [a, l] of Object.entries(avisos)) falha(a, l.join('; '));
 if (falhas.length) { console.log('\nFalhas:\n- ' + falhas.join('\n- ')); process.exit(1); }
 console.log(`Mapa de trilhas e pré-requisitos: tudo certo (${T.missoes.length} missões, ${aulas.length} aulas).`);

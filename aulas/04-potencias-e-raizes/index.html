@@ -108,6 +108,7 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
 @media(max-width:620px){header h1{font-size:30px}h2{font-size:24px}.guru{flex-direction:column;align-items:center}.guru svg{flex:0 0 auto}}
 </style>
 <link rel="stylesheet" href="../../assets/pecas.css">
+<link rel="stylesheet" href="../../assets/missao.css">
 </head>
 <body>
 
@@ -132,6 +133,14 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
 </div>
 
 <!-- ============ 1 ============ -->
+<div class="problema-dia" data-problema-do-dia>
+  <div class="tit">❓ Problema do dia</div>
+  <p class="pergunta">Quantos grãos de arroz há num pacote de 1 kg?</p>
+  <p>Contar um por um levaria um dia inteiro. Com uma balança de cozinha e as potências de 10 da seção 6, sai em um minuto.</p>
+  <details><summary>Ver a resposta (depois da seção 6)</summary><p>Uns 50 grãos pesam perto de 1 grama, ou seja, um grão pesa uns 0,02 g = 2 × 10⁻² g. Em 1 kg = 10³ g cabem 10³ ÷ (2 × 10⁻²) = 0,5 × 10⁵ = <strong>5 × 10⁴</strong>: uns 50 mil grãos.</p></details>
+  <p class="nota">Ferramentas desta missão: potências, raízes e potências de 10.</p>
+</div>
+
 <h2><span class="n">1</span> Ao quadrado é, literalmente, um quadrado</h2>
 
 <p><span class="mono">5²</span> (lê-se "cinco ao quadrado") é só <span class="mono">5 · 5 = 25</span>. O nome não é à toa: é a <strong>área de um quadrado de lado 5</strong> — 25 quadradinhos. O número pequeno lá em cima diz quantas vezes repetir a multiplicação. Isso se chama <strong>potência</strong>.</p>
@@ -196,6 +205,12 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
 </div>
 
 <!-- ============ 4 ============ -->
+<div class="aposta" data-aposta="dobrar-aresta" data-certa="3">
+  <p>Antes da próxima seção: se você <strong>dobrar</strong> a aresta de um cubo, o volume fica quantas vezes maior?</p>
+  <div class="palpites"><button>2 vezes</button><button>4 vezes</button><button>6 vezes</button><button>8 vezes</button></div>
+  <div class="revela" hidden><p><strong>8 vezes.</strong> O dobro em cada uma das três direções: 2 × 2 × 2 = 2³ = 8. Já a área de cada face fica só 4 vezes maior (2²). Confira no laboratório "o cubo cresce".</p></div>
+</div>
+
 <h2><span class="n">4</span> A raiz cúbica: a aresta de um volume</h2>
 
 <p>O caminho de volta do cubo: "um cubo tem 64 cubinhos — quanto mede a aresta?" 4, porque <span class="mono">4 · 4 · 4 = 64</span>. Essa é a <strong>raiz cúbica</strong>: <span class="mono">∛64 = 4</span>. O numerozinho no "telhado" da raiz diz quantas vezes o número foi multiplicado.</p>
@@ -254,6 +269,12 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
 </div>
 
 <!-- ============ 6 ============ -->
+<div class="aposta" data-aposta="terra-sol" data-certa="1">
+  <p>A Terra fica a uns 150 milhões de km do Sol. Escrito com potência de 10, isso é…</p>
+  <div class="palpites"><button>1,5 × 10⁶ km</button><button>1,5 × 10⁸ km</button><button>1,5 × 10¹¹ km</button><button>150 × 10⁹ km</button></div>
+  <div class="revela" hidden><p><strong>1,5 × 10⁸ km.</strong> 150 milhões = 150.000.000: depois do 1,5, a vírgula anda 8 casas. "Milhão" tem 6 zeros, mas 150 milhões já tem 8 algarismos depois do 1. A seção 6 explica a régua.</p></div>
+</div>
+
 <h2><span class="n">6</span> Potências de 10: números gigantes sem se perder</h2>
 
 <p><span class="mono">10² = 100</span>, <span class="mono">10³ = 1.000</span>, <span class="mono">10⁶ = 1.000.000</span>: o expoente de 10 é <strong>quantos zeros</strong> vêm depois do 1. Isso permite escrever números enormes de um jeito curto, a <strong>notação científica</strong>: a distância até o Sol, 150.000.000 km, vira <span class="mono">1,5 × 10⁸</span> km. (Números minúsculos, com expoente negativo, chegam na Aula 14.)</p>
@@ -275,6 +296,63 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
   <p class="a">Depende da raiz. <span class="mono">∛−8 = −2</span> existe, porque <span class="mono">(−2)³ = −8</span> (no cubo o sinal fica). Já <span class="mono">√−4</span> não existe com os números que você conhece: nenhum quadrado é negativo (seção 5). Guarde essa pergunta — a Aula 18 inventa um número novo só para respondê-la.</p>
 </div>
 
+<div class="desafio-lab" data-jogo>
+  <div class="tit">🎮 Desafio: ache a aresta (quente ou frio?)</div>
+  <p>Um volume é sorteado. Descubra a aresta do cubo que tem esse volume, sem calculadora. A cada chute, o jogo diz se você esquentou ou esfriou.</p>
+  <div id="jogoD6" data-sorteio></div>
+  <p class="alvo" id="alvoD6"></p>
+  <div class="linha-resp"><label for="inD6">aresta:</label><input type="number" id="inD6" aria-label="Seu palpite para a aresta"><button type="button" id="btD6">Chutar</button></div>
+  <p class="explica" id="expD6"></p>
+</div>
+
+<div class="codigo" data-codigo="potencias">
+  <div class="tit">💻 Programe: potência e raiz</div>
+  <p>Complete <code>potencia(base, n)</code> com um laço (multiplique a base n vezes; com n = 0 dá 1). Depois veja a <code>raiz</code> do jeito dos babilônios, há 4.000 anos: chute um lado, divida a área por ele e tire a média dos dois — repita, e o chute melhora sozinho.</p>
+<textarea>function potencia(base, n) {
+  let resultado = 1;
+  // complete: multiplique resultado pela base, n vezes
+  return resultado;
+}
+
+function raiz(area) {
+  let lado = area;                     // um chute qualquer
+  for (let i = 0; i < 30; i++) {
+    lado = (lado + area / lado) / 2;   // média do chute com area ÷ chute
+  }
+  return lado;
+}
+
+console.log("2 elevado a 10 =", potencia(2, 10));
+console.log("raiz de 2 =", raiz(2));</textarea>
+<script type="text/plain" class="testes">
+confere(potencia(2, 10), 1024, "potencia(2, 10)");
+confere(potencia(5, 0), 1, "potencia(5, 0)");
+confere(potencia(10, 6), 1000000, "potencia(10, 6) — um milhão");
+confere(potencia(-3, 2), 9, "potencia(-3, 2)");
+confere(raiz(49), 7, "raiz(49)", 1e-9);
+</script>
+<script type="text/plain" class="solucao">
+function potencia(base, n) {
+  let resultado = 1;
+  for (let i = 0; i < n; i++) {
+    resultado = resultado * base;
+  }
+  return resultado;
+}
+
+function raiz(area) {
+  let lado = area;                     // um chute qualquer
+  for (let i = 0; i < 30; i++) {
+    lado = (lado + area / lado) / 2;   // média do chute com area ÷ chute
+  }
+  return lado;
+}
+
+console.log("2 elevado a 10 =", potencia(2, 10));
+console.log("raiz de 2 =", raiz(2));
+</script>
+</div>
+
 <div class="pontos">
   <div class="tit">Pontos importantes</div>
   <ul>
@@ -286,11 +364,15 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
   </ul>
 </div>
 
+<div class="carta" data-carta="D6-notacao-cientifica"></div>
+
+<div class="carta" data-carta="D6-escala-area-volume"></div>
+
 <!-- ============ exercicios ============ -->
 <h2><span class="n">✏️</span> Afie o lápis</h2>
 <p>Seis exercícios. Erre à vontade — a correção explica o porquê.</p>
 
-<div class="ex" id="ex1">
+<div class="ex" id="ex1" data-tipo="lembrar">
   <div class="tit">Exercício 1</div>
   <div class="selo">✅</div>
   <p>Quanto vale <span class="mono">4²</span>?</p>
@@ -299,7 +381,7 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
   <div class="fb"></div>
 </div>
 
-<div class="ex" id="ex2">
+<div class="ex" id="ex2" data-tipo="aplicar">
   <div class="tit">Exercício 2</div>
   <div class="selo">✅</div>
   <p>Quanto vale <span class="mono">√49</span>?</p>
@@ -309,7 +391,7 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
   <p class="dica">Dica: qual número vezes ele mesmo dá 49?</p>
 </div>
 
-<div class="ex" id="ex3">
+<div class="ex" id="ex3" data-tipo="aplicar">
   <div class="tit">Exercício 3</div>
   <div class="selo">✅</div>
   <p>Escreva por extenso: <span class="mono">3 × 10⁴</span> = ?</p>
@@ -318,7 +400,7 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
   <div class="fb"></div>
 </div>
 
-<div class="ex" id="ex4">
+<div class="ex" id="ex4" data-tipo="aplicar">
   <div class="tit">Exercício 4</div>
   <div class="selo">✅</div>
   <p>Quanto vale <span class="mono">(−3)²</span>?</p>
@@ -327,7 +409,7 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
   <div class="fb"></div>
 </div>
 
-<div class="ex" id="ex5">
+<div class="ex" id="ex5" data-tipo="desafio aplicar">
   <div class="tit">Exercício 5 — o desafio</div>
   <div class="selo">🏆</div>
   <p>Uma caixa cúbica comporta exatamente 125 cubinhos de 1 cm. Quanto mede a aresta da caixa (em cm)?</p>
@@ -337,7 +419,7 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
   <p class="dica">Dica: qual número multiplicado por ele mesmo três vezes dá 125?</p>
 </div>
 
-<div class="ex" id="ex6">
+<div class="ex" id="ex6" data-tipo="analisar aplicar">
   <div class="tit">Exercício 6</div>
   <div class="selo">✅</div>
   <p>O que dá para dizer sobre <span class="mono">√2</span>?</p>
@@ -446,6 +528,9 @@ PrevejaConfira({caixa:"pc04-caixa", novo:"pc04-novo", gerar:function(){
 <script src="../../assets/auth-ui.js"></script>
 <script src="../../assets/catalogo.js"></script>
 <script src="../../assets/menu.js"></script>
+<script src="../../assets/cartas.js"></script>
+<script src="../../assets/caixa.js"></script>
+<script src="../../assets/missao.js"></script>
 <script>
 (function(){
 "use strict";
@@ -659,6 +744,26 @@ function pinta6(){
   $("txt6").textContent=num(m,1)+" × 10"+pot("",e)+" = "+(e===0?num(v,1):milhar(v))+(e>0?" ("+e+(e===1?" casa":" casas")+" para a direita)":"")+(nome&&v>=1000?" · na casa dos "+nome:"");
 }
 $("slM6").addEventListener("input",pinta6); $("slE6").addEventListener("input",pinta6); pinta6();
+
+/* ---------- desafio (F2): ache a aresta, quente ou frio ---------- */
+(function(){
+  var aresta=null, ultimo=null;
+  var jogo=Missao.jogo($("jogoD6"),{ id:"ache-a-aresta", meta:"descubra a aresta do cubo com o volume sorteado", rotuloNovo:"🎲 Novo volume",
+    novo:function(){ var a; do { a=2+Math.floor(Math.random()*11); } while(a===aresta); aresta=a; ultimo=null; $("alvoD6").textContent="Volume: "+milhar(a*a*a)+" cubinhos"; $("inD6").value=""; $("expD6").textContent="Que número vezes ele mesmo, três vezes, dá isso?"; }});
+  function chuta(){
+    if(jogo.ganhou()) return;
+    var v=parseFloat($("inD6").value);
+    if(isNaN(v)){ jogo.msg("Digite um número antes de chutar. 🙂"); return; }
+    jogo.tentou();
+    var vol=v*v*v;
+    if(v===aresta){ $("expD6").textContent=v+" × "+v+" × "+v+" = "+milhar(vol)+". É a raiz cúbica do volume."; jogo.venceu("Aresta certa!"); return; }
+    var dist=Math.abs(v-aresta), termo=ultimo===null?"":dist<ultimo?"🔥 Esquentou! ":dist>ultimo?"🧊 Esfriou. ":"Mesma distância. ";
+    ultimo=dist;
+    jogo.msg(termo+num(v)+"³ = "+milhar(vol)+(vol<aresta*aresta*aresta?": pequeno demais.":": grande demais."),"perto");
+  }
+  $("btD6").addEventListener("click",chuta);
+  $("inD6").addEventListener("keydown",function(e){ if(e.key==="Enter") chuta(); });
+})();
 
 /* ---------- exercicios ---------- */
 var feitos={}, TOTAL=6;

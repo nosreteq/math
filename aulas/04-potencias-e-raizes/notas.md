@@ -116,6 +116,17 @@ a Aula 18 inventa um número novo só para respondê-la.
 
 ---
 
+## 🎯 A missão desta aula
+
+> **❓ Problema do dia:** quantos grãos de arroz há num pacote de 1 kg? — Um grão pesa uns
+> 2 × 10⁻² g; 10³ g ÷ (2 × 10⁻²) g = 5 × 10⁴, uns 50 mil grãos.
+
+- **🎲 Apostas:** dobrar a aresta multiplica o volume por 8; a distância Terra–Sol é 1,5 × 10⁸ km.
+- **🎮 Desafio:** ache a aresta — um volume sorteado e o "quente ou frio" a cada chute.
+- **💻 Programe:** potência com um laço e a raiz pelo método dos babilônios (média do chute com
+  área ÷ chute, repetida).
+- **🃏 Cartas:** potências de 10 para números gigantes; ampliar k vezes (área × k², volume × k³).
+
 ## Pontos importantes
 
 - **Potência:** `5² = 5 · 5` (área do quadrado), `3³ = 3 · 3 · 3` (volume do cubo).

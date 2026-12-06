@@ -108,6 +108,7 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
 @media(max-width:620px){header h1{font-size:30px}h2{font-size:24px}.guru{flex-direction:column;align-items:center}.guru svg{flex:0 0 auto}}
 </style>
 <link rel="stylesheet" href="../../assets/pecas.css">
+<link rel="stylesheet" href="../../assets/missao.css">
 </head>
 <body>
 
@@ -132,6 +133,14 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
 </div>
 
 <!-- ============ 1 ============ -->
+<div class="problema-dia" data-problema-do-dia>
+  <div class="tit">❓ Problema do dia</div>
+  <p class="pergunta">Dois ônibus saem juntos do terminal às 7h: um passa a cada 12 minutos, o outro a cada 18. A que horas os dois saem juntos de novo?</p>
+  <p>Dá para descobrir sem ficar escrevendo horário por horário — com a ferramenta da seção 5. Guarde o seu palpite.</p>
+  <details><summary>Ver a resposta (depois da seção 5)</summary><p>Às 7h36. Os horários do primeiro são múltiplos de 12 (12, 24, <strong>36</strong>…), os do segundo, múltiplos de 18 (18, <strong>36</strong>…). O primeiro encontro é o <strong>MMC(12, 18) = 36</strong> minutos depois.</p></details>
+  <p class="nota">Ferramentas desta missão: múltiplos, divisores, primos, MMC e MDC.</p>
+</div>
+
 <h2><span class="n">1</span> Múltiplos: pulando na reta</h2>
 
 <p>Comece no zero e dê pulos de 3 em 3: você cai em 3, 6, 9, 12, 15... Esses são os <strong>múltiplos de 3</strong> — os números que aparecem na tabuada do 3. Um número é múltiplo de 3 quando dá para chegar nele só com pulos de 3, sem sobrar nem faltar.</p>
@@ -159,6 +168,12 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
 </div>
 
 <!-- ============ 3 ============ -->
+<div class="aposta" data-aposta="primos-ate-100" data-certa="1">
+  <p>Antes da próxima seção: quantos números <strong>primos</strong> (que só se dividem por 1 e por eles mesmos) existem de 1 a 100?</p>
+  <div class="palpites"><button>10</button><button>25</button><button>50</button><button>75</button></div>
+  <div class="revela" hidden><p><strong>25.</strong> 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89 e 97. Eles vão ficando mais raros — mas nunca acabam (a seção 3 conta por quê). Confira no crivo abaixo.</p></div>
+</div>
+
 <h2><span class="n">3</span> Primos: os números que só enfileiram</h2>
 
 <p>Alguns números só cabem numa fila: 2, 3, 5, 7, 11, 13... Eles têm exatamente <strong>dois divisores</strong>, o 1 e eles mesmos. São os <strong>números primos</strong>. Há 2.200 anos, Eratóstenes inventou um jeito de achar todos eles: escreva os números e vá riscando os múltiplos de cada primo. O que nunca é riscado, é primo.</p>
@@ -249,6 +264,57 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
   <p class="rabisco centro" id="txt6"></p>
 </div>
 
+<div class="desafio-lab" data-jogo>
+  <div class="tit">🎮 Desafio: caça ao MMC e ao MDC</div>
+  <p>Um par de números é sorteado, e o jogo pede o MMC ou o MDC. Digite o seu palpite: o jogo dá pistas até você acertar. Use as engrenagens e os ladrilhos acima se precisar.</p>
+  <div id="jogoD1" data-sorteio></div>
+  <p class="alvo" id="alvoD1"></p>
+  <div class="linha-resp"><input type="number" id="inD1" aria-label="Seu palpite"><button type="button" id="btD1">Conferir</button></div>
+  <p class="explica" id="expD1"></p>
+</div>
+
+<div class="codigo" data-codigo="euclides">
+  <div class="tit">💻 Programe: o MDC sem listar divisores</div>
+  <p>Há 2.300 anos, Euclides achou um atalho: o MDC de a e b é o mesmo MDC de b e do <strong>resto</strong> de a ÷ b. Repita até o resto dar zero. Em JavaScript, <code>a % b</code> é o resto. Complete as duas linhas com <code>???</code> e depois escreva <code>mmc</code> usando o <code>mdc</code>: MMC(a, b) = a × b ÷ MDC(a, b).</p>
+<textarea>function mdc(a, b) {
+  while (b !== 0) {
+    const resto = a % b;
+    a = ???;
+    b = ???;
+  }
+  return a;
+}
+
+function mmc(a, b) {
+  return 0;   // complete
+}
+
+console.log("MDC(18, 24) =", mdc(18, 24));</textarea>
+<script type="text/plain" class="testes">
+confere(mdc(18, 24), 6, "mdc(18, 24)");
+confere(mdc(84, 60), 12, "mdc(84, 60)");
+confere(mdc(7, 5), 1, "mdc(7, 5)");
+confere(mmc(4, 6), 12, "mmc(4, 6)");
+confere(mmc(12, 18), 36, "mmc(12, 18) — os ônibus");
+</script>
+<script type="text/plain" class="solucao">
+function mdc(a, b) {
+  while (b !== 0) {
+    const resto = a % b;
+    a = b;
+    b = resto;
+  }
+  return a;
+}
+
+function mmc(a, b) {
+  return a * b / mdc(a, b);
+}
+
+console.log("MDC(18, 24) =", mdc(18, 24));
+</script>
+</div>
+
 <div class="pontos">
   <div class="tit">Pontos importantes</div>
   <ul>
@@ -261,11 +327,15 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
   </ul>
 </div>
 
+<div class="carta" data-carta="D1-mmc"></div>
+
+<div class="carta" data-carta="D1-mdc"></div>
+
 <!-- ============ exercicios ============ -->
 <h2><span class="n">✏️</span> Afie o lápis</h2>
 <p>Seis exercícios. Erre à vontade — a correção explica o porquê.</p>
 
-<div class="ex" id="ex1">
+<div class="ex" id="ex1" data-tipo="aplicar">
   <div class="tit">Exercício 1</div>
   <div class="selo">✅</div>
   <p>Qual é o primeiro múltiplo de 7 depois do 35?</p>
@@ -274,7 +344,7 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
   <div class="fb"></div>
 </div>
 
-<div class="ex" id="ex2">
+<div class="ex" id="ex2" data-tipo="aplicar">
   <div class="tit">Exercício 2</div>
   <div class="selo">✅</div>
   <p>Quais são <strong>todos</strong> os divisores de 12?</p>
@@ -287,7 +357,7 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
   <div class="fb"></div>
 </div>
 
-<div class="ex" id="ex3">
+<div class="ex" id="ex3" data-tipo="aplicar">
   <div class="tit">Exercício 3</div>
   <div class="selo">✅</div>
   <p>Qual destes números é primo?</p>
@@ -300,7 +370,7 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
   <div class="fb"></div>
 </div>
 
-<div class="ex" id="ex4">
+<div class="ex" id="ex4" data-tipo="aplicar cotidiano">
   <div class="tit">Exercício 4</div>
   <div class="selo">✅</div>
   <p>Uma luz pisca a cada 4 segundos e outra a cada 6. Elas acabaram de piscar juntas. Daqui a quantos segundos piscam juntas de novo?</p>
@@ -309,7 +379,7 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
   <div class="fb"></div>
 </div>
 
-<div class="ex" id="ex5">
+<div class="ex" id="ex5" data-tipo="desafio cotidiano aplicar">
   <div class="tit">Exercício 5 — o desafio</div>
   <div class="selo">🏆</div>
   <p>Você tem 18 figurinhas de futebol e 24 de desenho. Quer montar pacotes <strong>iguais</strong>, cada um com o mesmo número de figurinhas de cada tipo, sem sobrar nenhuma. Qual é o <strong>maior</strong> número de pacotes possível?</p>
@@ -319,7 +389,7 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
   <p class="dica">Dica: o número de pacotes precisa dividir 18 e 24 ao mesmo tempo.</p>
 </div>
 
-<div class="ex" id="ex6">
+<div class="ex" id="ex6" data-tipo="lembrar">
   <div class="tit">Exercício 6 — quem faz o quê?</div>
   <div class="selo">✅</div>
   <p>Ligue cada palavra ao que ela faz.</p>
@@ -353,6 +423,9 @@ footer{margin-top:60px;padding-top:22px;border-top:3px solid var(--linha);color:
 <script src="../../assets/auth-ui.js"></script>
 <script src="../../assets/catalogo.js"></script>
 <script src="../../assets/menu.js"></script>
+<script src="../../assets/cartas.js"></script>
+<script src="../../assets/caixa.js"></script>
+<script src="../../assets/missao.js"></script>
 <script>
 (function(){
 "use strict";
@@ -637,6 +710,38 @@ function pinta6(){
 }
 ["slL6","slH6","slQ6"].forEach(function(id){ $(id).addEventListener("input",pinta6); });
 pinta6();
+
+/* ---------- desafio (F2): caça ao MMC e ao MDC ---------- */
+(function(){
+  function mdcD(a,b){ while(b){ var t=a%b; a=b; b=t; } return a; }
+  var rodada=null;
+  var jogo=Missao.jogo($("jogoD1"),{ id:"mmc-mdc", meta:"acerte o MMC ou o MDC do par sorteado", rotuloNovo:"🎲 Novo par",
+    novo:function(){
+      var a,b,tipo=Math.random()<0.5?"MMC":"MDC";
+      do { a=2+Math.floor(Math.random()*19); b=2+Math.floor(Math.random()*19); } while(a===b || (tipo==="MDC" && mdcD(a,b)===1) || (tipo==="MMC" && a*b/mdcD(a,b)>120));
+      rodada={a:a,b:b,tipo:tipo,certo:tipo==="MDC"?mdcD(a,b):a*b/mdcD(a,b)};
+      $("alvoD1").textContent=tipo+"("+a+", "+b+") = ?";
+      $("inD1").value=""; $("expD1").textContent=tipo==="MMC"?"O menor número que está na tabuada dos dois.":"O maior número que divide os dois sem sobrar.";
+    }});
+  function confere(){
+    if(jogo.ganhou()) return;
+    var v=parseInt($("inD1").value,10), r=rodada;
+    if(isNaN(v)){ jogo.msg("Digite um número antes de conferir. 🙂"); return; }
+    jogo.tentou();
+    if(v===r.certo){ $("expD1").textContent=r.tipo==="MMC"?r.certo+" é múltiplo de "+r.a+" e de "+r.b+", e nenhum menor é.":r.certo+" divide "+r.a+" e "+r.b+", e nenhum maior divide."; jogo.venceu(r.tipo+" certo!"); return; }
+    var pista;
+    if(r.tipo==="MMC"){
+      if(v%r.a||v%r.b) pista=v+" não está na tabuada "+(v%r.a&&v%r.b?"de nenhum dos dois":v%r.a?"do "+r.a:"do "+r.b)+".";
+      else pista=v+" é múltiplo dos dois, mas existe um menor.";
+    } else {
+      if(r.a%v||r.b%v) pista=v+" não divide "+(r.a%v&&r.b%v?"nenhum dos dois":r.a%v?"o "+r.a:"o "+r.b)+" sem sobrar.";
+      else pista=v+" divide os dois, mas existe um maior.";
+    }
+    jogo.msg(pista,"perto");
+  }
+  $("btD1").addEventListener("click",confere);
+  $("inD1").addEventListener("keydown",function(e){ if(e.key==="Enter") confere(); });
+})();
 
 /* ---------- exercicios ---------- */
 var feitos={}, TOTAL=6;
